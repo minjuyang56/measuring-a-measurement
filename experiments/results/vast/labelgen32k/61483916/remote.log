@@ -1,0 +1,235 @@
+[단계] C 컴파일러 없음 — 설치
+debconf: delaying package configuration, since apt-utils is not installed
+[단계] cc=/usr/bin/cc
+Python 3.11.9
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+[단계] vllm 0.31.0
+[단계] 로드 variants_official.py
+[단계] 로드 variants_nonofficial.py
+[단계] 로드 solve_common.py
+[단계] 로드 genlab_v2.py
+문제풀 1개 (후보 814 · source=aime,math5)
+[단계] vLLM enforce_eager=True 로 생성 (컴파일 경로 우회)
+(MainProcess pid=1570) INFO 11-19 17:10:35 [api_utils.py:286] non-default args: {'trust_remote_code': True, 'dtype': 'half', 'max_model_len': 2304, 'gpu_memory_utilization': 0.9, 'max_num_seqs': 4, 'disable_log_stats': True, 'enforce_eager': True, 'model': 'Skywork/Skywork-OR1-Math-7B'}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+문제풀 1개 (후보 814 · source=aime,math5)
+[단계] vLLM enforce_eager=True 로 생성 (컴파일 경로 우회)
+(MainProcess pid=1570) INFO 11-19 17:10:35 [api_utils.py:286] non-default args: {'trust_remote_code': True, 'dtype': 'half', 'max_model_len': 2304, 'gpu_memory_utilization': 0.9, 'max_num_seqs': 4, 'disable_log_stats': True, 'enforce_eager': True, 'model': 'Skywork/Skywork-OR1-Math-7B'}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+(MainProcess pid=1570) INFO 11-19 17:10:44 [model.py:699] Resolved architecture: Qwen2ForCausalLM
+(MainProcess pid=1570) WARNING 11-19 17:10:44 [model.py:2442] Casting torch.bfloat16 to torch.float16.
+(MainProcess pid=1570) INFO 11-19 17:10:44 [model.py:2109] Using max model len 2304
+(MainProcess pid=1570) INFO 11-19 17:10:44 [scheduler.py:308] Chunked prefill is enabled with max_num_batched_tokens=8192.
+(MainProcess pid=1570) WARNING 11-19 17:10:44 [vllm.py:1706] Enforce eager set, disabling torch.compile, CUDAGraphs, and JIT kernel warmup. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none and --kernel_config.enable_jit_warmup=False
+(MainProcess pid=1570) WARNING 11-19 17:10:44 [vllm.py:1750] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+(MainProcess pid=1570) INFO 11-19 17:10:44 [kernel.py:408] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native'])
+(MainProcess pid=1570) INFO 11-19 17:10:44 [vllm.py:1968] Cudagraph is disabled under eager mode
+(MainProcess pid=1570) INFO 11-19 17:10:44 [compilation.py:331] Enabled custom fusions: norm_quant, act_quant
+(EngineCore pid=1926) INFO 11-19 17:10:49 [core.py:129] Initializing a V1 LLM engine (v0.31.0) with config: model='Skywork/Skywork-OR1-Math-7B', speculative_config=None, tokenizer='Skywork/Skywork-OR1-Math-7B', skip_tokenizer_init=False, tokenizer_mode=auto, revision=main, tokenizer_revision=main, trust_remote_code=True, dtype=torch.float16, max_seq_len=2304, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=True, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=Skywork/Skywork-OR1-Math-7B, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.NONE: 0>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['all'], 'ir_enable_torch_wrap': False, 'splitting_ops': [], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': [], 'compile_ranges_endpoints': [8192], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.NONE: 0>, 'cudagraph_num_of_warmups': 0, 'cudagraph_capture_sizes': [], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 0, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_cutedsl_warmup=True, enable_jit_warmup=False, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None)
+(EngineCore pid=1926) INFO 11-19 17:10:49 [parallel_state.py:1825] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_ed6210e3672b4ca4b890c459034b6f89 backend=nccl
+(EngineCore pid=1926) INFO 11-19 17:10:50 [parallel_state.py:2269] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank N/A, EPLB rank N/A
+(EngineCore pid=1926) INFO 11-19 17:10:50 [gpu_worker.py:479] Using V2 Model Runner
+(EngineCore pid=1926) INFO 11-19 17:10:50 [model_runner.py:375] Loading model from scratch...
+(EngineCore pid=1926) INFO 11-19 17:10:51 [cuda.py:526] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].
+(EngineCore pid=1926) INFO 11-19 17:10:51 [flash_attn.py:1167] Using FlashAttention version 2
+(EngineCore pid=1926) INFO 11-19 17:11:34 [weight_utils.py:523] Time spent downloading weights for Skywork/Skywork-OR1-Math-7B: 42.656156 seconds
+(EngineCore pid=1926) INFO 11-19 17:11:34 [weight_utils.py:1063] Filesystem type for checkpoints: OVERLAY. Checkpoint size: 14.19 GiB. Available RAM: 188.22 GiB.
+(EngineCore pid=1926) INFO 11-19 17:11:34 [weight_utils.py:1086] Auto-prefetch is disabled because the filesystem (OVERLAY) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+
+Loading safetensors checkpoint shards:   0% Completed | 0/4 [00:00<?, ?it/s]
+
+Loading safetensors checkpoint shards:  25% Completed | 1/4 [00:00<00:01,  1.74it/s]
+
+Loading safetensors checkpoint shards:  50% Completed | 2/4 [00:01<00:01,  1.31it/s]
+
+Loading safetensors checkpoint shards:  75% Completed | 3/4 [00:02<00:00,  1.29it/s]
+
+Loading safetensors checkpoint shards: 100% Completed | 4/4 [00:02<00:00,  1.67it/s]
+
+Loading safetensors checkpoint shards: 100% Completed | 4/4 [00:02<00:00,  1.55it/s]
+
+(EngineCore pid=1926) INFO 11-19 17:11:37 [default_loader.py:484] Loading weights took 2.65 seconds
+(EngineCore pid=1926) INFO 11-19 17:11:38 [model_runner.py:407] Model loading took 14.32 GiB memory and 47.472117 seconds
+(EngineCore pid=1926) INFO 11-19 17:11:38 [topk_topp_sampler.py:124] Using FlashInfer for top-p & top-k sampling.
+(EngineCore pid=1926) INFO 11-19 17:11:38 [torch_utils.py:286] Reducing Torch threads from 15 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
+(EngineCore pid=1926) INFO 11-19 17:11:38 [utils.py:343] Using LBNHC KV cache layout.
+(EngineCore pid=1926) INFO 11-19 17:11:40 [gpu_worker.py:692] Available KV cache memory: 55.79 GiB
+(EngineCore pid=1926) INFO 11-19 17:11:40 [kv_cache_utils.py:2464] GPU KV cache size: 1,044,640 tokens, Maximum concurrency for 2,304 tokens per request: 453.40x
+(EngineCore pid=1926) INFO 11-19 17:11:40 [gpu_worker.py:955] Free memory on device (78.84/79.25 GiB) on startup. Desired GPU memory utilization is (0.9, 71.33 GiB). Actual usage is 14.45 GiB for consumed memory (weights + non-torch), 1.09 GiB for peak activation, and 0.0 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=59747307930` (55.64 GiB) to fit into requested memory, or `--kv-cache-memory=67811342336` (63.15 GiB) to fully utilize gpu memory. Current kv cache memory in use is 55.79 GiB.
+(EngineCore pid=1926) INFO 11-19 17:11:41 [core.py:380] init engine (profile, create kv cache, warmup model) took 3.17 s
+(EngineCore pid=1926) INFO 11-19 17:11:41 [kernel.py:408] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native'])
+(MainProcess pid=1570) INFO 11-19 17:11:42 [hf.py:646] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+[디토큰화] 안전 경로 확보 TokenizersBackend — o.token_ids 를 다시 디코드한다
+[Gen] vLLM · max_model_len=2304 · vLLM토크나이저 TokenizerPoolCachedQwen2Tokenizer · 디코드 TokenizersBackend
+
+Rendering prompts:   0%|          | 0/1 [00:00<?, ?it/s]
+Rendering prompts: 100%|██████████| 1/1 [00:00<00:00, 769.60it/s]
+
+Processed prompts:   0%|          | 0/2 [00:00<?, ?it/s, est. speed input: 0.00 toks/s, output: 0.00 toks/s]
+Processed prompts: 100%|██████████| 2/2 [00:07<00:00,  3.77s/it, est. speed input: 42.49 toks/s, output: 67.98 toks/s]
+Processed prompts: 100%|██████████| 2/2 [00:07<00:00,  3.77s/it, est. speed input: 42.49 toks/s, output: 67.98 toks/s]
+Processed prompts: 100%|██████████| 2/2 [00:07<00:00,  3.77s/it, est. speed input: 42.49 toks/s, output: 67.98 toks/s]
+[디토큰화 계측] 샘플 누적 2 · vLLM o.text 마커 0 · 쓰는 텍스트 마커 0 · 두 텍스트가 다른 샘플 0
+[단계] 스모크: 샘플 2개 × 256토큰 · 쓰는 텍스트 마커 **0** · acc_of 경고 **0** · vLLM o.text 마커 누적 0 · 두 텍스트가 다른 샘플 0/2
+[단계] 스모크 샘플 앞 160자: 'Okay, so I have this problem where I need to find three distinct integers a, b, c. They satisfy two main conditions: first, their product is 17955, and second, '
+(MainProcess pid=1570) INFO 11-19 17:11:51 [utils.py:638] [shutdown] Process manager: send sigterm to process EngineCore
+(EngineCore pid=1926) INFO 11-19 17:11:51 [core.py:1409] [shutdown] EngineCore: trigger received signal=SIGTERM
+(EngineCore pid=1926) INFO 11-19 17:11:51 [core.py:1558] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore pid=1926) INFO 11-19 17:11:51 [core.py:1589] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=1926) INFO 11-19 17:11:51 [core.py:1422] [shutdown] EngineCore: exiting busy loop
+[단계] 스모크 통과 — 본 생성으로 간다
+[단계] 모델 Skywork/Skywork-OR1-Math-7B · 문제 814 (offset 0) · k=8 · cap 32768 · source aime,math5
+문제풀 814개 (후보 814 · source=aime,math5)
+[문제고정] 814 -> 20개 · pidx [25, 26, 27, 28, 29, 30]...
+[단계] vLLM enforce_eager=True 로 생성 (컴파일 경로 우회)
+(MainProcess pid=1570) INFO 11-19 17:11:55 [api_utils.py:286] non-default args: {'trust_remote_code': True, 'dtype': 'half', 'max_model_len': 34816, 'gpu_memory_utilization': 0.9, 'max_num_seqs': 32, 'disable_log_stats': True, 'enforce_eager': True, 'model': 'Skywork/Skywork-OR1-Math-7B'}
+(MainProcess pid=1570) INFO 11-19 17:11:55 [model.py:699] Resolved architecture: Qwen2ForCausalLM
+(MainProcess pid=1570) WARNING 11-19 17:11:55 [model.py:2442] Casting torch.bfloat16 to torch.float16.
+(MainProcess pid=1570) INFO 11-19 17:11:55 [model.py:2109] Using max model len 34816
+(MainProcess pid=1570) INFO 11-19 17:11:55 [kernel.py:408] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native'])
+(EngineCore pid=2224) INFO 11-19 17:11:56 [core.py:129] Initializing a V1 LLM engine (v0.31.0) with config: model='Skywork/Skywork-OR1-Math-7B', speculative_config=None, tokenizer='Skywork/Skywork-OR1-Math-7B', skip_tokenizer_init=False, tokenizer_mode=auto, revision=main, tokenizer_revision=main, trust_remote_code=True, dtype=torch.float16, max_seq_len=34816, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=True, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=Skywork/Skywork-OR1-Math-7B, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.NONE: 0>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['all'], 'ir_enable_torch_wrap': False, 'splitting_ops': [], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': [], 'compile_ranges_endpoints': [8192], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.NONE: 0>, 'cudagraph_num_of_warmups': 0, 'cudagraph_capture_sizes': [], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 0, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_cutedsl_warmup=True, enable_jit_warmup=False, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None)
+(EngineCore pid=2224) INFO 11-19 17:11:57 [parallel_state.py:1825] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_2cc459a0c62a4c90868098021292631b backend=nccl
+(EngineCore pid=2224) INFO 11-19 17:11:57 [parallel_state.py:2269] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank N/A, EPLB rank N/A
+(EngineCore pid=2224) INFO 11-19 17:11:57 [gpu_worker.py:479] Using V2 Model Runner
+(EngineCore pid=2224) INFO 11-19 17:11:58 [model_runner.py:375] Loading model from scratch...
+(EngineCore pid=2224) INFO 11-19 17:11:59 [cuda.py:526] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].
+(EngineCore pid=2224) INFO 11-19 17:11:59 [flash_attn.py:1167] Using FlashAttention version 2
+(EngineCore pid=2224) INFO 11-19 17:11:59 [weight_utils.py:1063] Filesystem type for checkpoints: OVERLAY. Checkpoint size: 14.19 GiB. Available RAM: 187.55 GiB.
+(EngineCore pid=2224) INFO 11-19 17:11:59 [weight_utils.py:1086] Auto-prefetch is disabled because the filesystem (OVERLAY) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+
+Loading safetensors checkpoint shards:   0% Completed | 0/4 [00:00<?, ?it/s]
+
+Loading safetensors checkpoint shards:  25% Completed | 1/4 [00:00<00:01,  1.75it/s]
+
+Loading safetensors checkpoint shards:  50% Completed | 2/4 [00:01<00:01,  1.09it/s]
+
+Loading safetensors checkpoint shards:  75% Completed | 3/4 [00:02<00:00,  1.02it/s]
+
+Loading safetensors checkpoint shards: 100% Completed | 4/4 [00:03<00:00,  1.23it/s]
+
+Loading safetensors checkpoint shards: 100% Completed | 4/4 [00:03<00:00,  1.20it/s]
+
+(EngineCore pid=2224) INFO 11-19 17:12:03 [default_loader.py:484] Loading weights took 3.47 seconds
+(EngineCore pid=2224) INFO 11-19 17:12:03 [model_runner.py:407] Model loading took 14.32 GiB memory and 5.533904 seconds
+(EngineCore pid=2224) INFO 11-19 17:12:03 [topk_topp_sampler.py:124] Using FlashInfer for top-p & top-k sampling.
+(EngineCore pid=2224) INFO 11-19 17:12:03 [torch_utils.py:286] Reducing Torch threads from 15 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
+(EngineCore pid=2224) INFO 11-19 17:12:03 [utils.py:343] Using LBNHC KV cache layout.
+
+Loading safetensors checkpoint shards:  50% Completed | 2/4 [00:01<00:01,  1.09it/s]
+
+Loading safetensors checkpoint shards:  75% Completed | 3/4 [00:02<00:00,  1.02it/s]
+
+Loading safetensors checkpoint shards: 100% Completed | 4/4 [00:03<00:00,  1.23it/s]
+
+Loading safetensors checkpoint shards: 100% Completed | 4/4 [00:03<00:00,  1.20it/s]
+
+(EngineCore pid=2224) INFO 11-19 17:12:03 [default_loader.py:484] Loading weights took 3.47 seconds
+(EngineCore pid=2224) INFO 11-19 17:12:03 [model_runner.py:407] Model loading took 14.32 GiB memory and 5.533904 seconds
+(EngineCore pid=2224) INFO 11-19 17:12:03 [topk_topp_sampler.py:124] Using FlashInfer for top-p & top-k sampling.
+(EngineCore pid=2224) INFO 11-19 17:12:03 [torch_utils.py:286] Reducing Torch threads from 15 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
+(EngineCore pid=2224) INFO 11-19 17:12:03 [utils.py:343] Using LBNHC KV cache layout.
+(EngineCore pid=2224) INFO 11-19 17:12:05 [gpu_worker.py:692] Available KV cache memory: 55.77 GiB
+(EngineCore pid=2224) INFO 11-19 17:12:05 [kv_cache_utils.py:2464] GPU KV cache size: 1,044,240 tokens, Maximum concurrency for 34,816 tokens per request: 29.99x
+(EngineCore pid=2224) INFO 11-19 17:12:05 [gpu_worker.py:955] Free memory on device (78.84/79.25 GiB) on startup. Desired GPU memory utilization is (0.9, 71.33 GiB). Actual usage is 14.47 GiB for consumed memory (weights + non-torch), 1.09 GiB for peak activation, and 0.0 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=59724239258` (55.62 GiB) to fit into requested memory, or `--kv-cache-memory=67788273664` (63.13 GiB) to fully utilize gpu memory. Current kv cache memory in use is 55.77 GiB.
+(EngineCore pid=2224) INFO 11-19 17:12:06 [core.py:380] init engine (profile, create kv cache, warmup model) took 2.32 s
+(EngineCore pid=2224) INFO 11-19 17:12:06 [kernel.py:408] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native'])
+[디토큰화] 안전 경로 확보 TokenizersBackend — o.token_ids 를 다시 디코드한다
+[Gen] vLLM · max_model_len=34816 · vLLM토크나이저 TokenizerPoolCachedQwen2Tokenizer · 디코드 TokenizersBackend
+
+Rendering prompts:   0%|          | 0/20 [00:00<?, ?it/s]
+Rendering prompts: 100%|██████████| 20/20 [00:00<00:00, 1179.83it/s]
+
+Processed prompts:   0%|          | 0/160 [00:00<?, ?it/s, est. speed input: 0.00 toks/s, output: 0.00 toks/s]
+Processed prompts:   5%|▌         | 8/160 [04:12<1:19:50, 31.52s/it, est. speed input: 3.17 toks/s, output: 336.18 toks/s]
+Processed prompts:  10%|█         | 16/160 [04:48<37:37, 15.68s/it, est. speed input: 8.36 toks/s, output: 591.92 toks/s] 
+Processed prompts:  15%|█▌        | 24/160 [09:46<57:47, 25.50s/it, est. speed input: 5.72 toks/s, output: 426.68 toks/s]
+Processed prompts:  20%|██        | 32/160 [12:42<51:28, 24.13s/it, est. speed input: 5.65 toks/s, output: 541.32 toks/s]
+Processed prompts:  30%|███       | 48/160 [13:32<24:14, 12.99s/it, est. speed input: 9.63 toks/s, output: 896.85 toks/s]
+Processed prompts:  35%|███▌      | 56/160 [14:25<19:28, 11.24s/it, est. speed input: 10.60 toks/s, output: 951.09 toks/s]
+Processed prompts:  40%|████      | 64/160 [15:09<15:24,  9.63s/it, est. speed input: 11.44 toks/s, output: 925.43 toks/s]
+Processed prompts:  45%|████▌     | 72/160 [15:26<10:58,  7.48s/it, est. speed input: 13.69 toks/s, output: 990.80 toks/s]
+Processed prompts:  50%|█████     | 80/160 [18:19<15:27, 11.59s/it, est. speed input: 12.52 toks/s, output: 965.15 toks/s]
+Processed prompts:  55%|█████▌    | 88/160 [18:26<10:09,  8.46s/it, est. speed input: 13.57 toks/s, output: 996.64 toks/s]
+Processed prompts:  60%|██████    | 96/160 [20:14<10:35,  9.93s/it, est. speed input: 13.10 toks/s, output: 951.02 toks/s]
+Processed prompts:  65%|██████▌   | 104/160 [21:51<09:52, 10.58s/it, est. speed input: 13.21 toks/s, output: 986.30 toks/s]
+Processed prompts:  70%|███████   | 112/160 [22:16<06:41,  8.37s/it, est. speed input: 13.79 toks/s, output: 1032.00 toks/s]
+Processed prompts:  75%|███████▌  | 120/160 [22:49<04:44,  7.12s/it, est. speed input: 14.30 toks/s, output: 1056.81 toks/s]
+Processed prompts:  80%|████████  | 128/160 [26:25<06:56, 13.03s/it, est. speed input: 13.35 toks/s, output: 980.28 toks/s] 
+Processed prompts:  85%|████████▌ | 136/160 [27:14<04:23, 10.97s/it, est. speed input: 13.66 toks/s, output: 1098.44 toks/s]
+Processed prompts:  90%|█████████ | 144/160 [30:24<03:56, 14.81s/it, est. speed input: 12.75 toks/s, output: 1062.80 toks/s]
+Processed prompts:  95%|█████████▌| 152/160 [31:21<01:39, 12.49s/it, est. speed input: 12.96 toks/s, output: 1091.39 toks/s]
+Processed prompts: 100%|██████████| 160/160 [34:07<00:00, 14.99s/it, est. speed input: 12.49 toks/s, output: 1084.98 toks/s]
+Processed prompts: 100%|██████████| 160/160 [34:07<00:00, 14.99s/it, est. speed input: 12.49 toks/s, output: 1084.98 toks/s]
+Processed prompts: 100%|██████████| 160/160 [34:07<00:00, 12.80s/it, est. speed input: 12.49 toks/s, output: 1084.98 toks/s]
+[디토큰화 계측] 샘플 누적 160 · vLLM o.text 마커 0 · 쓰는 텍스트 마커 0 · 두 텍스트가 다른 샘플 0
+[선별] 20문제 × k=8 · 2049s · 1084.7 tok/s
+  정확도 분포: n=20 · 0 3 · 1 7 · 대역(0.5, 1.0) 채택 **16**
+[텍스트 저장] Skywork-OR1-Math-7B_v2_screen_texts.json · 20행 · 샘플 160 · BPE 마커 0 · 6.3 MB
+
+Rendering prompts:   0%|          | 0/44 [00:00<?, ?it/s]
+Rendering prompts: 100%|██████████| 44/44 [00:00<00:00, 1457.52it/s]
+
+Processed prompts:   0%|          | 0/352 [00:00<?, ?it/s, est. speed input: 0.00 toks/s, output: 0.00 toks/s]
+Processed prompts:   2%|▏         | 8/352 [05:47<4:09:03, 43.44s/it, est. speed input: 4.79 toks/s, output: 273.45 toks/s]
+Processed prompts:   5%|▍         | 16/352 [09:52<3:21:04, 35.91s/it, est. speed input: 4.21 toks/s, output: 285.48 toks/s]
+Processed prompts:   7%|▋         | 24/352 [09:59<1:48:47, 19.90s/it, est. speed input: 6.86 toks/s, output: 474.27 toks/s]
+Processed prompts:   9%|▉         | 32/352 [10:07<1:06:24, 12.45s/it, est. speed input: 9.58 toks/s, output: 631.21 toks/s]
+Processed prompts:  11%|█▏        | 40/352 [11:43<1:03:53, 12.29s/it, est. speed input: 9.70 toks/s, output: 796.87 toks/s]
+Processed prompts:  14%|█▎        | 48/352 [12:47<54:52, 10.83s/it, est. speed input: 10.33 toks/s, output: 954.54 toks/s] 
+Processed prompts:  16%|█▌        | 56/352 [12:52<36:58,  7.50s/it, est. speed input: 11.43 toks/s, output: 1055.42 toks/s]
+Processed prompts:  18%|█▊        | 64/352 [13:14<28:42,  5.98s/it, est. speed input: 12.28 toks/s, output: 1116.53 toks/s]
+Processed prompts:  20%|██        | 72/352 [13:57<26:58,  5.78s/it, est. speed input: 12.82 toks/s, output: 1159.69 toks/s]
+Processed prompts:  23%|██▎       | 80/352 [14:22<22:34,  4.98s/it, est. speed input: 13.69 toks/s, output: 1220.45 toks/s]
+Processed prompts:  25%|██▌       | 88/352 [17:35<47:35, 10.82s/it, est. speed input: 12.57 toks/s, output: 1074.33 toks/s]
+Processed prompts:  27%|██▋       | 96/352 [21:31<1:10:21, 16.49s/it, est. speed input: 11.33 toks/s, output: 958.14 toks/s]
+Processed prompts:  30%|██▉       | 104/352 [23:06<1:02:24, 15.10s/it, est. speed input: 11.37 toks/s, output: 975.14 toks/s]
+Processed prompts:  32%|███▏      | 112/352 [23:19<44:10, 11.05s/it, est. speed input: 12.23 toks/s, output: 1071.82 toks/s] 
+Processed prompts:  34%|███▍      | 120/352 [24:53<43:30, 11.25s/it, est. speed input: 12.26 toks/s, output: 1094.75 toks/s]
+Processed prompts:  36%|███▋      | 128/352 [28:05<56:16, 15.07s/it, est. speed input: 11.73 toks/s, output: 1044.46 toks/s]
+Processed prompts:  39%|███▊      | 136/352 [28:24<40:37, 11.28s/it, est. speed input: 12.35 toks/s, output: 1043.24 toks/s]
+Processed prompts:  41%|████      | 144/352 [28:54<31:15,  9.02s/it, est. speed input: 12.96 toks/s, output: 1098.64 toks/s]
+Processed prompts:  43%|████▎     | 152/352 [29:05<22:22,  6.71s/it, est. speed input: 13.67 toks/s, output: 1101.22 toks/s]
+Processed prompts:  45%|████▌     | 160/352 [29:12<15:54,  4.97s/it, est. speed input: 14.48 toks/s, output: 1164.97 toks/s]
+Processed prompts:  48%|████▊     | 168/352 [29:22<11:49,  3.85s/it, est. speed input: 15.68 toks/s, output: 1214.18 toks/s]
+Processed prompts:  50%|█████     | 176/352 [30:10<13:11,  4.50s/it, est. speed input: 15.98 toks/s, output: 1200.56 toks/s]
+Processed prompts:  52%|█████▏    | 184/352 [30:13<09:07,  3.26s/it, est. speed input: 16.65 toks/s, output: 1231.45 toks/s]
+Processed prompts:  55%|█████▍    | 192/352 [30:26<07:22,  2.77s/it, est. speed input: 17.78 toks/s, output: 1270.35 toks/s]
+Processed prompts:  55%|█████▍    | 192/352 [30:26<07:22,  2.77s/it, est. speed input: 17.78 toks/s, output: 1270.35 toks/s]
+Processed prompts:  57%|█████▋    | 200/352 [30:45<06:40,  2.63s/it, est. speed input: 18.36 toks/s, output: 1277.33 toks/s]
+Processed prompts:  59%|█████▉    | 208/352 [35:07<28:03, 11.69s/it, est. speed input: 16.49 toks/s, output: 1147.10 toks/s]
+Processed prompts:  61%|██████▏   | 216/352 [35:23<19:51,  8.76s/it, est. speed input: 16.94 toks/s, output: 1177.10 toks/s]
+Processed prompts:  64%|██████▎   | 224/352 [36:02<16:12,  7.60s/it, est. speed input: 17.75 toks/s, output: 1207.10 toks/s]
+Processed prompts:  66%|██████▌   | 232/352 [36:11<11:17,  5.65s/it, est. speed input: 18.11 toks/s, output: 1228.12 toks/s]
+Processed prompts:  68%|██████▊   | 240/352 [38:58<19:04, 10.22s/it, est. speed input: 17.24 toks/s, output: 1163.95 toks/s]
+Processed prompts:  70%|███████   | 248/352 [39:14<13:27,  7.77s/it, est. speed input: 17.59 toks/s, output: 1211.27 toks/s]
+Processed prompts:  70%|███████   | 248/352 [39:14<13:27,  7.77s/it, est. speed input: 17.59 toks/s, output: 1211.27 toks/s]
+Processed prompts:  73%|███████▎  | 256/352 [39:42<10:21,  6.48s/it, est. speed input: 17.86 toks/s, output: 1242.55 toks/s]
+Processed prompts:  75%|███████▌  | 264/352 [40:42<09:58,  6.80s/it, est. speed input: 17.89 toks/s, output: 1242.19 toks/s]
+Processed prompts:  77%|███████▋  | 272/352 [41:53<09:53,  7.41s/it, est. speed input: 17.89 toks/s, output: 1239.13 toks/s]
+Processed prompts:  80%|███████▉  | 280/352 [45:42<16:32, 13.78s/it, est. speed input: 16.74 toks/s, output: 1184.62 toks/s]
+Processed prompts:  82%|████████▏ | 288/352 [47:39<14:58, 14.04s/it, est. speed input: 16.47 toks/s, output: 1171.40 toks/s]
+Processed prompts:  84%|████████▍ | 296/352 [49:18<12:37, 13.52s/it, est. speed input: 16.29 toks/s, output: 1179.54 toks/s]
+Processed prompts:  86%|████████▋ | 304/352 [49:22<07:42,  9.63s/it, est. speed input: 16.60 toks/s, output: 1222.00 toks/s]
+Processed prompts:  86%|████████▋ | 304/352 [49:22<07:42,  9.63s/it, est. speed input: 16.60 toks/s, output: 1222.00 toks/s]
+Processed prompts:  89%|████████▊ | 312/352 [54:40<12:25, 18.65s/it, est. speed input: 15.34 toks/s, output: 1138.09 toks/s]
+Processed prompts:  91%|█████████ | 320/352 [55:37<08:07, 15.22s/it, est. speed input: 15.41 toks/s, output: 1166.42 toks/s]
+Processed prompts:  93%|█████████▎| 328/352 [59:17<07:33, 18.88s/it, est. speed input: 14.80 toks/s, output: 1129.82 toks/s]
+Processed prompts:  95%|█████████▌| 336/352 [59:59<03:56, 14.80s/it, est. speed input: 14.96 toks/s, output: 1175.97 toks/s]
+Processed prompts:  98%|█████████▊| 344/352 [1:00:21<01:29, 11.17s/it, est. speed input: 15.23 toks/s, output: 1215.39 toks/s]
+Processed prompts: 100%|██████████| 352/352 [1:01:48<00:00, 11.08s/it, est. speed input: 15.21 toks/s, output: 1245.98 toks/s]
+Processed prompts: 100%|██████████| 352/352 [1:01:48<00:00, 11.08s/it, est. speed input: 15.21 toks/s, output: 1245.98 toks/s]
+Processed prompts: 100%|██████████| 352/352 [1:01:48<00:00, 10.53s/it, est. speed input: 15.21 toks/s, output: 1245.98 toks/s]
+[디토큰화 계측] 샘플 누적 512 · vLLM o.text 마커 0 · 쓰는 텍스트 마커 0 · 두 텍스트가 다른 샘플 0
+[변형] 44건 × k=8 · 3709s · 1245.5 tok/s
+[텍스트 저장] Skywork-OR1-Math-7B_v2_var_texts.json · 44행 · 샘플 352 · BPE 마커 0 · 13.1 MB
+[라벨] 채택 16 · 라벨 13 (robust 7 / spurious 6) · 중간대역 제외 3 · gen_cap 32768
+[대조라벨] label_fin 12건 (robust 6 / spurious 6) · 주라벨과 일치 12/12
+[원인] spurious 쪽 변형 실패: 미완주 8 · 오답 45 (미완주 비중 15%) — 높으면 길이 아티팩트 의심
+(MainProcess pid=1570) INFO 11-19 18:48:05 [utils.py:638] [shutdown] Process manager: send sigterm to process EngineCore
+(EngineCore pid=2224) INFO 11-19 18:48:05 [core.py:1409] [shutdown] EngineCore: trigger received signal=SIGTERM
+(EngineCore pid=2224) INFO 11-19 18:48:05 [core.py:1558] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore pid=2224) INFO 11-19 18:48:05 [core.py:1589] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=2224) INFO 11-19 18:48:05 [core.py:1422] [shutdown] EngineCore: exiting busy loop
+[done] Skywork-OR1-Math-7B · 5760s
+[단계] 완료 5774s · 문제당 7s
+[단계] 산출 파일 ['Skywork-OR1-Math-7B_v2_labels.json', 'Skywork-OR1-Math-7B_v2_screen.json', 'Skywork-OR1-Math-7B_v2_screen_texts.json', 'Skywork-OR1-Math-7B_v2_var_texts.json']

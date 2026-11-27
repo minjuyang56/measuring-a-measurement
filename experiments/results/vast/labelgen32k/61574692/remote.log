@@ -1,0 +1,147 @@
+[단계] C 컴파일러 없음 — 설치
+debconf: delaying package configuration, since apt-utils is not installed
+[단계] cc=/usr/bin/cc
+Python 3.11.9
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+[단계] vllm 0.31.0
+[단계] 로드 variants_official.py
+[단계] 로드 variants_nonofficial.py
+[단계] 로드 solve_common.py
+[단계] 로드 genlab_v2.py
+문제풀 1개 (후보 814 · source=aime,math5)
+[단계] vLLM enforce_eager=True 로 생성 (컴파일 경로 우회)
+(MainProcess pid=1442) INFO 11-20 04:29:53 [api_utils.py:286] non-default args: {'trust_remote_code': True, 'dtype': 'half', 'max_model_len': 2304, 'gpu_memory_utilization': 0.9, 'max_num_seqs': 4, 'disable_log_stats': True, 'enforce_eager': True, 'model': 'Skywork/Skywork-OR1-Math-7B'}
+(MainProcess pid=1442) INFO 11-20 04:30:00 [model.py:699] Resolved architecture: Qwen2ForCausalLM
+(MainProcess pid=1442) WARNING 11-20 04:30:00 [model.py:2442] Casting torch.bfloat16 to torch.float16.
+(MainProcess pid=1442) INFO 11-20 04:30:00 [model.py:2109] Using max model len 2304
+(MainProcess pid=1442) INFO 11-20 04:30:00 [scheduler.py:308] Chunked prefill is enabled with max_num_batched_tokens=9216.
+(MainProcess pid=1442) WARNING 11-20 04:30:00 [vllm.py:1706] Enforce eager set, disabling torch.compile, CUDAGraphs, and JIT kernel warmup. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none and --kernel_config.enable_jit_warmup=False
+(MainProcess pid=1442) WARNING 11-20 04:30:00 [vllm.py:1750] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+(MainProcess pid=1442) INFO 11-20 04:30:00 [kernel.py:408] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native'])
+(MainProcess pid=1442) INFO 11-20 04:30:00 [vllm.py:1968] Cudagraph is disabled under eager mode
+(MainProcess pid=1442) INFO 11-20 04:30:00 [compilation.py:331] Enabled custom fusions: norm_quant, act_quant
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+(EngineCore pid=1990) INFO 11-20 04:30:09 [core.py:129] Initializing a V1 LLM engine (v0.31.0) with config: model='Skywork/Skywork-OR1-Math-7B', speculative_config=None, tokenizer='Skywork/Skywork-OR1-Math-7B', skip_tokenizer_init=False, tokenizer_mode=auto, revision=main, tokenizer_revision=main, trust_remote_code=True, dtype=torch.float16, max_seq_len=2304, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=True, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=Skywork/Skywork-OR1-Math-7B, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.NONE: 0>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['all'], 'ir_enable_torch_wrap': False, 'splitting_ops': [], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': [], 'compile_ranges_endpoints': [9216], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.NONE: 0>, 'cudagraph_num_of_warmups': 0, 'cudagraph_capture_sizes': [], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 0, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_cutedsl_warmup=True, enable_jit_warmup=False, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None)
+(EngineCore pid=1990) INFO 11-20 04:30:09 [parallel_state.py:1825] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_588001b9c7ec4207b0737d4d15b8e978 backend=nccl
+(EngineCore pid=1990) INFO 11-20 04:30:09 [parallel_state.py:2269] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank N/A, EPLB rank N/A
+(EngineCore pid=1990) INFO 11-20 04:30:09 [gpu_worker.py:479] Using V2 Model Runner
+(EngineCore pid=1990) INFO 11-20 04:30:10 [model_runner.py:375] Loading model from scratch...
+(EngineCore pid=1990) INFO 11-20 04:30:11 [cuda.py:526] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].
+(EngineCore pid=1990) INFO 11-20 04:30:11 [flash_attn.py:1167] Using FlashAttention version 3
+(EngineCore pid=1990) INFO 11-20 04:32:21 [weight_utils.py:523] Time spent downloading weights for Skywork/Skywork-OR1-Math-7B: 129.416054 seconds
+(EngineCore pid=1990) INFO 11-20 04:32:21 [weight_utils.py:1063] Filesystem type for checkpoints: OVERLAY. Checkpoint size: 14.19 GiB. Available RAM: 141.74 GiB.
+(EngineCore pid=1990) INFO 11-20 04:32:21 [weight_utils.py:1086] Auto-prefetch is disabled because the filesystem (OVERLAY) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+
+Loading safetensors checkpoint shards:   0% Completed | 0/4 [00:00<?, ?it/s]
+
+Loading safetensors checkpoint shards:  25% Completed | 1/4 [00:00<00:02,  1.00it/s]
+
+Loading safetensors checkpoint shards:  50% Completed | 2/4 [00:02<00:02,  1.06s/it]
+
+Loading safetensors checkpoint shards:  75% Completed | 3/4 [00:03<00:01,  1.03s/it]
+
+Loading safetensors checkpoint shards: 100% Completed | 4/4 [00:03<00:00,  1.36it/s]
+
+Loading safetensors checkpoint shards: 100% Completed | 4/4 [00:03<00:00,  1.18it/s]
+
+(EngineCore pid=1990) INFO 11-20 04:32:24 [default_loader.py:484] Loading weights took 3.40 seconds
+(EngineCore pid=1990) INFO 11-20 04:32:25 [model_runner.py:407] Model loading took 14.32 GiB memory and 135.148453 seconds
+(EngineCore pid=1990) INFO 11-20 04:32:25 [topk_topp_sampler.py:124] Using FlashInfer for top-p & top-k sampling.
+(EngineCore pid=1990) INFO 11-20 04:32:25 [torch_utils.py:286] Reducing Torch threads from 61 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
+(EngineCore pid=1990) INFO 11-20 04:32:25 [utils.py:343] Using LBNHC KV cache layout.
+(EngineCore pid=1990) INFO 11-20 04:32:27 [gpu_worker.py:692] Available KV cache memory: 67.95 GiB
+
+Loading safetensors checkpoint shards:  50% Completed | 2/4 [00:02<00:02,  1.06s/it]
+
+Loading safetensors checkpoint shards:  75% Completed | 3/4 [00:03<00:01,  1.03s/it]
+
+Loading safetensors checkpoint shards: 100% Completed | 4/4 [00:03<00:00,  1.36it/s]
+
+Loading safetensors checkpoint shards: 100% Completed | 4/4 [00:03<00:00,  1.18it/s]
+
+(EngineCore pid=1990) INFO 11-20 04:32:24 [default_loader.py:484] Loading weights took 3.40 seconds
+(EngineCore pid=1990) INFO 11-20 04:32:25 [model_runner.py:407] Model loading took 14.32 GiB memory and 135.148453 seconds
+(EngineCore pid=1990) INFO 11-20 04:32:25 [topk_topp_sampler.py:124] Using FlashInfer for top-p & top-k sampling.
+(EngineCore pid=1990) INFO 11-20 04:32:25 [torch_utils.py:286] Reducing Torch threads from 61 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
+(EngineCore pid=1990) INFO 11-20 04:32:25 [utils.py:343] Using LBNHC KV cache layout.
+(EngineCore pid=1990) INFO 11-20 04:32:27 [gpu_worker.py:692] Available KV cache memory: 67.95 GiB
+(EngineCore pid=1990) INFO 11-20 04:32:27 [kv_cache_utils.py:2464] GPU KV cache size: 1,272,240 tokens, Maximum concurrency for 2,304 tokens per request: 552.19x
+(EngineCore pid=1990) INFO 11-20 04:32:27 [gpu_worker.py:955] Free memory on device (92.56/93.08 GiB) on startup. Desired GPU memory utilization is (0.9, 83.77 GiB). Actual usage is 14.6 GiB for consumed memory (weights + non-torch), 1.23 GiB for peak activation, and 0.0 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=72798920295` (67.8 GiB) to fit into requested memory, or `--kv-cache-memory=82240665600` (76.59 GiB) to fully utilize gpu memory. Current kv cache memory in use is 67.95 GiB.
+(EngineCore pid=1990) INFO 11-20 04:32:28 [core.py:380] init engine (profile, create kv cache, warmup model) took 2.51 s
+(EngineCore pid=1990) INFO 11-20 04:32:28 [kernel.py:408] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native'])
+(MainProcess pid=1442) INFO 11-20 04:32:30 [hf.py:646] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+[디토큰화] 안전 경로 확보 TokenizersBackend — o.token_ids 를 다시 디코드한다
+[Gen] vLLM · max_model_len=2304 · vLLM토크나이저 TokenizerPoolCachedQwen2Tokenizer · 디코드 TokenizersBackend
+
+Rendering prompts:   0%|          | 0/1 [00:00<?, ?it/s]
+Rendering prompts: 100%|██████████| 1/1 [00:00<00:00, 422.98it/s]
+
+Processed prompts:   0%|          | 0/2 [00:00<?, ?it/s, est. speed input: 0.00 toks/s, output: 0.00 toks/s]
+Processed prompts: 100%|██████████| 2/2 [00:04<00:00,  2.18s/it, est. speed input: 73.33 toks/s, output: 117.32 toks/s]
+Processed prompts: 100%|██████████| 2/2 [00:04<00:00,  2.18s/it, est. speed input: 73.33 toks/s, output: 117.32 toks/s]
+Processed prompts: 100%|██████████| 2/2 [00:04<00:00,  2.18s/it, est. speed input: 73.33 toks/s, output: 117.32 toks/s]
+[디토큰화 계측] 샘플 누적 2 · vLLM o.text 마커 0 · 쓰는 텍스트 마커 0 · 두 텍스트가 다른 샘플 0
+[단계] 스모크: 샘플 2개 × 256토큰 · 쓰는 텍스트 마커 **0** · acc_of 경고 **0** · vLLM o.text 마커 누적 0 · 두 텍스트가 다른 샘플 0/2
+[단계] 스모크 샘플 앞 160자: 'Okay, so I have this problem where I need to find three distinct integers a, b, c. They satisfy two main conditions: first, their product is 17955, and second, '
+(MainProcess pid=1442) INFO 11-20 04:32:36 [utils.py:638] [shutdown] Process manager: send sigterm to process EngineCore
+(EngineCore pid=1990) INFO 11-20 04:32:36 [core.py:1409] [shutdown] EngineCore: trigger received signal=SIGTERM
+(EngineCore pid=1990) INFO 11-20 04:32:36 [core.py:1558] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore pid=1990) INFO 11-20 04:32:36 [core.py:1589] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=1990) INFO 11-20 04:32:36 [core.py:1422] [shutdown] EngineCore: exiting busy loop
+[단계] 스모크 통과 — 본 생성으로 간다
+[단계] 모델 Skywork/Skywork-OR1-Math-7B · 문제 814 (offset 0) · k=8 · cap 32768 · source aime,math5
+문제풀 814개 (후보 814 · source=aime,math5)
+[문제고정] 814 -> 60개 · pidx [328, 329, 330, 331, 332, 333]...
+[단계] vLLM enforce_eager=True 로 생성 (컴파일 경로 우회)
+(MainProcess pid=1442) INFO 11-20 04:32:45 [api_utils.py:286] non-default args: {'trust_remote_code': True, 'dtype': 'half', 'max_model_len': 34816, 'gpu_memory_utilization': 0.9, 'max_num_seqs': 32, 'disable_log_stats': True, 'enforce_eager': True, 'model': 'Skywork/Skywork-OR1-Math-7B'}
+(MainProcess pid=1442) INFO 11-20 04:32:46 [model.py:699] Resolved architecture: Qwen2ForCausalLM
+(MainProcess pid=1442) WARNING 11-20 04:32:46 [model.py:2442] Casting torch.bfloat16 to torch.float16.
+(MainProcess pid=1442) INFO 11-20 04:32:46 [model.py:2109] Using max model len 34816
+(MainProcess pid=1442) INFO 11-20 04:32:46 [scheduler.py:308] Chunked prefill is enabled with max_num_batched_tokens=16384.
+(MainProcess pid=1442) INFO 11-20 04:32:46 [kernel.py:408] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native'])
+(EngineCore pid=2664) INFO 11-20 04:32:47 [core.py:129] Initializing a V1 LLM engine (v0.31.0) with config: model='Skywork/Skywork-OR1-Math-7B', speculative_config=None, tokenizer='Skywork/Skywork-OR1-Math-7B', skip_tokenizer_init=False, tokenizer_mode=auto, revision=main, tokenizer_revision=main, trust_remote_code=True, dtype=torch.float16, max_seq_len=34816, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=True, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=Skywork/Skywork-OR1-Math-7B, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.NONE: 0>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['all'], 'ir_enable_torch_wrap': False, 'splitting_ops': [], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': [], 'compile_ranges_endpoints': [16384], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.NONE: 0>, 'cudagraph_num_of_warmups': 0, 'cudagraph_capture_sizes': [], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 0, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_cutedsl_warmup=True, enable_jit_warmup=False, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None)
+(EngineCore pid=2664) INFO 11-20 04:32:48 [parallel_state.py:1825] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_7df06466cb84430b81b3f5e3e8858648 backend=nccl
+(EngineCore pid=2664) INFO 11-20 04:32:48 [parallel_state.py:2269] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank N/A, EPLB rank N/A
+(EngineCore pid=2664) INFO 11-20 04:32:48 [gpu_worker.py:479] Using V2 Model Runner
+(EngineCore pid=2664) INFO 11-20 04:32:49 [model_runner.py:375] Loading model from scratch...
+(EngineCore pid=2664) INFO 11-20 04:32:49 [cuda.py:526] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].
+(EngineCore pid=2664) INFO 11-20 04:32:49 [flash_attn.py:1167] Using FlashAttention version 3
+(EngineCore pid=2664) INFO 11-20 04:32:50 [weight_utils.py:1063] Filesystem type for checkpoints: OVERLAY. Checkpoint size: 14.19 GiB. Available RAM: 141.93 GiB.
+(EngineCore pid=2664) INFO 11-20 04:32:50 [weight_utils.py:1086] Auto-prefetch is disabled because the filesystem (OVERLAY) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+
+Loading safetensors checkpoint shards:   0% Completed | 0/4 [00:00<?, ?it/s]
+
+Loading safetensors checkpoint shards:  25% Completed | 1/4 [00:00<00:02,  1.16it/s]
+
+Loading safetensors checkpoint shards:  50% Completed | 2/4 [00:01<00:01,  1.10it/s]
+
+Loading safetensors checkpoint shards:  75% Completed | 3/4 [00:02<00:00,  1.14it/s]
+
+Loading safetensors checkpoint shards: 100% Completed | 4/4 [00:02<00:00,  1.61it/s]
+
+Loading safetensors checkpoint shards: 100% Completed | 4/4 [00:02<00:00,  1.39it/s]
+
+(EngineCore pid=2664) INFO 11-20 04:32:52 [default_loader.py:484] Loading weights took 2.88 seconds
+(EngineCore pid=2664) INFO 11-20 04:32:53 [model_runner.py:407] Model loading took 14.32 GiB memory and 4.700731 seconds
+(EngineCore pid=2664) INFO 11-20 04:32:53 [topk_topp_sampler.py:124] Using FlashInfer for top-p & top-k sampling.
+(EngineCore pid=2664) INFO 11-20 04:32:53 [torch_utils.py:286] Reducing Torch threads from 61 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
+(EngineCore pid=2664) INFO 11-20 04:32:53 [utils.py:343] Using LBNHC KV cache layout.
+(EngineCore pid=2664) INFO 11-20 04:32:55 [gpu_worker.py:692] Available KV cache memory: 67.0 GiB
+(EngineCore pid=2664) INFO 11-20 04:32:55 [kv_cache_utils.py:2464] GPU KV cache size: 1,254,512 tokens, Maximum concurrency for 34,816 tokens per request: 36.03x
+(EngineCore pid=2664) INFO 11-20 04:32:55 [gpu_worker.py:955] Free memory on device (92.56/93.08 GiB) on startup. Desired GPU memory utilization is (0.9, 83.77 GiB). Actual usage is 14.6 GiB for consumed memory (weights + non-torch), 2.17 GiB for peak activation, and 0.0 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=71781801575` (66.85 GiB) to fit into requested memory, or `--kv-cache-memory=81223546880` (75.65 GiB) to fully utilize gpu memory. Current kv cache memory in use is 67.0 GiB.
+(EngineCore pid=2664) INFO 11-20 04:32:55 [core.py:380] init engine (profile, create kv cache, warmup model) took 1.99 s
+(EngineCore pid=2664) INFO 11-20 04:32:55 [kernel.py:408] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native'])
+[디토큰화] 안전 경로 확보 TokenizersBackend — o.token_ids 를 다시 디코드한다
+[Gen] vLLM · max_model_len=34816 · vLLM토크나이저 TokenizerPoolCachedQwen2Tokenizer · 디코드 TokenizersBackend
+
+Rendering prompts:   0%|          | 0/60 [00:00<?, ?it/s]
+Rendering prompts: 100%|██████████| 60/60 [00:00<00:00, 1113.78it/s]
+
+Processed prompts:   0%|          | 0/480 [00:00<?, ?it/s, est. speed input: 0.00 toks/s, output: 0.00 toks/s][디토큰화] 안전 경로 확보 TokenizersBackend — o.token_ids 를 다시 디코드한다
+[Gen] vLLM · max_model_len=34816 · vLLM토크나이저 TokenizerPoolCachedQwen2Tokenizer · 디코드 TokenizersBackend
+
+Rendering prompts:   0%|          | 0/60 [00:00<?, ?it/s]
+Rendering prompts: 100%|██████████| 60/60 [00:00<00:00, 1113.78it/s]
+
+Processed prompts:   0%|          | 0/480 [00:00<?, ?it/s, est. speed input: 0.00 toks/s, output: 0.00 toks/s]
+Processed prompts:   2%|▏         | 8/480 [00:55<54:24,  6.92s/it, est. speed input: 15.76 toks/s, output: 524.68 toks/s]

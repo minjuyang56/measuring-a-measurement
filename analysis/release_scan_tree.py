@@ -37,7 +37,11 @@ RULES = [
                 r"\s*[:=]\s*[\"'][^\"']{12,}[\"']")),
 ]
 #  익명 심사 게이트 (지휘 2026-11-06): 공개 트리에 신원 문자열이 남으면 push 하지 않는다
-IDENT = ["Minju", "minjuyang56", "yangtamin", "yangtmin", "민주", "author", "user"]
+IDENT_REVIEW = ["Minju", "minjuyang56", "yangtamin", "yangtmin", "민주", "author", "user"]
+#  camera-ready 게이트: 저자가 밝혀진 판이라 공개 핸들은 남는다.
+#  그래도 남으면 안 되는 둘은 그대로 검사한다 — 윈도우 사용자명(개인 경로)과 개인 이메일 계정.
+IDENT_CAMERA = ["author", "user"]
+IDENT = IDENT_REVIEW
 CRED_NAMES = {"kaggle.json", ".netrc", "id_rsa", "id_ed25519", "credentials",
               ".env", "secrets.json", "runpod.json", ".pypirc"}
 TEXTY = {".py", ".sh", ".md", ".txt", ".tex", ".json", ".yml", ".yaml", ".cfg",
@@ -59,12 +63,18 @@ def scan_text(txt, where, hits):
 
 
 def main():
-    tree = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("C:/side/aimo-interp-release")
+    global IDENT
+    args = [a for a in sys.argv[1:] if a != "--camera-ready"]
+    cam = "--camera-ready" in sys.argv
+    IDENT = IDENT_CAMERA if cam else IDENT_REVIEW
+    tree = Path(args[0]) if args else Path("C:/side/aimo-interp-release")
     if not tree.is_dir():
         raise SystemExit("트리를 못 찾았다: %s" % tree)
 
     files = [p for p in tree.rglob("*") if p.is_file() and ".git" not in p.parts]
     out("공개 직전 트리 스캔 — %s" % tree)
+    out("  모드: %s" % ("**camera-ready** (공개 핸들은 허용 · 개인정보만 검사)"
+                           if cam else "익명 심사 (신원 7종 전부 금지)"))
     out("  파일 %d개 · %.2f MB" % (len(files), sum(f.stat().st_size for f in files) / 1048576))
 
     hits, cred, zips, scanned = [], [], 0, 0

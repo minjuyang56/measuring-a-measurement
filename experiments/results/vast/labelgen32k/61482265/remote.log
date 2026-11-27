@@ -1,0 +1,14 @@
+Python 3.11.9
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+[단계] vllm 0.34.0
+W1119 16:56:51.272000 701 site-packages/torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1119 16:56:51.272000 701 site-packages/torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1119 16:56:51.272000 701 site-packages/torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+[단계] 로드 variants_official.py
+[단계] 로드 variants_nonofficial.py
+[단계] 로드 solve_common.py
+[단계] 로드 genlab_v2.py
+문제풀 1개 (후보 814 · source=aime,math5)
+[단계] vLLM enforce_eager=True 로 생성 (컴파일 경로 우회)
+(MainProcess pid=701) INFO 11-19 16:57:01 [startup.py:96] non-default args: {'trust_remote_code': True, 'dtype': 'half', 'max_model_len': 2304, 'gpu_memory_utilization': 0.9, 'max_num_seqs': 4, 'disable_log_stats': True, 'enforce_eager': True, 'model': 'Skywork/Skywork-OR1-Math-7B'}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.

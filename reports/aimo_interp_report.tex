@@ -51,11 +51,10 @@ probe performance on reasoning robustness}
 
 \begin{abstract}
 We pre-registered and ran more than twenty hypotheses for predicting whether a model's correct
-answer to an olympiad problem is \emph{robust} (survives answer-preserving perturbation) or
-\emph{spurious}. Almost none cleared its null, and the one rule that did is unaffordable at test
-time. The useful result is why the evaluation is uninformative. We generated 93 labels at $k{=}8$
-samples; the organisers' labels resolve \texttt{max\_drop} to $0.01$, implying on the order of 100
-samples. On our labels a mid-generation hidden-state probe reaches AUC $0.850$; the same features
+answer to an olympiad problem survives answer-preserving perturbation. Almost none cleared its null,
+and the one rule that did is unaffordable at test time; the useful result is why. We generated 93
+labels at $k{=}8$ samples, where the organisers' labels resolve \texttt{max\_drop} to $0.01$,
+implying on the order of 100. On our labels a mid-generation probe reaches AUC $0.850$; the same features
 under the same protocol reach $0.573$--$0.610$ on theirs, by transfer and by direct training. The
 two label sets differ in five ways at once, so we name resolution as the candidate cause --- the one
 we can measure --- and exclude two competitors: the classifier (five variants spanning $0.232$, with
@@ -63,9 +62,9 @@ we can measure --- and exclude two competitors: the classifier (five variants sp
 82/82). Re-run stability separates by sample count: independent re-runs at identical settings agree
 on $16/17$ problems at $k{=}8$ and $14/19$ at $k{=}4$, whereas runs that also changed a setting
 agree on $13/20$, $13/21$ and $12/18$. At $n{=}33$ nothing clears its shuffle null on accuracy,
-problem length included, and a $20\sigma$ signal planted into features of our real dimensionality is
-recovered at only $0.53 \pm 0.09$. Report the resolution and re-run agreement of self-generated
-labels beside any probe score obtained on them.
+problem length included, and a $20\sigma$ planted signal is recovered at only $0.53 \pm 0.09$ at our
+real feature dimensionality. Report the resolution and re-run agreement of self-generated labels
+beside any probe score obtained on them.
 \end{abstract}
 
 \section{Introduction}
@@ -200,10 +199,10 @@ Table~\ref{tab:resolution} runs four single features through the identical folds
 Problem length reaches $0.621$ and original accuracy $0.505$ against the probe's $0.850$, so the
 probe is not a re-description of either; the check matters because a length confound is exactly what
 destroyed our first probe (\S\ref{sec:checkpoints}a) and because \texttt{base\_acc} is the left-hand
-term of the label statistic and therefore the most direct leak available. As raw rankings rather
-than fitted scores these features also disagree across models --- length ranks $0.332$, $0.431$,
-$0.207$, i.e.\ \emph{longer is robust} here, the opposite of its direction on the organisers' 33
---- which is the sign reversal \S\ref{sec:checkpoints}(a) uses as a confound test.
+term of the label statistic and therefore the most direct leak available. Length is weak here but
+not uninformative: as a raw ranking against $\log(\text{words})$ it scores $0.332$, $0.431$ and
+$0.207$, i.e.\ \emph{shorter is robust} in all three (robust problems average 43--51 words
+against 64--83), the same direction as on the organisers' 33. The probe clears it regardless.
 \cmt{c7a50b6}{\texttt{cr\_baselines93.txt}}
 
 \paragraph{Two label counts appear below and they are different sets.} The \textbf{93} are the
@@ -983,7 +982,7 @@ pre-registration for each hypothesis, including the ones that failed, is in the 
 file in the repository. Code, all measurement logs, every pre-registration and a table mapping each
 table and figure of this report to the script and log that produced it are public at
 \begin{center}
-\TODO{public repository URL}
+\texttt{https://\allowbreak github.com/\allowbreak minjuyang56/\allowbreak measuring-a-measurement}
 \end{center}
 Appendix~\ref{app:repro} gives that mapping, the dataset versions and the GPU cost of regenerating
 the feature caches, which the release does not ship.

@@ -1,0 +1,23 @@
+[단계] C 컴파일러 없음 — 설치
+debconf: delaying package configuration, since apt-utils is not installed
+[단계] cc=/usr/bin/cc
+Python 3.11.9
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+[단계] vllm 0.31.0
+[단계] 로드 variants_official.py
+[단계] 로드 variants_nonofficial.py
+[단계] 로드 solve_common.py
+[단계] 로드 genlab_v2.py
+Traceback (most recent call last):
+  File "/workspace/genprobe.py", line 174, in <module>
+    main()
+  File "/workspace/genprobe.py", line 80, in main
+    jobs = json.loads(pf.read_text(encoding="utf-8"))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/pathlib.py", line 1058, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/pathlib.py", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'm5_problems_all60.json'
