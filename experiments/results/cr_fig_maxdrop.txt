@@ -1,0 +1,12 @@
+# 그림 1 — max_drop 분포와 라벨 임계 (0.10 / 0.25)
+============================================================================================
+주최측 train-main-v2: 82행 · 서로 다른 값 **35개** · 범위 [-0.090, +1.000]
+   값 사이 최소 간격 0.010  → 격자 0.01
+우리 Skywork-OR1-Math-7B        npz 30행 · max_drop 매칭 **30** · 출처 Skywork-OR1-Math-7B_off40_v2_labels.json
+우리 Olmo-3-7B-Think            npz 31행 · max_drop 매칭 **31** · 출처 Olmo-3-7B-Think_off40_v2_labels.json + Olmo-3-7B-Think_v3_labels.json
+우리 DeepSeek-R1-0528-Qwen3-8B  npz 32행 · max_drop 매칭 **32** · 출처 DeepSeek-R1-0528-Qwen3-8B_off40_v2_labels.json
+우리 합계 93행 · 서로 다른 값 **8개** · 범위 [-0.250, +1.000]
+   값 사이 최소 간격 0.125  → 격자 0.125 (= 1/8)
+   중간대역(0.10, 0.25) 안의 행: 주최측 11 · 우리 0 (우리 라벨은 그 대역을 **제외**해 만들었다)
+
+저장 reports/fig_maxdrop.pdf · .png

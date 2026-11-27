@@ -1,0 +1,88 @@
+참고문헌 서지정보 확인 — 출처: arxiv.org/abs 메타 태그 (회상 아님)
+====================================================================================================
+
+1909.03368   hewitt2019control        OK
+               제목: Designing and Interpreting Probes with Control Tasks
+               저자(2): Hewitt, John, Liang, Percy
+               연도: 2019  | (저널 정보 없음)
+
+2003.12298   voita2020mdl             OK
+               제목: Information-Theoretic Probing with Minimum Description Length
+               저자(2): Voita, Elena, Titov, Ivan
+               연도: 2020  | (저널 정보 없음)
+
+2102.12452   belinkov2022probing      OK
+               제목: Probing Classifiers: Promises, Shortcomings, and Advances
+               저자(1): Belinkov, Yonatan
+               연도: 2021  | (저널 정보 없음)
+
+2207.05221   kadavath2022know         OK
+               제목: Language Models (Mostly) Know What They Know
+               저자(36): Kadavath, Saurav, Conerly, Tom, Askell, Amanda, Henighan, Tom 외
+               연도: 2022  | (저널 정보 없음)
+
+2304.13734   azaria2023lying          OK
+               제목: The Internal State of an LLM Knows When It's Lying
+               저자(2): Azaria, Amos, Mitchell, Tom
+               연도: 2023  | (저널 정보 없음)
+
+2310.06824   marks2023geometry        OK
+               제목: The Geometry of Truth: Emergent Linear Structure in Large Language Model Representations of True/False Datasets
+               저자(2): Marks, Samuel, Tegmark, Max
+               연도: 2023  | (저널 정보 없음)
+
+2212.03827   burns2023dlk             OK
+               제목: Discovering Latent Knowledge in Language Models Without Supervision
+               저자(4): Burns, Collin, Ye, Haotian, Klein, Dan, Steinhardt, Jacob
+               연도: 2022  | (저널 정보 없음)
+
+2203.11171   wang2023selfconsistency  OK
+               제목: Self-Consistency Improves Chain of Thought Reasoning in Language Models
+               저자(8): Wang, Xuezhi, Wei, Jason, Schuurmans, Dale, Le, Quoc 외
+               연도: 2022  | (저널 정보 없음)
+
+1911.00068   northcutt2021confident   OK
+               제목: Confident Learning: Estimating Uncertainty in Dataset Labels
+               저자(3): Northcutt, Curtis G., Jiang, Lu, Chuang, Isaac L.
+               연도:   | (저널 정보 없음)
+
+2007.08199   song2022noisy            OK
+               제목: Learning from Noisy Labels with Deep Neural Networks: A Survey
+               저자(5): Song, Hwanjun, Kim, Minseok, Park, Dongmin, Shin, Yooju 외
+               연도: 2020  | (저널 정보 없음)
+
+1908.07086   peterson2019human        OK
+               제목: Human uncertainty makes classification more robust
+               저자(4): Peterson, Joshua C., Battleday, Ruairidh M., Griffiths, Thomas L., Russakovsky, Olga
+               연도: 2019  | (저널 정보 없음)
+
+2004.07667   ravfogel2020inlp         OK
+               제목: Null It Out: Guarding Protected Attributes by Iterative Nullspace Projection
+               저자(5): Ravfogel, Shauli, Elazar, Yanai, Gonen, Hila, Twiton, Michael 외
+               연도: 2020  | (저널 정보 없음)
+
+2006.00995   elazar2021amnesic        OK
+               제목: Amnesic Probing: Behavioral Explanation with Amnesic Counterfactuals
+               저자(4): Elazar, Yanai, Ravfogel, Shauli, Jacovi, Alon, Goldberg, Yoav
+               연도: 2020  | (저널 정보 없음)
+
+2306.03819   belrose2023leace         OK
+               제목: LEACE: Perfect linear concept erasure in closed form
+               저자(6): Belrose, Nora, Schneider-Joseph, David, Ravfogel, Shauli, Cotterell, Ryan 외
+               연도: 2023  | (저널 정보 없음)
+
+2411.00640   miller2024errorbars      OK
+               제목: Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations
+               저자(1): Miller, Evan
+               연도: 2024  | (저널 정보 없음)
+
+====================================================================================================
+확인 15/15 · 문제 있는 항목: 없음
+
+## arXiv 에 없어 따로 확인해야 하는 것
+
+* Natarajan, Dhillon, Ravikumar, Tewari — Learning with Noisy Labels, NIPS 2013.
+  arXiv 판이 없다 -> proceedings 쪽에서 확인해야 한다. [미확인]
+* Uma, Fornaciari, Hovy, Paun, Plank, Poesio — Learning from Disagreement: A Survey,
+  JAIR 2021. arXiv id 를 모른다 -> [미확인]
+* 주최측 챌린지 논문 arXiv 2607.13899 — 우리 기록에 있는 id. [별도 확인]

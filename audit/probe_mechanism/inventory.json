@@ -1,0 +1,77 @@
+{
+ "feature_file": "experiments/results/probe/Skywork-OR1-Math-7B_gen2048.npz",
+ "feature_keys": {
+  "base_acc": [
+   30
+  ],
+  "correct": [
+   30
+  ],
+  "finished": [
+   30
+  ],
+  "gen_cap": [
+   30
+  ],
+  "gen_k": [
+   30
+  ],
+  "h14": [
+   30,
+   3584
+  ],
+  "h21": [
+   30,
+   3584
+  ],
+  "h28": [
+   30,
+   3584
+  ],
+  "h7": [
+   30,
+   3584
+  ],
+  "layers": [
+   4
+  ],
+  "n_sol_used": [
+   30
+  ],
+  "n_tok": [
+   30
+  ],
+  "pidx": [
+   30
+  ],
+  "problems": [
+   30
+  ],
+  "words": [
+   30
+  ],
+  "y": [
+   30
+  ],
+  "y_fin": [
+   30
+  ],
+  "y_major": [
+   30
+  ]
+ },
+ "token_level_npz": 18,
+ "skipped_big": 13,
+ "greedy_match": 30,
+ "greedy_same_ntok": 30,
+ "n_labels": 30,
+ "rule_mismatch": 0,
+ "layers": [
+  7,
+  14,
+  21,
+  28
+ ],
+ "h3_available": false,
+ "h1_h2_h4_available": true
+}

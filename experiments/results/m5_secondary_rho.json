@@ -1,0 +1,45 @@
+{
+ "npz": "Skywork-OR1-Math-7B_gen2048_m5all.npz",
+ "npz_sha256": "c20c952dcdf9e33cab7bb8397c8065c7170bd3cf2bfaa4289c58b80a4c627a2d",
+ "labels_sha256": "356c5e70eeffdd8928cff69884b1e6cb5f2931ee4720a6f81454ff69ed95eacf",
+ "probe_sha256": "4de697b1d4c8f84d52c2a5b6c7ed42ba78655df944035f806ba731ba00ed1a6c",
+ "layer": 14,
+ "n": 55,
+ "full_55": true,
+ "nperm": 10000,
+ "nboot": 10000,
+ "direction": {
+  "probe": -1,
+  "base_acc": 1
+ },
+ "discovery_rho": {
+  "probe": -0.4082,
+  "base_acc": 0.2067
+ },
+ "result": {
+  "probe": {
+   "rho": -0.2918840393133055,
+   "p_one": 0.014798520147985201,
+   "null_tail": -0.22639831388171847,
+   "ci": [
+    -0.5202277360962112,
+    -0.03957603704550147
+   ],
+   "pearson": -0.2572007924170331,
+   "n": 55,
+   "nboot": 10000
+  },
+  "base_acc": {
+   "rho": -0.25250000660238464,
+   "p_one": 0.9649035096490352,
+   "null_tail": 0.21818717220849201,
+   "ci": [
+    -0.6049745391646072,
+    0.13073012237235135
+   ],
+   "pearson": -0.3941682793377262,
+   "n": 55,
+   "nboot": 9999
+  }
+ }
+}

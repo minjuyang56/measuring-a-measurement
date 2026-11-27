@@ -1,0 +1,132 @@
+정답 추출 결함 · pidx 매핑 결함 감사 — 라벨과 평가에 미친 영향
+========================================================================================================
+GPU 0 · 새 생성 0 · 원본 수정 없음. 저장된 생성 결과만 사용.
+
+## 0. 수정 파서 자체검사
+
+BOXED_INT 가 샘플에서 찾은 것: ['90', '90']
+  fixed('\\[\n\\boxed{81}\n\\]'           ) -> 81      기대 81      OK
+  fixed('\\(\\boxed{1093}\\)'             ) -> 1093    기대 1093    OK
+  fixed('sum is \\boxed{202}\n\nANSWER: 202}') -> 202     기대 202     OK
+  fixed('ANSWER: 44'                      ) -> 44      기대 44      OK
+  fixed('no answer here'                  ) -> None    기대 None    OK
+  (한계) fixed('ANSWER: 202}') -> None — boxed 가 없으면 구제 불가다. 규칙의 두 번째 항이
+         boxed{정수} 를 찾으므로, `ANSWER:` 뒤가 깨졌고 boxed 도 없는 샘플은 못 살린다.
+
+## 1. 어느 라벨 실행을 재채점할 수 있나 (= 샘플 텍스트가 있나)
+
+실행                       텍스트        용도                                             재채점
+--------------------------------------------------------------------------------------------------------
+Skywork off40 k=8        **없음**     #77 주분석 Skywork 팔 · **AUC 0.981 의 라벨셋**        **불가 — 텍스트 미저장**
+Olmo v3 k=8              **없음**     #77 주분석 Olmo 팔                                 **불가 — 텍스트 미저장**
+DeepSeek off40 k=8       있음         #77 주분석 DeepSeek 팔 (재라벨)                       가능
+DeepSeek off80 k=8       있음         #DS-REP 학습셋 · #GEN-PROBE 민감도                   가능
+Olmo off40 k=8 T=1.0     있음         #TEMP-SENS (디코딩 비교용, #77 미사용)                  가능
+DeepSeek off80 k=4       **없음**     프로브 학습에 쓴 적 없음                                 **불가 — 텍스트 미저장**
+
+상설 규칙 ①(모든 생성 실행은 원문을 저장한다)은 2026-10-11 Ġ 사고 **뒤에** 생겼다.
+그 전에 돈 실행(Skywork off40 · Olmo v3)은 집계만 남아 **재채점이 원리상 불가능**하다.
+
+## 2. 샘플 단위 재채점 — 정확한 분모와 함께
+
+실행                             샘플       완주      구제됨        구제율 구제율(완주 분모)
+--------------------------------------------------------------------------------------------------------
+DeepSeek off40 k=8           1072     1015        0       0.0%          0.0%
+DeepSeek off80 k=8            992      925        0       0.0%          0.0%
+Olmo off40 k=8 T=1.0          592      592       65      11.0%         11.0%
+
+정답->오답으로 **깨진** 샘플: 0개 (합집합 규칙은 단조이므로 0 이어야 한다)
+
+## 3. 라벨 단위 변화 — 샘플 오분류와 **구분해서** 센다
+
+DeepSeek off40 k=8       라벨 대상 문제  35 · **max_drop 바뀐 문제  0** · **최종 라벨 바뀐 문제  0**
+DeepSeek off80 k=8       라벨 대상 문제  35 · **max_drop 바뀐 문제  0** · **최종 라벨 바뀐 문제  0**
+Olmo off40 k=8 T=1.0     라벨 대상 문제  20 · **max_drop 바뀐 문제 13** · **최종 라벨 바뀐 문제  8**
+    pidx 41   gold 67     base 0.875->1.000 · md +0.375->+0.000 · 라벨 False -> **True**
+    pidx 43   gold 10     base 1.000->1.000 · md +0.500->+0.000 · 라벨 False -> **True**
+    pidx 47   gold 850    base 1.000->1.000 · md +0.375->+0.125 · 라벨 False -> **None**
+    pidx 49   gold 90     base 0.500->1.000 · md +0.000->+0.125 · 라벨 True -> **None**
+    pidx 51   gold 16     base 0.875->1.000 · md +0.250->+0.000 · 라벨 False -> **True**
+    pidx 61   gold 108    base 0.750->0.750 · md +0.500->+0.125 · 라벨 False -> **None**
+    pidx 63   gold 12     base 1.000->1.000 · md +0.250->+0.000 · 라벨 False -> **True**
+    pidx 64   gold 4      base 1.000->1.000 · md +0.125->+0.000 · 라벨 None -> **True**
+
+샘플 오분류 수와 라벨 변경 수가 다른 이유: `max_drop = base_acc − min(var_acc)` 이라
+원본과 변형이 **같이** 구제되면 차이가 상쇄돼 라벨이 안 바뀐다. 구제가 한쪽에만
+일어날 때만 라벨이 움직인다.
+
+## 4. AUC 0.981 을 만든 Skywork 30문제에 같은 결함이 있나
+
+**직접 측정 불가**: 그 라벨셋(pod pj7vh1qllei51i)은 샘플 텍스트를 저장하지 않았다.
+k=8 샘플 텍스트가 없으면 base_acc·max_drop·label 을 다시 채점할 방법이 없다.
+
+간접 측정: **같은 30문제에 대한 같은 모델의 greedy 풀이**가 저장돼 있다
+(`runpod/genprobe/oi8q4v8ia3ojq0/out/Skywork-OR1-Math-7B_greedy.json` — 0.981 의
+특징을 만든 그 생성이다). 그 텍스트로 **파서 실패율**을 재면 Skywork 의 답 서식이
+이 결함에 걸리는 정도를 가늠할 수 있다.
+
+  Skywork-OR1-Math-7B          문제  30 · 완주  23 · 기존파서 정답  23 · 수정파서 정답  23 · **구제 0**
+  Olmo-3-7B-Think              문제  31 · 완주  30 · 기존파서 정답  25 · 수정파서 정답  29 · **구제 4**
+  DeepSeek-R1-0528-Qwen3-8B    문제  41 · 완주  40 · 기존파서 정답  40 · 수정파서 정답  40 · **구제 0**
+
+Skywork 는 구제 0/23 이다. 그 자체의 95% 이항 상한은 샘플당 **12.2%** 로
+느슨하다. 다만 이 결함은 **모델의 답 서식 성질**이고 서식은 샘플 간에 안정적이다 —
+DeepSeek 는 2,007 샘플에서 0건, Olmo 는 두 독립 측정에서 11.0% 와 13% 로 일관된다.
+그래서 0/23 은 이항 상한이 시사하는 것보다 센 증거이지만, **k=8 텍스트가 없어
+직접 확인은 불가능하다**.
+
+### 결함의 방향 (정정)
+
+이 결함은 **정답 샘플을 오답으로** 센다 -> `base_acc` 와 `var_acc` 가 둘 다 낮아진다.
+`max_drop = base_acc − min(var_acc)` 에서 변형 쪽이 더 깎이면 `max_drop` 이 **커져**
+라벨이 **spurious 쪽으로** 밀린다. 측정이 그것을 확인한다 — 파서를 고치자 Olmo 에서
+False->True 4건 · False->None 2건 · None->True 1건 · True->None 1건으로 **robust 쪽 순이동**
+이다. (이 감사의 1차 메모에 'robust 쪽으로 민다' 고 적었는데 **방향이 반대였다** — 정정한다.)
+
+## 5. `pidx` 매핑 결함 — 어느 파일·행이 실제 평가에 영향을 줬나
+
+`genlab_v2.load_pool(n)` 은 permutation 앞 n 개를 **정렬해** pidx 0..n-1 을 붙인다
+-> **n 이 다르면 같은 pidx 가 다른 문제**이고, 큰 풀의 뒤쪽 슬라이스가 작은 풀의
+뒤쪽과 겹친다. 그래서 pidx 를 조인 키로 쓰면 틀린다.
+
+pidx 를 색인·조인에 쓰는 줄 (자동 탐색, 사람이 판단할 목록):
+  analysis/dsrelabel_compare.py                :116  same = sum(1 for p in 共 if o["pidx"][p] == n["pidx"][p])
+  analysis/label_audit.py                      :159  pidx_eq = sum(1 for x in org if lab_txt.get(norm(x["problem"])) == x["pidx"])
+  analysis/label_audit.py                      :216  from ttp_eval import pidx_map, reindex, score_rows
+  analysis/label_audit.py                      :220  p2i = pidx_map(txt)
+  analysis/label_cross_model.py                :78   shared[pidx][m] = r["label"]
+  analysis/label_cross_model.py                :132  ab, asp = rows[rb][pidx]["base_acc"], rows[sp][pidx]["base_acc"]
+  analysis/probe_final_eval.py                 :304  by_pidx.setdefault(int(pi), {})[alias] = (int(yy), float(sc))
+  analysis/temp_sens_eval.py                   :234  fix[int(r["pidx"])] = hit / max(1, k)
+  analysis/tok_audit.py                        :65   lab[r["pidx"]] = r
+  analysis/tok_audit.py                        :88   lab[r["pidx"]] = r
+  analysis/ttp_diag.py                         :16   from ttp_eval import pidx_map, reindex, score_rows
+  analysis/ttp_diag.py                         :31   p2i = pidx_map(txt)
+  analysis/ttp_diag.py                         :42   og = {p2i[r["pidx"]]: r for r in rows if r["kind"] == "orig" and r["pidx"] in p2i}
+  analysis/ttp_diag.py                         :54   if r["pidx"] in p2i and p2i[r["pidx"]] == i and r["kind"] != "orig" \
+  analysis/ttp_eval.py                         :112  by[r["pidx"]]["orig"] = v
+  analysis/ttp_eval.py                         :126  def pidx_map(txt):
+  analysis/ttp_eval.py                         :160  p2i = pidx_map(txt)
+  analysis/ttp_orig_stats.py                   :30   from ttp_eval import pidx_map
+  analysis/ttp_orig_stats.py                   :46   p2i = pidx_map(txt)
+  analysis/ttp_orig_stats.py                   :62   og = {p2i[r["pidx"]]: r for r in rows if r["kind"] == "orig" and r["pidx"] in p2i}
+  analysis/ttp_r2_eval.py                      :29   from ttp_eval import auc, loo_acc, null_band, pidx_map, reindex          # R1 과 같은 절차를 재사용한다
+  analysis/ttp_r2_eval.py                      :62   greedy = {r["pidx"]: r["val"].get(ckpt) for r in rows if r["kind"] == "orig"}
+  analysis/ttp_r2_eval.py                      :108  p2i = pidx_map(txt)
+  analysis/ttp_r2_offline.py                   :24   from ttp_eval import auc, loo_acc, null_band, pidx_map, reindex
+  analysis/ttp_r2_offline.py                   :38   greedy = {r["pidx"]: r["val"].get(ckpt) for r in rows if r["kind"] == "orig"}
+  ... 그 외 12줄
+
+**확인된 실제 영향 (CLAUDE.md 기록 + 이번 감사):**
+  (a) `analysis/ttp_eval.py` — #LOOP R1 에서 pidx 를 36문제 기준 라벨 인덱스로 써
+      **15문제가 어긋나고 3행이 버려졌다**. 그때 고쳤고(텍스트 매핑 `pidx_map`,
+      매핑이 33개가 아니면 멈춘다) 수정 전 값 0.5227 은 무효로 기록했다. 현재 영향 없음.
+  (b) **#DS-REP 의 '독립 슬라이스' 주장** — off40(load_pool(80)[40:]) 과
+      off80(load_pool(120)[80:]) 이 pidx 로는 교집합 0 인데 **텍스트로는 겹친다**.
+      CLAUDE.md #FLIP-ENT 에서 이미 정정했다(겹침 17행, 라벨 일치 94.1%).
+  (c) 이번 감사 — 같은 액자 문제가 DeepSeek **pidx 61 과 90** 으로 두 번 나타난다.
+
+**영향 없는 실행 (명시)**: #77 주분석·#GEN-PROBE·#CMP4·#ORG-* 의 프로브 평가는
+라벨을 **문제 텍스트 정규화**로 붙인다(`aaai_data._label_index` · `probe_pilot`),
+pidx 는 메타로만 싣는다 -> pidx 결함의 영향이 없다.
+

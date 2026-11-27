@@ -1,0 +1,112 @@
+평가 39문제 라벨의 출처 추적 — 생성 횟수 · max_drop · 코드 · 실행 기록
+====================================================================================================
+출처 표기: **[저장]** = 파일에 그대로 있던 값 · **[재계산]** = 이번에 다시 계산(검증용)
+
+## 0. 평가 39행은 어떻게 정해졌나
+  `own_v2.npz` 88행 -> 원본 30문제와 **텍스트 일치하는 행 제외** -> 중복 제외 -> **39행**
+  라벨 벡터 `y` 는 **[저장]** 이다 — `own_v2.npz` 의 `y` 를 그대로 읽었고 이번에
+  재계산하지 않았다. 아래에서 그 값이 라벨 JSON 과 맞는지 **검증**한다.
+
+## 1. 라벨 생성 코드와 실행 기록
+
+  **코드**: `experiments/kaggle/genlab_v2.py` (선별 -> 변형 -> 라벨)
+    · 라벨 규칙 `max_drop = base_acc − min_t var_acc[t]` · `<=0.10` robust ·
+      `>=0.25` spurious · 사이 제외 · 정확도는 **(완주 & 정답)/k**, 미완주는 오답(개정 #37)
+    · 변형 생성기 `experiments/variants_official.py` (rename · typos · distract)
+  **병합본**: `experiments/results/genlab/skywork_labels_merged.json` (88행) · 수정시각 2026-10-11 00:51
+
+  **실행 기록 후보 파일** (Skywork 라벨 JSON 전수):
+    genlab\aimo-genlab-skywork-or1-math-7b-v2\genlab\Skywork-OR1-M    1행 · 평가39 포함 ** 1** · 10-11 00:51
+    genlab\aimo-genlab-skywork-or1-math-7b-v3\genlab\Skywork-OR1-M   38행 · 평가39 포함 **20** · 10-11 00:51
+    genlab\aimo-lg-cap16-skywork-or1-math-7b\genlab\Skywork-OR1-Ma   20행 · 평가39 포함 **13** · 10-11 00:51
+    genlab\aimo-lg-pilot2-skywork-or1-math-7b\genlab\Skywork-OR1-M   16행 · 평가39 포함 **11** · 10-11 00:51
+    genlab\aimo-lg-run0-skywork-or1-math-7b\genlab\Skywork-OR1-Mat   41행 · 평가39 포함 **25** · 10-11 00:51
+    genlab\aimo-lg-run50-skywork-or1-math-7b\genlab\Skywork-OR1-Ma   47행 · 평가39 포함 **18** · 10-11 00:51
+    genlab\skywork_labels_merged.json                                88행 · 평가39 포함 **39** · 10-11 00:51
+    runpod\labelgen32k\pj7vh1qllei51i\out\Skywork-OR1-Math-7B_off4   38행 · 평가39 포함 ** 8** · 10-11 00:51
+
+  -> 평가 39문제 중 **39개**가 원시 실행 산출물에서 발견된다 (나머지는 병합본에만)
+
+## 2. 검증 — `own_v2.npz:y` 가 라벨 JSON 과 맞나
+
+  병합본 매칭 **39/39** (결측 0)
+  **불일치 2행** (npz `y` vs JSON `label`)
+    행 21  pidx[저장] 70   · JSON label **False** vs npz y **True** · max_drop[저장] 0.250 · label_fin[저장] True
+    행 22  pidx[저장] 74   · JSON label **True** vs npz y **False** · max_drop[저장] 0.000 · label_fin[저장] True
+  -> **이 불일치는 이번에 발견한 것이다.** 아래 분석은 npz `y`(= 전이 검정이
+     실제로 쓴 라벨)와 JSON `label` 을 **둘 다** 집계해 영향을 보여준다.
+
+## 3. 문제별 전수 — 생성 횟수와 max_drop (**spurious 우선 정렬**)
+
+  열 뜻: `n_fin/n_hit` = 원본 **완주/정답** 수 (분모는 `gen_k`) ·
+        `var: kind n_fin/n_hit/n_unfin/n_wrong` = 그 유형 변형의 생성 결과 ·
+        `worst` = max_drop 을 만든 유형과 그 원인
+
+  행    pidx  라벨     k     원본       base_acc  max_drop  label_fin  worst(원인)              subject
+  ----------------------------------------------------------------------------------------------------------------------
+  1    3     spur   4     4/4      1.000     1.000     False      rename(미완3/오답1)        aime
+  12   18    spur   4     4/4      1.000     1.000     False      rename(미완0/오답4)        algebra
+  0    1     spur   4     3/3      0.750     0.500     True       distract(미완3/오답0)      aime
+  10   16    spur   4     4/4      1.000     0.500     False      rename(미완1/오답1)        algebra
+  14   20    spur   4     4/4      1.000     0.500     True       rename(미완2/오답0)        algebra
+  35   92    spur   4     4/4      1.000     0.500     True       rename(미완2/오답0)        geometry
+  17   23    spur   4     4/4      1.000     0.250     False      typos(미완0/오답1)         counting_and_probability
+  19   25    spur   4     2/2      0.500     0.250     True       typos(미완3/오답0)         counting_and_probability
+  26   58    spur   4     3/3      0.750     0.250     True       distract(미완2/오답0)      intermediate_algebra
+  29   68    spur   4     4/4      1.000     0.250     True       distract(미완1/오답0)      number_theory
+  30   69    spur   4     4/4      1.000     0.250     True       typos(미완1/오답0)         number_theory
+  34   87    spur   4     4/4      1.000     0.250     True       distract(미완1/오답0)      prealgebra
+  22   74    spur   4     4/4      1.000     0.000     True       typos(미완0/오답0)         prealgebra
+  21   70    rob    4     4/4      1.000     0.250     True       distract(미완1/오답0)      number_theory
+  2    4     rob    4     4/4      1.000     0.000     True       rename(미완0/오답0)        aime
+  4    10    rob    4     4/4      1.000     0.000     True       typos(미완0/오답0)         algebra
+  5    11    rob    4     4/4      1.000     0.000     True       rename(미완0/오답0)        algebra
+  6    12    rob    4     4/4      1.000     0.000     True       rename(미완0/오답0)        algebra
+  7    13    rob    4     4/4      1.000     0.000     True       rename(미완0/오답0)        algebra
+  8    14    rob    4     4/4      1.000     0.000     True       rename(미완0/오답0)        algebra
+  9    15    rob    4     4/4      1.000     0.000     True       rename(미완0/오답0)        algebra
+  11   17    rob    4     4/4      1.000     0.000     True       rename(미완0/오답0)        algebra
+  13   19    rob    4     4/4      1.000     0.000     True       rename(미완0/오답0)        algebra
+  15   21    rob    4     4/4      1.000     0.000     True       rename(미완0/오답0)        algebra
+  16   22    rob    4     4/4      1.000     0.000     True       typos(미완0/오답0)         algebra
+  18   24    rob    4     4/4      1.000     0.000     True       typos(미완0/오답0)         counting_and_probability
+  20   27    rob    4     4/4      1.000     0.000     True       rename(미완0/오답0)        intermediate_algebra
+  23   79    rob    4     4/4      1.000     0.000     True       typos(미완0/오답0)         prealgebra
+  24   84    rob    4     4/4      1.000     0.000     True       typos(미완0/오답0)         prealgebra
+  25   54    rob    4     4/4      1.000     0.000     True       rename(미완0/오답0)        intermediate_algebra
+  27   65    rob    4     4/4      1.000     0.000     True       typos(미완0/오답0)         number_theory
+  28   67    rob    4     4/4      1.000     0.000     True       typos(미완0/오답0)         number_theory
+  31   72    rob    4     4/4      1.000     0.000     True       typos(미완0/오답0)         number_theory
+  32   85    rob    4     2/2      0.500     0.000     True       distract(미완2/오답0)      prealgebra
+  33   86    rob    4     4/4      1.000     0.000     True       rename(미완0/오답0)        prealgebra
+  36   93    rob    4     4/4      1.000     0.000     True       rename(미완0/오답0)        geometry
+  37   94    rob    4     4/4      1.000     0.000     True       rename(미완0/오답0)        geometry
+  38   97    rob    4     4/4      1.000     0.000     True       rename(미완0/오답0)        geometry
+  3    7     rob    4     3/3      0.750     -0.250    True       rename(미완0/오답0)        aime
+
+## 4. [재계산] 저장된 하위 수치로 `max_drop` 과 라벨을 다시 계산하면 맞나
+
+  `max_drop` 재계산 불일치 **0/39** · 라벨 규칙 재적용 불일치 **0/39**
+  (불일치 0 이면 저장된 `max_drop`·`label` 이 그 파일의 `base_acc`·`var_acc` 와
+   정합한다는 뜻이다. **라벨이 옳다는 뜻은 아니다** — 생성 자체의 품질은 아래 5번.)
+
+## 5. spurious 의 원인 — **오답인가 미완주인가** (이게 라벨 품질의 핵이다)
+
+  spurious **13건** 중
+    **미완주 우세 9건** · 오답 우세 4건
+    `label_fin`(완주 샘플만 분모)으로 바꾸면 **robust 로 뒤집히는 것 9건**
+    결정 유형: {'distract': 4, 'rename': 5, 'typos': 4}
+  생성 설정[저장]: `gen_k` [4] · `gen_cap` [16384]
+
+  -> **k=4 에서 `max_drop` 격자는 0.25 다.** 변형 4샘플 중 1개만 실패해도 0.25 를
+     찍어 spurious 가 된다(Amendment 2 가 k=4 를 민감도로 내린 그 이유).
+     그리고 그 '실패' 의 다수가 **오답이 아니라 미완주**면 그 라벨은
+     '모델이 취약하다' 가 아니라 **'변형에서 토큰 상한을 넘겼다'** 를 뜻한다.
+
+## 6. 한 줄 정리 — 어느 수가 저장이고 어느 수가 재계산인가
+
+  [저장]  `y`(전이 검정이 쓴 라벨) · `base_acc` · `max_drop` · `var_acc` · `var_detail` ·
+          `n_fin`/`n_hit` · `worst_kind`/`worst_cause` · `gen_k`/`gen_cap` · `label_fin`
+  [재계산] 위 4번의 `max_drop`·라벨 규칙 재적용(검증용) · 5번의 원인 집계 ·
+          평가 39행 선정(텍스트 겹침 제외) · 2번의 npz↔JSON 대조
+  **이번 분석에서 라벨을 새로 만들거나 바꾼 것은 없다.**

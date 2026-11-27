@@ -1,0 +1,17 @@
+{
+  "_why": "지휘 #LG-RP ②③ — 라벨 생성 cap 32768. Kaggle T4x2 에서는 Olmo 가 KV 때문에 시작조차 못 하고 DeepSeek 은 주간 쿼터로 24문제뿐이라 H100 으로 옮겼다. 커널과 **같은 genlab_v2.py** 를 쓴다.",
+  "entry": "labelgen32k.py",
+  "files": [
+    "experiments/kaggle/genlab_v2.py",
+    "experiments/kaggle/solve_common.py",
+    "experiments/variants_official.py",
+    "experiments/variants_nonofficial.py"
+  ],
+  "flatten": true,
+  "disk_gb": 80,
+  "out": "/workspace/out",
+  "cmd": "set -e; export VLLM_DISABLE_COMPILE_CACHE=1; command -v cc >/dev/null 2>&1 || command -v gcc >/dev/null 2>&1 || { echo '[단계] C 컴파일러 없음 — 설치'; apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq build-essential >/dev/null; }; echo \"[단계] cc=$(command -v cc || command -v gcc || echo 없음)\"; python3 -V; python3 -m pip install -q \"vllm==${LG_VLLM:-0.31.0}\" accelerate pandas pyarrow; python3 -c 'import vllm;print(\"[단계] vllm\",vllm.__version__)'; python3 labelgen32k.py --model \"$LG_MODEL\" --n ${LG_N:-40} --offset ${LG_OFFSET:-0} --max-new ${LG_CAP:-32768} --k ${LG_K:-4} --max-seqs ${LG_SEQS:-32} --smoke-tokens ${LG_SMOKE:-0} ${LG_SCREEN:+--screen \"$LG_SCREEN\"} ${LG_STRONG:+--strong \"$LG_STRONG\"}",
+  "_disk_note": "2026-11-18: 250GB 요구가 호스트 후보를 줄여 전 GPU 용량없음이 났다. Skywork 7B 는 가중치 16GB + HF 캐시로 80GB 면 충분.",
+  "_vllm_note": "2026-11-20: 버전을 고정하지 않아 Vast 에서 **0.34.0** 이 깔렸다. Kaggle 커널(va/vb)은 헤더에서 0.31.0 으로 고정해 돌았으므로 그대로 두면 검증 60문제가 **두 엔진**으로 만들어진다 — 요구사항 (2)(발견셋과 같은 디코딩) 위반이고, Ġ 사고 자체가 vLLM 디토크나이저 문제였다. LG_VLLM 으로 덮어쓸 수 있다.",
+  "_cc_note": "2026-11-20: `pytorch/pytorch:*-runtime` 이미지에는 C 컴파일러가 없어 triton 이 `Failed to find C compiler` 로 vLLM 엔진 초기화를 못 했다(스모크 게이트가 본 생성 전에 잡았다). 그 이미지를 쓰는 이유는 `vastai/base-image` 가 SSH 키 주입을 깨기 때문이다 — 두 이미지가 서로 다른 것을 깨뜨리므로 컴파일러를 설치해 맞춘다. Kaggle 이미지에는 빌드 도구가 있으므로 이건 환경을 **맞추는** 것이고 벌리는 것이 아니다."
+}

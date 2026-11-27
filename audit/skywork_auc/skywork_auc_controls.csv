@@ -1,0 +1,13 @@
+predictor,auc,note
+probe_oof_pooled,0.9808,원래 보고된 값
+probe_oof_withinfold_weighted,0.9615,폴드 간 스케일 섞임 제거
+probe_oof_zperfold,0.9904,폴드별 z 표준화 후 풀링
+probe_resid_logwords,0.9615,길이 잔차
+문제 길이 -log(단어수),0.6683,학습 없음 · 원 변수
+문제 단어수,0.3317,학습 없음 · 원 변수
+생성 토큰수 n_tok,0.1827,학습 없음 · 원 변수
+-생성 토큰수,0.8173,학습 없음 · 원 변수
+base_acc (k=8),0.7644,학습 없음 · 원 변수
+greedy 정답여부 correct,0.6538,학습 없음 · 원 변수
+greedy 완주 finished,0.6538,학습 없음 · 원 변수
+쓴 풀이토큰 n_sol_used,0.4423,학습 없음 · 원 변수

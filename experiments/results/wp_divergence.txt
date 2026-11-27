@@ -1,0 +1,129 @@
+정답 풀이 vs 오답 풀이 — 첫 수학적 분기 지점 (사례 연구)
+====================================================================================================
+
+쓸 수 있는 문제가 4개뿐이라 **통계가 아니라 사례 연구**다 (판정 기준 미달, `wp_classify.txt`).
+gold 별로 묶었다 — 같은 문제가 모델·슬라이스에 따라 다른 pidx 로 나타난다.
+
+####################################################################################################
+## gold 108 · 정답 17샘플 · 오답 7샘플 · 출처 DeepSeek-R1-0528-Qwen3-8B pidx 61 + DeepSeek-R1-0528-Qwen3-8B pidx 90 + Olmo-3-7B-Think pidx 61
+  오답이 낸 답: ['44', '44', '44', '44', '44', '44', '44']
+  -> **오답 7개가 모두 같은 답이다. 공통 분기점이 있다는 뜻이다.**
+
+  (b) 수치 주장 수열 — 위치별 최빈값 비교 (정답군 길이 120 · 오답군 120)
+      공통 접두 길이 **2개 수**
+      정답군: ['1', '100', '7', '0', '7', '5', '0', '0']
+      오답군: ['1', '100', '100', '0', '7', '0', '0', '5']
+      첫 불일치 위치 2: 정답군 '7' vs 오답군 '100'
+
+  (a) 문자 공통 접두사 (대표 쌍): **15자** (정답 36065자 · 오답 57027자)
+      그 지점 직전 120자: '<think>\nFirst, '
+      정답 쪽 이후 90자  : "I need to understand the problem. There's a picture frame made of two rectangular strips o"
+      오답 쪽 이후 90자  : 'the problem describes a picture frame with two rectangular strips of wood. Each strip has '
+
+  (c) 오답군의 분기 수 '100' 가 처음 나오는 곳 (사람이 읽을 것):
+      ...<think> First, the problem describes a picture frame with two rectangular strips of wood. Each strip has a width of 1 inch on all sides. There's an inner light gray strip with an area of 100 square inches, and I need to find the area of the outer dark gray strip.  From the Asymptote code, it seems like there are three rectangles: the outermost o...
+
+  **주의**: (a) 는 서식 차이에도 반응하므로 수학적 분기의 상한이고, (b) 는
+  최빈 수열 비교이므로 샘플이 적으면 불안정하다. (c) 를 읽지 않고 (b) 의 위치를
+  '수학적 분기' 로 단정하지 않는다.
+
+####################################################################################################
+## gold 12 · 정답 7샘플 · 오답 1샘플 · 출처 DeepSeek-R1-0528-Qwen3-8B pidx 63
+  오답이 낸 답: ['16']
+
+  (b) 수치 주장 수열 — 위치별 최빈값 비교 (정답군 길이 120 · 오답군 120)
+      공통 접두 길이 **8개 수**
+      정답군: ['-90', '16', '2', '3', '30', '2', '-60', '2', '3', '30', '2', '3']
+      오답군: ['-90', '16', '2', '3', '30', '2', '3', '30', '30', '30', '30', '16']
+      첫 불일치 위치 8: 정답군 '-60' vs 오답군 '3'
+
+  (a) 문자 공통 접두사 (대표 쌍): **15자** (정답 68484자 · 오답 63557자)
+      그 지점 직전 120자: '<think>\nFirst, '
+      정답 쪽 이후 90자  : 'I need to understand the problem. It describes a series of 30-60-90 triangles where the hy'
+      오답 쪽 이후 90자  : 'the problem describes a series of 30-60-90 triangles where the hypotenuse of one is the lo'
+
+  (c) 오답군의 분기 수 '3' 가 처음 나오는 곳 (사람이 읽을 것):
+      ...<think> First, the problem describes a series of 30-60-90 triangles where the hypotenuse of one is the longer leg of the next adjacent triangle. The hypotenuse of the larger triangle is given as 16 cm, and I n...
+
+  **주의**: (a) 는 서식 차이에도 반응하므로 수학적 분기의 상한이고, (b) 는
+  최빈 수열 비교이므로 샘플이 적으면 불안정하다. (c) 를 읽지 않고 (b) 의 위치를
+  '수학적 분기' 로 단정하지 않는다.
+
+####################################################################################################
+## gold 957 · 정답 7샘플 · 오답 1샘플 · 출처 DeepSeek-R1-0528-Qwen3-8B pidx 68
+  오답이 낸 답: ['1002']
+
+  (b) 수치 주장 수열 — 위치별 최빈값 비교 (정답군 길이 120 · 오답군 120)
+      공통 접두 길이 **4개 수**
+      정답군: ['1', '110', '10', '13', '1', '0', '1', '1', '1', '2']
+      오답군: ['1', '110', '10', '13', '10', '1', '110', '1', '9', '10']
+      첫 불일치 위치 4: 정답군 '1' vs 오답군 '10'
+
+  (a) 문자 공통 접두사 (대표 쌍): **150자** (정답 29556자 · 오답 64274자)
+      그 지점 직전 120자: ' of all digits used to write the whole numbers from 1 to 110 inclusive. The example given is for numbers from 10 to 13, '
+      정답 쪽 이후 90자  : "where the sum is 1+0+1+1+1+2+1+3=10. But that's just a small range, and I need to do this "
+      오답 쪽 이후 90자  : 'and it shows the sum is 10. But I need to do this for 1 to 110.\n\nFirst, I should consider '
+
+  (c) 오답군의 분기 수 '10' 가 처음 나오는 곳 (사람이 읽을 것):
+      ...<think> I need to find the sum of all digits used to write the whole numbers from 1 to 110 inclusive. The example given is for numbers from 10 to 13, and it shows the sum is 10. But I need to do this for 1 to 110.  First, I should consider that the...
+
+  **주의**: (a) 는 서식 차이에도 반응하므로 수학적 분기의 상한이고, (b) 는
+  최빈 수열 비교이므로 샘플이 적으면 불안정하다. (c) 를 읽지 않고 (b) 의 위치를
+  '수학적 분기' 로 단정하지 않는다.
+
+####################################################################################################
+## gold 198 · 정답 5샘플 · 오답 3샘플 · 출처 DeepSeek-R1-0528-Qwen3-8B pidx 115
+  오답이 낸 답: ['222', '222', '126']
+
+  (b) 수치 주장 수열 — 위치별 최빈값 비교 (정답군 길이 120 · 오답군 120)
+      공통 접두 길이 **3개 수**
+      정답군: ['3', '1', '2', '8', '6', '1', '2', '6', '3']
+      오답군: ['3', '1', '2', '3', '3', '3', '8', '1', '6']
+      첫 불일치 위치 3: 정답군 '8' vs 오답군 '3'
+
+  (a) 문자 공통 접두사 (대표 쌍): **8자** (정답 89293자 · 오답 70708자)
+      그 지점 직전 120자: '<think>\n'
+      정답 쪽 이후 90자  : 'First, the problem starts with a cube of side 3 inches. Then, a cube of side 1 inch is cut'
+      오답 쪽 이후 90자  : 'I have this problem: A cube of side 3 inches has a cube of side 1 inch cut from each corne'
+
+  (c) 오답군의 분기 수 '3' 가 처음 나오는 곳 (사람이 읽을 것):
+      ...<think> I have this problem: A cube of side 3 inches has a cube of side 1 inch cut from each corner. Then a cube of side 2 inches is inserted into each corner. I need to find the surface area of the resul...
+
+  **주의**: (a) 는 서식 차이에도 반응하므로 수학적 분기의 상한이고, (b) 는
+  최빈 수열 비교이므로 샘플이 적으면 불안정하다. (c) 를 읽지 않고 (b) 의 위치를
+  '수학적 분기' 로 단정하지 않는다.
+
+####################################################################################################
+## gold 202 · 정답 7샘플 · 오답 1샘플 · 출처 Olmo-3-7B-Think pidx 53
+  오답이 낸 답: ['202}']
+
+  (b) 수치 주장 수열 — 위치별 최빈값 비교 (정답군 길이 120 · 오답군 120)
+      공통 접두 길이 **5개 수**
+      정답군: ['2010', '2', '5', '2', '5', '2', '5', '1', '1', '2', '1']
+      오답군: ['2010', '2', '5', '2', '5', '1', '2010', '2', '1', '2', '5']
+      첫 불일치 위치 5: 정답군 '2' vs 오답군 '1'
+
+  (a) 문자 공통 접두사 (대표 쌍): **174자** (정답 21473자 · 오답 13632자)
+      그 지점 직전 120자: 'probability that the reciprocal of a randomly selected positive odd integer less than 2010 is a terminating decimal. The'
+      정답 쪽 이후 90자  : ' probability should be expressed as a reduced fraction a/b, and then I have to find a + b.'
+      오답 쪽 이후 90자  : 'y say this probability is a reduced fraction a/b, and then I have to find a + b. Alright, '
+
+  (c) 오답군의 분기 수 '1' 가 처음 나오는 곳 (사람이 읽을 것):
+      ...Okay, so I have this problem here: I need to find the probability that the reciprocal of a randomly selected positive odd integer less than 2010 is a terminating decimal. They say this probability is a reduced fraction a/b, and then I have to find a + b. Alright, let me break this down step by step.  ...
+
+  **주의**: (a) 는 서식 차이에도 반응하므로 수학적 분기의 상한이고, (b) 는
+  최빈 수열 비교이므로 샘플이 적으면 불안정하다. (c) 를 읽지 않고 (b) 의 위치를
+  '수학적 분기' 로 단정하지 않는다.
+
+####################################################################################################
+## 다음 단계의 비용 — hidden state 비교
+
+분기 지점 전후의 hidden state 를 비교하려면 **프롬프트+풀이를 teacher forcing 으로
+forward 1회**씩 돌려 그 토큰 위치의 상태를 떠야 한다(생성은 필요 없다 — 텍스트가 있다).
+`experiments/probe_gen.py` 가 하는 것과 같은 경로이고 로컬 4bit 로 된다.
+필요한 forward 수 = 정답·오답 샘플 수 합계. 위 표의 최대 묶음이면 24회 수준이다.
+
+**그러나 통계가 되지 않는다**: 고유 문제 4개(오답이 숫자인 것)이고 그중 두 모델에
+걸친 것이 1개다. 이 저장소의 중심 문장(n=33 에서도 AUC 0.75 미만은 판정 불가)이
+그대로 적용되므로, 얻을 수 있는 것은 **사례 기술**이고 '내부 표현 변화가 올바른
+수학적 관계 도출과 연결된다' 는 **주장은 못 한다**.

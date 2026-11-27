@@ -1,0 +1,98 @@
+#M5-REVAL 사전등록 — 라벨·프로브 점수를 보기 전에 고정한다
+====================================================================================================
+선정 60문제 · load_pool(814, source=aime,math5, seed=0)
+모집단: **MATH L5 전체가 아니라 발견셋과 분야 구성이 일치하는 L5** · {'geometry': 10, 'intermediate_algebra': 22, 'number_theory': 10, 'prealgebra': 16, 'precalculus': 2}
+
+## 항목 2 — 판정 3단계 (결과 보고 바꾸지 않는다)
+  a_size_reproduced    AUC >= 0.90 AND 95% CI **상단** >= 0.981
+  b_signal_no_size     정확 permutation null 95% 상단 이상, 그러나 (a) 아님
+  c_inconclusive       null 95% 상단 미만 -> 이 표본으로 신호 확인 불가 (효과 부재 아님)
+  extra_reject_size    CI 상단 < 0.981 이면 '기존 0.981 크기 기각' 을 별도로 보고
+
+## 항목 3 — 정지 규칙
+  최종 spurious <= 3 이면 판정 불가로 보고하고 종료 (추가 문제 투입 금지)
+  즉 spurious >= 4 일 때만 위 3단계 판정을 적용한다.
+
+## 항목 4 — 표지를 지금 계산한다 (라벨 없음 · 점수 없음)
+  정규식: `[asy]` 는 **리터럴**(문자클래스 오해 방지) · 복소수는 `complex|z_` (대소문자 무시)
+
+  `[asy]` 보유 **5/60** · 복소수 보유 **7/60** · 합집합 표지 **12/60**
+  (비교) 발견셋 30: asy 6 · 복소수 5 · 합집합 11 · spurious 4/4 가 합집합 보유
+  (비교) AIME 검증 29: asy 1 · 복소수 0 · 합집합 1 -> 그 셋에서는 측정 불가였다
+
+  분야별 표지 보유: {'geometry': 3, 'intermediate_algebra': 7, 'prealgebra': 2}
+  표지 보유 pidx: [772, 782, 786, 329, 330, 335, 339, 340, 341, 342, 628, 634]
+
+  **사전등록한 보고 항목 셋** (라벨이 오면 이 순서로 낸다):
+   (i)   프로브 AUC vs **표지 단독** AUC (표지 없음 = robust 방향으로 고정)
+   (ii)  **표지 없는 문제만**의 프로브 AUC — n 과 spurious 수를 같이 적는다
+   (iii) 프로브 점수 ~ 표지 + log(단어수) **선형회귀** — 계수·표준오차·R^2,
+         그리고 그 회귀 잔차로 낸 AUC
+  표지 분석은 **보조**다. 주 결과는 항목 2 의 3단계 판정이다.
+
+## 산출물
+  C:\side\aimo-interp-log\audit\probe_mechanism\m5_markers.json
+  sha256 5f59382b8247d2e7f967261cda284496ae469fa9172a82a3c391fe288b4a46bd
+
+## 문제별 표 (60 전수 · 라벨 없음)
+  pidx   subject                단어수     asy    복소수       표지
+  772    geometry               169     예                **있음**
+  774    geometry               28                       
+  775    geometry               24                       
+  779    geometry               40                       
+  780    geometry               46                       
+  781    geometry               40                       
+  782    geometry               98      예                **있음**
+  783    geometry               27                       
+  785    geometry               60                       
+  786    geometry               56      예                **있음**
+  328    intermediate_algebra   42                       
+  329    intermediate_algebra   25             예         **있음**
+  330    intermediate_algebra   48             예         **있음**
+  331    intermediate_algebra   52                       
+  332    intermediate_algebra   30                       
+  333    intermediate_algebra   35                       
+  334    intermediate_algebra   21                       
+  335    intermediate_algebra   45             예         **있음**
+  336    intermediate_algebra   33                       
+  337    intermediate_algebra   24                       
+  338    intermediate_algebra   40                       
+  339    intermediate_algebra   35             예         **있음**
+  340    intermediate_algebra   38             예         **있음**
+  341    intermediate_algebra   26             예         **있음**
+  342    intermediate_algebra   21             예         **있음**
+  343    intermediate_algebra   56                       
+  344    intermediate_algebra   34                       
+  345    intermediate_algebra   33                       
+  347    intermediate_algebra   59                       
+  348    intermediate_algebra   32                       
+  349    intermediate_algebra   54                       
+  351    intermediate_algebra   27                       
+  476    number_theory          22                       
+  477    number_theory          28                       
+  478    number_theory          34                       
+  479    number_theory          31                       
+  480    number_theory          22                       
+  481    number_theory          23                       
+  483    number_theory          82                       
+  484    number_theory          17                       
+  485    number_theory          25                       
+  487    number_theory          140                      
+  617    prealgebra             102                      
+  618    prealgebra             45                       
+  619    prealgebra             24                       
+  620    prealgebra             9                        
+  621    prealgebra             29                       
+  622    prealgebra             47                       
+  623    prealgebra             50                       
+  624    prealgebra             98                       
+  625    prealgebra             29                       
+  626    prealgebra             72                       
+  628    prealgebra             60      예                **있음**
+  630    prealgebra             68                       
+  632    prealgebra             99                       
+  633    prealgebra             17                       
+  634    prealgebra             25      예                **있음**
+  635    prealgebra             23                       
+  733    precalculus            41                       
+  734    precalculus            19                       

@@ -1,0 +1,252 @@
+{
+ "1909.03368": {
+  "key": "hewitt2019control",
+  "title": "Designing and Interpreting Probes with Control Tasks",
+  "authors": [
+   "Hewitt, John",
+   "Liang, Percy"
+  ],
+  "year": "2019",
+  "journal_ref": null,
+  "doi": null,
+  "guess": "Designing and Interpreting Probes with Control Tasks",
+  "title_match": "OK"
+ },
+ "2003.12298": {
+  "key": "voita2020mdl",
+  "title": "Information-Theoretic Probing with Minimum Description Length",
+  "authors": [
+   "Voita, Elena",
+   "Titov, Ivan"
+  ],
+  "year": "2020",
+  "journal_ref": null,
+  "doi": null,
+  "guess": "Information-Theoretic Probing with Minimum Description Length",
+  "title_match": "OK"
+ },
+ "2102.12452": {
+  "key": "belinkov2022probing",
+  "title": "Probing Classifiers: Promises, Shortcomings, and Advances",
+  "authors": [
+   "Belinkov, Yonatan"
+  ],
+  "year": "2021",
+  "journal_ref": null,
+  "doi": null,
+  "guess": "Probing Classifiers: Promises, Shortcomings, and Advances",
+  "title_match": "OK"
+ },
+ "2207.05221": {
+  "key": "kadavath2022know",
+  "title": "Language Models (Mostly) Know What They Know",
+  "authors": [
+   "Kadavath, Saurav",
+   "Conerly, Tom",
+   "Askell, Amanda",
+   "Henighan, Tom",
+   "Drain, Dawn",
+   "Perez, Ethan",
+   "Schiefer, Nicholas",
+   "Hatfield-Dodds, Zac",
+   "DasSarma, Nova",
+   "Tran-Johnson, Eli",
+   "Johnston, Scott",
+   "El-Showk, Sheer",
+   "Jones, Andy",
+   "Elhage, Nelson",
+   "Hume, Tristan",
+   "Chen, Anna",
+   "Bai, Yuntao",
+   "Bowman, Sam",
+   "Fort, Stanislav",
+   "Ganguli, Deep",
+   "Hernandez, Danny",
+   "Jacobson, Josh",
+   "Kernion, Jackson",
+   "Kravec, Shauna",
+   "Lovitt, Liane",
+   "Ndousse, Kamal",
+   "Olsson, Catherine",
+   "Ringer, Sam",
+   "Amodei, Dario",
+   "Brown, Tom",
+   "Clark, Jack",
+   "Joseph, Nicholas",
+   "Mann, Ben",
+   "McCandlish, Sam",
+   "Olah, Chris",
+   "Kaplan, Jared"
+  ],
+  "year": "2022",
+  "journal_ref": null,
+  "doi": null,
+  "guess": "Language Models (Mostly) Know What They Know",
+  "title_match": "OK"
+ },
+ "2304.13734": {
+  "key": "azaria2023lying",
+  "title": "The Internal State of an LLM Knows When It's Lying",
+  "authors": [
+   "Azaria, Amos",
+   "Mitchell, Tom"
+  ],
+  "year": "2023",
+  "journal_ref": null,
+  "doi": null,
+  "guess": "The Internal State of an LLM Knows When It's Lying",
+  "title_match": "OK"
+ },
+ "2310.06824": {
+  "key": "marks2023geometry",
+  "title": "The Geometry of Truth: Emergent Linear Structure in Large Language Model Representations of True/False Datasets",
+  "authors": [
+   "Marks, Samuel",
+   "Tegmark, Max"
+  ],
+  "year": "2023",
+  "journal_ref": null,
+  "doi": null,
+  "guess": "The Geometry of Truth",
+  "title_match": "OK"
+ },
+ "2212.03827": {
+  "key": "burns2023dlk",
+  "title": "Discovering Latent Knowledge in Language Models Without Supervision",
+  "authors": [
+   "Burns, Collin",
+   "Ye, Haotian",
+   "Klein, Dan",
+   "Steinhardt, Jacob"
+  ],
+  "year": "2022",
+  "journal_ref": null,
+  "doi": null,
+  "guess": "Discovering Latent Knowledge in Language Models Without Supervision",
+  "title_match": "OK"
+ },
+ "2203.11171": {
+  "key": "wang2023selfconsistency",
+  "title": "Self-Consistency Improves Chain of Thought Reasoning in Language Models",
+  "authors": [
+   "Wang, Xuezhi",
+   "Wei, Jason",
+   "Schuurmans, Dale",
+   "Le, Quoc",
+   "Chi, Ed",
+   "Narang, Sharan",
+   "Chowdhery, Aakanksha",
+   "Zhou, Denny"
+  ],
+  "year": "2022",
+  "journal_ref": null,
+  "doi": null,
+  "guess": "Self-Consistency Improves Chain of Thought Reasoning",
+  "title_match": "OK"
+ },
+ "1911.00068": {
+  "key": "northcutt2021confident",
+  "title": "Confident Learning: Estimating Uncertainty in Dataset Labels",
+  "authors": [
+   "Northcutt, Curtis G.",
+   "Jiang, Lu",
+   "Chuang, Isaac L."
+  ],
+  "year": "",
+  "journal_ref": null,
+  "doi": null,
+  "guess": "Confident Learning",
+  "title_match": "OK"
+ },
+ "2007.08199": {
+  "key": "song2022noisy",
+  "title": "Learning from Noisy Labels with Deep Neural Networks: A Survey",
+  "authors": [
+   "Song, Hwanjun",
+   "Kim, Minseok",
+   "Park, Dongmin",
+   "Shin, Yooju",
+   "Lee, Jae-Gil"
+  ],
+  "year": "2020",
+  "journal_ref": null,
+  "doi": null,
+  "guess": "Learning from Noisy Labels with Deep Neural Networks: A Survey",
+  "title_match": "OK"
+ },
+ "1908.07086": {
+  "key": "peterson2019human",
+  "title": "Human uncertainty makes classification more robust",
+  "authors": [
+   "Peterson, Joshua C.",
+   "Battleday, Ruairidh M.",
+   "Griffiths, Thomas L.",
+   "Russakovsky, Olga"
+  ],
+  "year": "2019",
+  "journal_ref": null,
+  "doi": null,
+  "guess": "Human uncertainty makes classification more robust",
+  "title_match": "OK"
+ },
+ "2004.07667": {
+  "key": "ravfogel2020inlp",
+  "title": "Null It Out: Guarding Protected Attributes by Iterative Nullspace Projection",
+  "authors": [
+   "Ravfogel, Shauli",
+   "Elazar, Yanai",
+   "Gonen, Hila",
+   "Twiton, Michael",
+   "Goldberg, Yoav"
+  ],
+  "year": "2020",
+  "journal_ref": null,
+  "doi": null,
+  "guess": "Null It Out: Guarding Protected Attributes by Iterative Nullspace Projection",
+  "title_match": "OK"
+ },
+ "2006.00995": {
+  "key": "elazar2021amnesic",
+  "title": "Amnesic Probing: Behavioral Explanation with Amnesic Counterfactuals",
+  "authors": [
+   "Elazar, Yanai",
+   "Ravfogel, Shauli",
+   "Jacovi, Alon",
+   "Goldberg, Yoav"
+  ],
+  "year": "2020",
+  "journal_ref": null,
+  "doi": null,
+  "guess": "Amnesic Probing",
+  "title_match": "OK"
+ },
+ "2306.03819": {
+  "key": "belrose2023leace",
+  "title": "LEACE: Perfect linear concept erasure in closed form",
+  "authors": [
+   "Belrose, Nora",
+   "Schneider-Joseph, David",
+   "Ravfogel, Shauli",
+   "Cotterell, Ryan",
+   "Raff, Edward",
+   "Biderman, Stella"
+  ],
+  "year": "2023",
+  "journal_ref": null,
+  "doi": null,
+  "guess": "LEACE: Perfect linear concept erasure in closed form",
+  "title_match": "OK"
+ },
+ "2411.00640": {
+  "key": "miller2024errorbars",
+  "title": "Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations",
+  "authors": [
+   "Miller, Evan"
+  ],
+  "year": "2024",
+  "journal_ref": null,
+  "doi": null,
+  "guess": "Adding Error Bars to Evals",
+  "title_match": "OK"
+ }
+}

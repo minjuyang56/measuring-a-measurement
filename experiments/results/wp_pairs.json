@@ -1,0 +1,431 @@
+{
+ "prompt": "You are a precise math problem solver. Solve the given problem step by step, then output your final answer on the last line in the exact format:\nANSWER: <your answer>\nThis result should be an integer value or NaN if the given problem does not have a solution.",
+ "pairs": [
+  {
+   "pidx": 61,
+   "gold": 108,
+   "n_ok": 7,
+   "n_bad": 1,
+   "ok_idx": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    7
+   ],
+   "bad_idx": [
+    6
+   ],
+   "src": "runpod/labelgen32k/mbpc29h3v7um64/out/DeepSeek-R1-0528-Qwen3-8B_off40_v2_screen_texts.json",
+   "model": "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B",
+   "wrong_answers": [
+    "44"
+   ]
+  },
+  {
+   "pidx": 63,
+   "gold": 12,
+   "n_ok": 7,
+   "n_bad": 1,
+   "ok_idx": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "bad_idx": [
+    1
+   ],
+   "src": "runpod/labelgen32k/mbpc29h3v7um64/out/DeepSeek-R1-0528-Qwen3-8B_off40_v2_screen_texts.json",
+   "model": "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B",
+   "wrong_answers": [
+    "16"
+   ]
+  },
+  {
+   "pidx": 68,
+   "gold": 957,
+   "n_ok": 7,
+   "n_bad": 1,
+   "ok_idx": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    7
+   ],
+   "bad_idx": [
+    5
+   ],
+   "src": "runpod/labelgen32k/mbpc29h3v7um64/out/DeepSeek-R1-0528-Qwen3-8B_off40_v2_screen_texts.json",
+   "model": "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B",
+   "wrong_answers": [
+    "1002"
+   ]
+  },
+  {
+   "pidx": 90,
+   "gold": 108,
+   "n_ok": 4,
+   "n_bad": 4,
+   "ok_idx": [
+    0,
+    4,
+    6,
+    7
+   ],
+   "bad_idx": [
+    1,
+    2,
+    3,
+    5
+   ],
+   "src": "runpod/labelgen32k/9svqsw8dzrtjsv/out/DeepSeek-R1-0528-Qwen3-8B_off80_v2_screen_texts.json",
+   "model": "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B",
+   "wrong_answers": [
+    "44",
+    "44",
+    "44",
+    "44"
+   ]
+  },
+  {
+   "pidx": 115,
+   "gold": 198,
+   "n_ok": 5,
+   "n_bad": 3,
+   "ok_idx": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "bad_idx": [
+    5,
+    6,
+    7
+   ],
+   "src": "runpod/labelgen32k/9svqsw8dzrtjsv/out/DeepSeek-R1-0528-Qwen3-8B_off80_v2_screen_texts.json",
+   "model": "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B",
+   "wrong_answers": [
+    "222",
+    "222",
+    "126"
+   ]
+  },
+  {
+   "pidx": 41,
+   "gold": 67,
+   "n_ok": 7,
+   "n_bad": 1,
+   "ok_idx": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bad_idx": [
+    7
+   ],
+   "src": "runpod/labelgen32k/i6hxd8z437eas4/out/Olmo-3-7B-Think_off40_v2_screen_texts.json",
+   "model": "allenai/Olmo-3-7B-Think",
+   "wrong_answers": [
+    "67\" on the last line but since the user is asking me to put the answer within a box perhaps I need to do both? But I can only output one thing. Since the user says \"put your final answer within \\boxed{}\" I think that is the key instruction here so I will put the box"
+   ]
+  },
+  {
+   "pidx": 42,
+   "gold": 336,
+   "n_ok": 5,
+   "n_bad": 3,
+   "ok_idx": [
+    0,
+    3,
+    4,
+    6,
+    7
+   ],
+   "bad_idx": [
+    1,
+    2,
+    5
+   ],
+   "src": "runpod/labelgen32k/i6hxd8z437eas4/out/Olmo-3-7B-Think_off40_v2_screen_texts.json",
+   "model": "allenai/Olmo-3-7B-Think",
+   "wrong_answers": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "pidx": 44,
+   "gold": 8,
+   "n_ok": 6,
+   "n_bad": 2,
+   "ok_idx": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bad_idx": [
+    0,
+    7
+   ],
+   "src": "runpod/labelgen32k/i6hxd8z437eas4/out/Olmo-3-7B-Think_off40_v2_screen_texts.json",
+   "model": "allenai/Olmo-3-7B-Think",
+   "wrong_answers": [
+    null,
+    "8. Wait but let me check once again with concrete examples:"
+   ]
+  },
+  {
+   "pidx": 45,
+   "gold": 81,
+   "n_ok": 7,
+   "n_bad": 1,
+   "ok_idx": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bad_idx": [
+    7
+   ],
+   "src": "runpod/labelgen32k/i6hxd8z437eas4/out/Olmo-3-7B-Think_off40_v2_screen_texts.json",
+   "model": "allenai/Olmo-3-7B-Think",
+   "wrong_answers": [
+    "\\(\\boxed{81}\\)"
+   ]
+  },
+  {
+   "pidx": 49,
+   "gold": 90,
+   "n_ok": 4,
+   "n_bad": 4,
+   "ok_idx": [
+    1,
+    4,
+    5,
+    6
+   ],
+   "bad_idx": [
+    0,
+    2,
+    3,
+    7
+   ],
+   "src": "runpod/labelgen32k/i6hxd8z437eas4/out/Olmo-3-7B-Think_off40_v2_screen_texts.json",
+   "model": "allenai/Olmo-3-7B-Think",
+   "wrong_answers": [
+    null,
+    null,
+    null,
+    "\\boxed{90}"
+   ]
+  },
+  {
+   "pidx": 51,
+   "gold": 16,
+   "n_ok": 7,
+   "n_bad": 1,
+   "ok_idx": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "bad_idx": [
+    1
+   ],
+   "src": "runpod/labelgen32k/i6hxd8z437eas4/out/Olmo-3-7B-Think_off40_v2_screen_texts.json",
+   "model": "allenai/Olmo-3-7B-Think",
+   "wrong_answers": [
+    "\\boxed{16}"
+   ]
+  },
+  {
+   "pidx": 52,
+   "gold": 9,
+   "n_ok": 7,
+   "n_bad": 1,
+   "ok_idx": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    6,
+    7
+   ],
+   "bad_idx": [
+    4
+   ],
+   "src": "runpod/labelgen32k/i6hxd8z437eas4/out/Olmo-3-7B-Think_off40_v2_screen_texts.json",
+   "model": "allenai/Olmo-3-7B-Think",
+   "wrong_answers": [
+    null
+   ]
+  },
+  {
+   "pidx": 53,
+   "gold": 202,
+   "n_ok": 7,
+   "n_bad": 1,
+   "ok_idx": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    6,
+    7
+   ],
+   "bad_idx": [
+    4
+   ],
+   "src": "runpod/labelgen32k/i6hxd8z437eas4/out/Olmo-3-7B-Think_off40_v2_screen_texts.json",
+   "model": "allenai/Olmo-3-7B-Think",
+   "wrong_answers": [
+    "202}"
+   ]
+  },
+  {
+   "pidx": 54,
+   "gold": 2000,
+   "n_ok": 7,
+   "n_bad": 1,
+   "ok_idx": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    6,
+    7
+   ],
+   "bad_idx": [
+    3
+   ],
+   "src": "runpod/labelgen32k/i6hxd8z437eas4/out/Olmo-3-7B-Think_off40_v2_screen_texts.json",
+   "model": "allenai/Olmo-3-7B-Think",
+   "wrong_answers": [
+    "\\boxed{2000}"
+   ]
+  },
+  {
+   "pidx": 57,
+   "gold": 4,
+   "n_ok": 7,
+   "n_bad": 1,
+   "ok_idx": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    6,
+    7
+   ],
+   "bad_idx": [
+    3
+   ],
+   "src": "runpod/labelgen32k/i6hxd8z437eas4/out/Olmo-3-7B-Think_off40_v2_screen_texts.json",
+   "model": "allenai/Olmo-3-7B-Think",
+   "wrong_answers": [
+    "4. But let me check online if this is a known problem"
+   ]
+  },
+  {
+   "pidx": 58,
+   "gold": 1093,
+   "n_ok": 7,
+   "n_bad": 1,
+   "ok_idx": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "bad_idx": [
+    1
+   ],
+   "src": "runpod/labelgen32k/i6hxd8z437eas4/out/Olmo-3-7B-Think_off40_v2_screen_texts.json",
+   "model": "allenai/Olmo-3-7B-Think",
+   "wrong_answers": [
+    "\\(\\boxed{1093}\\)"
+   ]
+  },
+  {
+   "pidx": 59,
+   "gold": -13,
+   "n_ok": 7,
+   "n_bad": 1,
+   "ok_idx": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    6,
+    7
+   ],
+   "bad_idx": [
+    3
+   ],
+   "src": "runpod/labelgen32k/i6hxd8z437eas4/out/Olmo-3-7B-Think_off40_v2_screen_texts.json",
+   "model": "allenai/Olmo-3-7B-Think",
+   "wrong_answers": [
+    "\" followed by the box? That would be odd. Or perhaps they just want the box. Since the standard here is to use boxed{} for answers perhaps I should go with that and the first part was just a template"
+   ]
+  },
+  {
+   "pidx": 61,
+   "gold": 108,
+   "n_ok": 6,
+   "n_bad": 2,
+   "ok_idx": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    7
+   ],
+   "bad_idx": [
+    0,
+    5
+   ],
+   "src": "runpod/labelgen32k/i6hxd8z437eas4/out/Olmo-3-7B-Think_off40_v2_screen_texts.json",
+   "model": "allenai/Olmo-3-7B-Think",
+   "wrong_answers": [
+    "44",
+    "44"
+   ]
+  }
+ ]
+}

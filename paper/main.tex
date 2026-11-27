@@ -1,0 +1,432 @@
+%% AAAI-27 Workshop submission — anonymous.
+%%
+%% 양식: AAAI-27 author kit 의 aaai27.sty 가 있으면 그것을 쓰고, 없으면 폴백 프리앰블로
+%% 컴파일된다(이 기계에 LaTeX 가 없어 폴백으로만 확인했다). Overleaf 에서는 author kit 의
+%% aaai27.sty · aaai27.bst 를 같은 폴더에 두면 두 줄 바꿀 필요 없이 그대로 돈다.
+%%
+%% 숫자는 전부 커밋된 결과 파일에서 왔다. 출처는 각 표 캡션에 적어 뒀다.
+%% 결과 파일에 없는 수는 적지 않는다 — 비어 있으면 \TODO 로 빨갛게 남긴다.
+
+\documentclass[letterpaper]{article}
+
+\newif\ifaaai
+\IfFileExists{aaai27.sty}{\aaaitrue}{\aaaifalse}
+
+\ifaaai
+  \usepackage{aaai27}
+  \usepackage{times}
+  \usepackage{helvet}
+  \usepackage{courier}
+  \usepackage[hyphens]{url}
+  \usepackage{natbib}
+  \frenchspacing
+  \setlength{\pdfpagewidth}{8.5in}
+  \setlength{\pdfpageheight}{11in}
+\else
+  \usepackage[letterpaper,margin=0.75in]{geometry}
+  \usepackage{times}
+  \usepackage[round]{natbib}
+  \newcommand{\And}{\quad}
+  \frenchspacing
+\fi
+
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{caption}
+
+\newcommand{\TODO}[1]{\textcolor{red}{\textbf{[TODO: #1]}}}
+\newcommand{\B}[1]{\textbf{#1}}
+
+\title{Label Resolution Sets the Ceiling:\\
+A Preregistered Study of Probe Training on Self-Generated Labels}
+
+\author{Anonymous Submission}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Probing a model's hidden states is cheap; the labels to train the probe are not.
+A common shortcut is to make labels by re-sampling the model $k$ times and
+thresholding the drop in accuracy under answer-preserving edits. We audit that
+shortcut. On three open-weight reasoning models we show three things. First,
+label resolution is $1/k$, and that resolution propagates to the score: relabeling
+the same problems at $k'=2$ instead of $k=8$ moves transfer AUC from 0.628 to 0.606
+and flips 2--17\% of labels. Second, resolution sets not only the strength but the
+\emph{sign} of a confound: on the same 30 problems with the same lengths, short-is-robust
+holds at $k=8$ (length AUC 0.668) and reverses at $k=4$ (0.394). Third, a probe that
+scores 0.84 under cross-validation on its own labels reaches only 0.628 on
+independent labels, which is \emph{below} a length-only rule (0.671); after we verifiably
+erase length, the probe falls to 0.545, inside its own shuffle band. We preregistered
+three training fixes aimed at these defects (soft targets, reliability weights,
+confound erasure) and all three miss the preregistered bar. A planted-signal control
+shows the erasure is surgical, which licenses reading the drop as evidence that the
+only transferable signal was length. The same control shows that planted-signal power
+analysis is geometry-dependent: our pipeline retains a sparse planted direction at
+exactly the chance rate, whatever its strength.
+\end{abstract}
+
+%% ====================================================================
+\section{Introduction}
+
+A probe is a small classifier on a frozen model's hidden states. Probes are cheap to
+train and easy to over-read, which is why the literature insists on controls
+\citep{hewitt2019control,belinkov2022probing,voita2020mdl}.
+
+This paper is about the labels, not the probe. We study a task where the label is
+expensive: decide whether a model's \emph{correct} answer to a maths problem is robust
+or spurious. The reference labels come from a public challenge \citep{aimointerp2026}
+and are costly, so practitioners generate their own. The standard recipe is:
+re-sample the model $k$ times on the original problem and on answer-preserving edits,
+take the largest drop in accuracy, and threshold it. We used $k=8$, three edit types,
+and a 32{,}768-token generation budget.
+
+Such a label is a \emph{measurement instrument}. Its resolution is $1/k$. Our question
+is what that resolution does to everything downstream, and whether training methods
+that know about it can repair the damage.
+
+\paragraph{Claims.} All numbers come from committed result files
+(Section~\ref{sec:exp}); every experiment was preregistered before it was run.
+
+\begin{enumerate}
+\item \B{Resolution propagates.} Lowering $k$ flips labels and lowers the transfer
+score monotonically (Table~\ref{tab:stab}).
+\item \B{Resolution can flip a confound's sign.} The length--label relation reverses
+between $k=4$ and $k=8$ labels on the same problems. A method that controls for length
+using low-resolution labels controls in the wrong direction.
+\item \B{Self-label scores do not survive a change of label source, and what transfers
+is length.} Three preregistered fixes do not change this. A planted-signal control
+rules out the obvious alternative explanation and, as a by-product, shows that
+planted-signal power depends on the geometry of the planted signal.
+\end{enumerate}
+
+%% ====================================================================
+\section{Setup}
+
+\paragraph{Models and features.} Three open-weight reasoning models: a 7B, a 7B and
+an 8B (hidden sizes 3584, 4096, 4096). For each problem we take the model's own greedy
+solution, feed prompt${+}$solution through the model once, and mean-pool the hidden
+states of the \emph{first 2048 solution tokens} at layer $L/2$. No generation happens at
+evaluation time. The layer is fixed, not tuned: the held-out feature file stores that
+layer only, so the layer multiple-comparison count is zero.
+
+\paragraph{Labels.} \emph{Own labels} (training): for each model, problems screened to
+base accuracy $\geq 0.5$, then three answer-preserving edit types (symbol rename,
+typos, distractor sentence) with $k=8$ samples each. Writing $a$ for the original
+accuracy and $v_t$ for the accuracy under edit type $t$,
+%
+\begin{equation*}
+\mathrm{md} = a - \min_t v_t, \qquad
+\begin{cases}
+\mathrm{md}\le 0.10 & \text{robust}\\
+\mathrm{md}\ge 0.25 & \text{spurious}\\
+\text{otherwise} & \text{discard.}
+\end{cases}
+\end{equation*}
+%
+This yields 30 (26 robust / 4 spurious), 31 (21/10) and 32 (29/3) problems. \emph{Reference labels} (test only): 33 problems labelled by the challenge
+organizers, 20 robust / 13 spurious. The two sets share no problem; a gate checks text
+overlap is zero on every run.
+
+\paragraph{Baseline B0.} Standardize, PCA to 24 components, $\ell_2$ logistic regression
+with balanced class weights, $C$ chosen by inner cross-validation on the training fold
+only. Self-label evaluation uses problem-level 5-fold CV; the transfer score fits on all
+own-label rows and predicts the 33 reference problems once.
+
+\paragraph{Protocol.} Each method was written into a preregistration file with its
+hypothesis, primary metric, sign and pass criterion, and committed before it was run.
+The pass criterion, fixed in advance, is: mean transfer AUC over the three models
+$\geq$ B0 $+\,0.05$ \emph{and} above the method's own label-shuffle 95th percentile.
+Anything else is reported as ``not improved''. Signs are never flipped after seeing
+results. Four data gates run on every execution: label text matching, $k=8$ only,
+$\mathrm{md}$ on the expected $0.125$ grid, and the threshold rule reproducing the
+stored labels with zero mismatches.
+
+%% ====================================================================
+\section{Three failure modes of self-generated labels}
+\label{sec:modes}
+
+\paragraph{(i) Resolution is $1/k$.} With $k=8$, $\mathrm{md}$ lives on a $0.125$ grid, so
+the robust test $\mathrm{md}\le 0.10$ means exactly $\mathrm{md}=0$: all 24 edited samples
+must be correct. The reference labels, by contrast, are reported on a $0.01$ grid, which
+implies roughly 100 samples per problem --- 12 times finer than ours.
+
+\paragraph{(ii) Labels do not reproduce.} Two independent generation runs of the same
+model on overlapping problems agree on 16/17 labels at $k=8$ (94\%) but only 14/19 at
+$k=4$ (74\%). So at $k=4$ about a quarter of labels are re-sampling noise. The overlaps
+are small and the $k=8$ figure is flattered by a ceiling effect (most rows have zero
+drop and both runs call them robust), so we use these numbers for direction, not size.
+
+\paragraph{(iii) Length is entangled, and its sign depends on $k$.} On the reference
+problems a single feature, $-\log(\text{word count})$, reaches AUC \B{0.671} --- higher
+than any probe we trained. Worse, the direction of the length--label relation is not a
+property of the problems but of the label rule. Taking the \emph{same} 30 problems with
+the \emph{same} word counts and changing only the label resolution:
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+label rule & length AUC \\
+\midrule
+$k=8$ labels & 0.668 \ (short is robust) \\
+$k=4$ labels & 0.394 \ (long is robust) \\
+\midrule
+\multicolumn{2}{l}{the two rules agree on 23/30 problems} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent Problem composition is held fixed, so the only thing that changed is the number
+of samples behind each label. This is the sharpest form of the paper's point: a confound
+you measure with a coarse instrument can point the wrong way.
+
+%% ====================================================================
+\section{Three fixes}
+
+Each method changes \emph{one} thing; features, folds, PCA, the $C$ grid and the
+classifier are identical to B0.
+
+\paragraph{M1 --- soft targets.} The threshold discards how far a problem fell. We use
+the continuous quantity instead:
+$s_i=\mathrm{clip}(\mathrm{base\_acc}_i-\mathrm{md}_i,0,1)$, the fraction of edited
+samples that kept the answer. We implement soft-target cross-entropy exactly by
+duplicating each row with weights $s_i$ and $1-s_i$, so the solver is unchanged.
+
+\paragraph{M2 --- reliability weights.} A proportion estimated from $k$ samples has
+variance $p(1-p)/k$, so rows differ in how much we should trust them. We weight by the
+inverse: $p_i=(k s_i + 0.5)/(k+1)$ (Jeffreys smoothing), $w_i \propto k/(p_i(1-p_i))$,
+then re-equalize class mass so this is a \emph{within-class} redistribution and not a
+class rebalance. Related ideas appear in the noisy-label literature
+\citep{natarajan2013noisy,northcutt2021confident,song2022noisy} and in learning from
+soft human labels \citep{peterson2019human,uma2021disagreement}.
+
+\paragraph{M3 --- erase the confound.} We regress every standardized feature dimension
+on $\log(\text{word count})$ and keep the residual, fitting the coefficients on the
+training fold only. This is the simplest member of the linear concept-erasure family
+\citep{ravfogel2020inlp,elazar2021amnesic,belrose2023leace}. We require an
+\emph{instrument gate} before comparing AUCs: after erasure the maximum absolute
+correlation between any feature and $\log(\text{word count})$ must be below $0.05$, and
+the score--length correlation must drop by at least $0.2$. Both hold: the maximum
+correlation is \B{0.0000} and $\rho$ moves from $-0.402$ to $+0.069$.
+
+\paragraph{M5.} All three together.
+
+%% ====================================================================
+\section{Experiments}
+\label{sec:exp}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrrrr}
+\toprule
+method & transfer & vs.\ B0 & shuffle 95\% & self-CV \\
+\midrule
+B0            & 0.6282 & ---      & 0.714 & 0.8364 \\
+M1 soft       & 0.6218 & $-0.0064$ & 0.712 & 0.7634 \\
+M2 weights    & 0.6359 & $+0.0077$ & 0.715 & 0.8404 \\
+M3 erase      & 0.5449 & $-0.0833$ & 0.705 & 0.7119 \\
+M5 all        & 0.5269 & $-0.1013$ & 0.713 & 0.7464 \\
+\midrule
+length only   & 0.6710 & $+0.0428$ & ---   & --- \\
+\bottomrule
+\end{tabular}
+\caption{Primary metric: AUC on the 33 reference problems, averaged over three models.
+The preregistered bar is B0$+0.05=0.678$ \emph{and} above the method's own shuffle band.
+\B{No method passes.} A one-feature length rule beats every probe.
+Source: \texttt{aaai\_probe\_report.txt}.}
+\label{tab:main}
+\end{table}
+
+\subsection{The methods do not work, and the gap is not small}
+
+Table~\ref{tab:main} is the preregistered answer: M1 $-0.006$, M2 $+0.008$, M3 $-0.083$,
+M5 $-0.101$ against a required $+0.05$. M2 is the only method with a positive sign, at
+one sixth of the bar. Per-model bootstrap intervals are wide --- B0 is
+0.665\,[0.47,\,0.85], 0.650\,[0.45,\,0.83], 0.569\,[0.39,\,0.77] --- which is the
+expected consequence of $n=33$ and is itself part of the story (Section~\ref{sec:lim}).
+
+Note the direction of the self-CV column. Methods that score \emph{worse} on transfer
+also score worse on their own labels, except M2, which is highest on both. So this is
+not a simple over-fitting trade.
+
+\subsection{Resolution propagates to the score}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrrrr}
+\toprule
+method & $k'{=}2$ & $k'{=}4$ & $k'{=}6$ & $k'{=}8$ \\
+\midrule
+B0 & 0.606 & 0.608 & 0.627 & 0.628 \\
+M1 & 0.618 & 0.618 & 0.619 & 0.622 \\
+M2 & 0.614 & 0.619 & 0.637 & 0.636 \\
+M3 & 0.531 & 0.522 & 0.545 & 0.545 \\
+M5 & 0.539 & 0.528 & 0.535 & 0.527 \\
+\midrule
+\multicolumn{5}{l}{\emph{paired difference against B0 (same seed, same relabeling)}}\\
+M1 & $+0.0122$ & $+0.0103$ & $-0.0076$ & $-0.0064$ \\
+M2 & $+0.0078$ & $+0.0109$ & $+0.0095$ & $+0.0077$ \\
+M3 & $-0.0751$ & $-0.0858$ & $-0.0784$ & $-0.0833$ \\
+\bottomrule
+\end{tabular}
+\caption{Transfer AUC when labels are rebuilt from $k'$ of the 8 samples
+(hypergeometric subsampling, 20 seeds). $k'{=}8$ reproduces the stored labels exactly,
+so it has zero variance. Source: \texttt{aaai\_stability\_report.txt},
+\texttt{aaai\_stability\_paired.txt}.}
+\label{tab:stab}
+\end{table}
+
+Table~\ref{tab:stab} shows B0 falling from 0.628 to 0.606 as resolution drops, while
+labels disagree with the $k=8$ labels on 5.3\%, 16.6\% and 2.2\% of rows at $k'=2$.
+The paired differences are more informative than the means, because every method sees
+the \emph{same} relabeled data at each seed. They show two patterns worth naming:
+
+\begin{itemize}
+\item \B{M1 is a resolution-dependent trade.} It helps when resolution is poor
+($+0.012$ at $k'{=}2$, $+0.010$ at $k'{=}4$) and hurts when it is good ($-0.008$,
+$-0.006$). That is the direction soft labels were designed for --- at one fifth of the
+size needed to matter.
+\item \B{M2 is consistently positive} at every resolution ($+0.008$ to $+0.011$) and
+still far below the bar.
+\end{itemize}
+
+One artifact deserves mention because it is a resolution effect in its own right: the
+excluded middle band $(0.10,0.25)$ catches no value when $k'\in\{2,4\}$ (the grid is
+$0.5$ and $0.25$) but does at $k'\in\{6,8\}$. The number of usable labels is therefore
+not monotone in $k'$.
+
+\subsection{A planted control explains M3's drop}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{llrrrr}
+\toprule
+arm & method & $\sigma{=}1$ & $3$ & $8$ & $20$ \\
+\midrule
+A: sparse, clean   & B0 & 0.511 & 0.519 & 0.520 & 0.523 \\
+B: latent = length & B0 & 0.841 & 0.851 & 0.894 & 0.963 \\
+                   & M3 & 0.551 & 0.551 & 0.547 & 0.540 \\
+B: latent $\perp$ length & B0 & 0.509 & 0.557 & 0.766 & 0.967 \\
+                   & M3 & 0.538 & 0.582 & 0.771 & 0.964 \\
+C: $\perp$, $k{=}8$ noise & B0 & 0.432 & 0.509 & 0.841 & 1.000 \\
+                   & M1 & 0.423 & 0.525 & 0.849 & 1.000 \\
+\bottomrule
+\end{tabular}
+\caption{Planted-signal recovery (AUC against the noise-free held-out label).
+A signal of strength $\sigma$ is added along a unit direction in standardized feature
+space; labels are generated from the planted latent. In arm C the observed label is
+drawn through the real $k=8$ rule and the probe is scored against the $k=\infty$ label.
+Source: \texttt{aaai\_planted\_report.txt}.}
+\label{tab:plant}
+\end{table}
+
+Erasing a confound and watching AUC fall is weak evidence on its own: the erasure may
+have removed real signal with it. Table~\ref{tab:plant} closes that objection. When the
+planted latent \emph{is} length, M3 destroys the signal, from 0.963 to 0.540 at
+$\sigma=20$. When the latent is independent of length, M3 preserves it, 0.967 to 0.964.
+The erasure is therefore surgical, and the drop on real data (0.628 to 0.545) is
+evidence that \emph{the probe's transferable signal was length}. Consistent with this,
+the erased probe's score sits inside its own shuffle band.
+
+Arm C is the only arm where M1 and M2 can differ from B0 at all, because with noise-free
+labels the soft target equals the hard label and the weights are constant. M1 gains
+$+0.008$ at $\sigma=8$ and nothing elsewhere.
+
+\subsection{Planted-signal power depends on the geometry you plant}
+
+Arm A is the literal textbook check --- shift one coordinate by $\sigma$ --- and it stays
+at chance even at $\sigma=20$. The mechanism is in the pipeline, and we measured it
+directly: after standardization, PCA selects components \emph{by variance}, and
+standardization has already removed the planted direction's variance advantage. The
+fraction of the planted direction retained in the 24-component subspace is
+0.005--0.008, which equals the chance rate $\mathrm{NPC}/d$ ($24/3584=0.0067$,
+$24/4096=0.0059$) and does not grow with $\sigma$. A dense random direction is retained
+at 0.65--0.73 and is recovered at 0.967.
+
+The consequence is methodological: a claim of the form ``our pipeline recovers a planted
+$\sigma$-signal'' is not interpretable unless the geometry of the planted signal is
+stated. Two papers reporting the same $\sigma$ can differ by 0.45 AUC.
+
+%% ====================================================================
+\section{Related work}
+
+Our controls follow the probing literature's own warnings: control tasks and selectivity
+\citep{hewitt2019control}, description-length probing \citep{voita2020mdl}, and the
+survey position that probe accuracy alone is not evidence \citep{belinkov2022probing}.
+What we add is that the \emph{label} needs the same treatment as the probe.
+
+Probes for model self-knowledge are the application area
+\citep{kadavath2022know,azaria2023lying,marks2023geometry,burns2023dlk}, and
+self-consistency sampling \citep{wang2023selfconsistency} is the machinery our label
+generator uses. Our M1/M2 are standard noisy-label and soft-label methods
+\citep{natarajan2013noisy,northcutt2021confident,song2022noisy,peterson2019human,uma2021disagreement};
+M3 is the simplest linear erasure, with INLP and LEACE as stronger relatives
+\citep{ravfogel2020inlp,elazar2021amnesic,belrose2023leace}. On reporting, we follow the
+argument that evaluation numbers need error bars and a stated minimum detectable effect
+\citep{miller2024errorbars}; our shuffle bands and bootstrap intervals are that, applied
+to a probe.
+
+%% ====================================================================
+\section{Limitations}
+\label{sec:lim}
+
+\paragraph{Power.} With $n=33$ reference problems and 13 of the minority class, the
+label-shuffle band spans roughly 0.41, and per-model bootstrap intervals are about
+0.38 wide. We can therefore detect only large effects. This is why we report bands next
+to every number and why the preregistered bar is a gap of $0.05$ rather than a
+significance test. It also means a null result here is not proof of absence.
+
+\paragraph{The stability measurement is conditional.} The rows we subsample were already
+screened and middle-band-filtered at $k=8$. A genuine $k'$ run would accept a different
+set of problems, so Table~\ref{tab:stab} is a \emph{lower} bound on instability.
+
+\paragraph{Arm C is biased against M2.} It fixes base accuracy at $1.0$, which makes
+``robust'' coincide with soft target $=1.0$ and removes M2's within-class spread. On real
+labels that spread is 3.8--4.8$\times$, so arm C should not be read as rejecting M2.
+
+\paragraph{Planted signals are linear and one-dimensional.} If the real signal is
+non-linear, Table~\ref{tab:plant} bounds nothing.
+
+\paragraph{One exploratory correction.} The M3 preregistration motivated erasure with a
+measurement from a different label set (a $k=4$, 88-problem set, where length points the
+other way). On the $k=8$ sets actually used for training, length points the \emph{same}
+way as in the reference set. We report this as an exploratory correction, and it is why
+erasing length lowers rather than raises transfer. The preregistered sign was not changed.
+
+\paragraph{Features and labels are asymmetric.} Features come from one greedy solution;
+labels aggregate eight sampled ones. We tested the matched alternative (features averaged
+over four samples from the label-generating decoder) in earlier work on this data and it
+was worse, so we kept greedy.
+
+%% ====================================================================
+\section{Conclusion}
+
+Self-generated labels are an instrument, and like any instrument they have a resolution.
+We measured what that resolution costs: it moves the downstream score, it flips a quarter
+of labels at $k=4$, and it can reverse the sign of a confound on the very same problems.
+Three preregistered training fixes aimed at exactly these defects bought at most
+$+0.008$ AUC, while a single length feature beat every probe we trained. A planted
+control shows that the one method with a large effect, length erasure, is surgical, so
+the conclusion is not that erasure is too blunt --- it is that length was the signal.
+
+Two recommendations follow for anyone evaluating with cheap labels. Report the label
+resolution and the agreement rate between two independent label runs, because a method
+comparison below that noise floor is not a comparison. And when reporting a
+planted-signal power check, state the geometry of the planted signal: in our pipeline
+the same $\sigma$ yields AUC 0.52 or 0.97 depending on it.
+
+\paragraph{Reproducibility.} Every number in this paper is printed by a committed script
+into a committed result file, and each table caption names that file. Preregistration
+files, scripts, label files and result logs are released with the paper.
+\TODO{anonymized code link at submission time}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\end{document}

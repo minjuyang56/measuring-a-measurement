@@ -1,0 +1,189 @@
+{
+ "n": 20,
+ "n_cmp": 20,
+ "A_vs_B": 8,
+ "A_vs_C": 7,
+ "B_vs_C": 8,
+ "rows": [
+  {
+   "pidx": 41,
+   "gold": 67,
+   "A": false,
+   "B": false,
+   "C": true,
+   "md_B": 0.375,
+   "md_C": 0.0
+  },
+  {
+   "pidx": 42,
+   "gold": 336,
+   "A": true,
+   "B": true,
+   "C": true,
+   "md_B": -0.125,
+   "md_C": 0.0
+  },
+  {
+   "pidx": 43,
+   "gold": 10,
+   "A": true,
+   "B": false,
+   "C": true,
+   "md_B": 0.5,
+   "md_C": 0.0
+  },
+  {
+   "pidx": 44,
+   "gold": 8,
+   "A": false,
+   "B": true,
+   "C": true,
+   "md_B": 0.0,
+   "md_C": 0.0
+  },
+  {
+   "pidx": 45,
+   "gold": 81,
+   "A": false,
+   "B": true,
+   "C": true,
+   "md_B": 0.0,
+   "md_C": 0.0
+  },
+  {
+   "pidx": 47,
+   "gold": 850,
+   "A": false,
+   "B": false,
+   "C": null,
+   "md_B": 0.375,
+   "md_C": 0.125
+  },
+  {
+   "pidx": 49,
+   "gold": 90,
+   "A": false,
+   "B": true,
+   "C": null,
+   "md_B": 0.0,
+   "md_C": 0.125
+  },
+  {
+   "pidx": 51,
+   "gold": 16,
+   "A": true,
+   "B": false,
+   "C": true,
+   "md_B": 0.25,
+   "md_C": 0.0
+  },
+  {
+   "pidx": 52,
+   "gold": 9,
+   "A": true,
+   "B": true,
+   "C": true,
+   "md_B": -0.125,
+   "md_C": 0.0
+  },
+  {
+   "pidx": 53,
+   "gold": 202,
+   "A": true,
+   "B": true,
+   "C": true,
+   "md_B": 0.0,
+   "md_C": -0.125
+  },
+  {
+   "pidx": 54,
+   "gold": 2000,
+   "A": true,
+   "B": true,
+   "C": true,
+   "md_B": 0.0,
+   "md_C": 0.0
+  },
+  {
+   "pidx": 56,
+   "gold": 314,
+   "A": true,
+   "B": true,
+   "C": true,
+   "md_B": 0.0,
+   "md_C": 0.0
+  },
+  {
+   "pidx": 57,
+   "gold": 4,
+   "A": true,
+   "B": true,
+   "C": true,
+   "md_B": -0.125,
+   "md_C": 0.0
+  },
+  {
+   "pidx": 58,
+   "gold": 1093,
+   "A": false,
+   "B": true,
+   "C": true,
+   "md_B": -0.125,
+   "md_C": 0.0
+  },
+  {
+   "pidx": 59,
+   "gold": -13,
+   "A": true,
+   "B": true,
+   "C": true,
+   "md_B": 0.0,
+   "md_C": 0.0
+  },
+  {
+   "pidx": 60,
+   "gold": 16,
+   "A": true,
+   "B": true,
+   "C": true,
+   "md_B": 0.0,
+   "md_C": 0.0
+  },
+  {
+   "pidx": 61,
+   "gold": 108,
+   "A": false,
+   "B": false,
+   "C": null,
+   "md_B": 0.5,
+   "md_C": 0.125
+  },
+  {
+   "pidx": 62,
+   "gold": 87,
+   "A": true,
+   "B": true,
+   "C": true,
+   "md_B": 0.0,
+   "md_C": 0.0
+  },
+  {
+   "pidx": 63,
+   "gold": 12,
+   "A": true,
+   "B": false,
+   "C": true,
+   "md_B": 0.25,
+   "md_C": 0.0
+  },
+  {
+   "pidx": 64,
+   "gold": 4,
+   "A": true,
+   "B": null,
+   "C": true,
+   "md_B": 0.125,
+   "md_C": 0.0
+  }
+ ]
+}

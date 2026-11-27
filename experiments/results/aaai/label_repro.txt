@@ -1,0 +1,56 @@
+라벨 재현성 — 같은 설정의 두 독립 실행이 같은 문제에 같은 라벨을 주나
+====================================================================================================
+
+읽은 라벨 실행 11개 (Ġ 손상 실행·T=1.0 실행 제외)
+
+파일                                                             모델                        k     cap    라벨
+--------------------------------------------------------------------------------------------------------
+ywork-or1-math-7b-v3/genlab/Skywork-OR1-Math-7B_v3_labels.json Skywork-OR1-Math-7B    None    None    38
+-skywork-or1-math-7b/genlab/Skywork-OR1-Math-7B_v2_labels.json Skywork-OR1-Math-7B    None    None    20
+-skywork-or1-math-7b/genlab/Skywork-OR1-Math-7B_v2_labels.json Skywork-OR1-Math-7B    None    None    16
+-skywork-or1-math-7b/genlab/Skywork-OR1-Math-7B_v2_labels.json Skywork-OR1-Math-7B    None    None    41
+rk-or1-math-7b/genlab/Skywork-OR1-Math-7B_off50_v2_labels.json Skywork-OR1-Math-7B    None    None    47
+genlab/skywork_labels_merged.json                              skywork                   4   16384    69
+r3_labels.json                                                 r3                     None    None    19
+qsw8dzrtjsv/out/DeepSeek-R1-0528-Qwen3-8B_off80_v2_labels.json DeepSeek-R1-0528-Qwen3    8   32768    32
+c29h3v7um64/out/DeepSeek-R1-0528-Qwen3-8B_off40_v2_labels.json DeepSeek-R1-0528-Qwen3    8   32768    32
+/labelgen32k/ofclt769pgvn6u/out/Olmo-3-7B-Think_v3_labels.json Olmo-3-7B-Think           8   32768    31
+2k/pj7vh1qllei51i/out/Skywork-OR1-Math-7B_off40_v2_labels.json Skywork-OR1-Math-7B       8   32768    30
+
+## 같은 (모델, k, cap) 쌍의 겹치는 문제
+
+모델                          k     cap     겹침         일치 두 실행
+--------------------------------------------------------------------------------------------------------
+DeepSeek-R1-0528-Qwen3-8    8   32768     17    16/17    94.1%  9svqsw8dzrtjsv  vs  mbpc29h3v7um64
+
+## 메타가 없는 실행 — 생성 기록으로 같은 설정임이 확인된 쌍만
+
+옛 라벨 파일에는 gen_k·gen_cap 이 없다. 그 실행들을 None==None 으로 묶으면
+서로 다른 cap 을 맞대게 되므로 위 표에서 빼고, **기록으로 확인된 쌍만** 여기 적는다.
+k 는 base_acc 격자로 데이터에서 추론해 검증한다(0.25 간격 -> k=4).
+
+  k=4 · cap 16384 (CLAUDE.md #73: N=40 슬라이스, 오프셋만 다름)
+  추론된 k: 4 · 4   (일치하면 설정 가정과 모순 없음)
+  겹침 19 · 일치 14/19 = **73.7%**
+
+## 논문에 쓰는 요약 — k 별 라벨 일치율
+
+모델                          k       겹침        일치율
+----------------------------------------------------
+Skywork-OR1-Math-7B         4       19      73.7%  (14/19)
+DeepSeek-R1-0528-Qwen3-8    8       17      94.1%  (16/17)
+
+k=4 합산: 14/19 = **73.7%**
+k=8 합산: 16/17 = **94.1%**
+
+## 한계 — 이 수를 읽는 법
+
+* 겹치는 문제가 생기는 이유는 `load_pool(n)` 이 permutation 앞 n 개를 **정렬해**
+  번호를 붙이기 때문이다. 큰 풀의 뒤쪽 슬라이스가 작은 풀의 뒤쪽과 겹친다 —
+  의도한 설계가 아니라 부수 효과이고, 그래서 공짜로 재현성을 잴 수 있다.
+* 겹침이 17~19개뿐이라 일치율의 불확실성이 크다(이항 표준오차 약 6~10%p).
+* k=8 쪽 겹침은 **천장 효과**가 있다: 대부분 행이 base_acc=1.0 · max_drop=0 이라
+  두 실행 모두 robust 를 주기 쉽다. 즉 k=8 의 높은 일치율은 k 효과와 클래스 쏠림이
+  섞인 값이다. 방향(k 가 크면 재현성이 높다)은 두 측정이 같지만 **크기는 이 두 줄로
+  확정할 수 없다.**
+* 설정이 다른 실행(T=1.0)은 제외했다. 그 비교는 재현성이 아니라 디코딩 효과다.

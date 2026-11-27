@@ -1,0 +1,161 @@
+{
+ "Skywork": {
+  "n": 30,
+  "n_pos": 26,
+  "n_neg": 4,
+  "auc": 0.9807692307692308,
+  "per_type": {
+   "rename": {
+    "n_missing": 6,
+    "n_broken": 3,
+    "mean_drop": 0.036458333333333336,
+    "max_drop": 1.0,
+    "rho": -0.5113043478260869,
+    "auc": 0.9682539682539684,
+    "n_auc": 24
+   },
+   "typos": {
+    "n_missing": 0,
+    "n_broken": 0,
+    "mean_drop": -0.0375,
+    "max_drop": 0.125,
+    "rho": -0.006006674082313682,
+    "auc": null,
+    "n_auc": 29
+   },
+   "distract": {
+    "n_missing": 0,
+    "n_broken": 1,
+    "mean_drop": -0.020833333333333332,
+    "max_drop": 0.375,
+    "rho": 0.02246941045606229,
+    "auc": 0.896551724137931,
+    "n_auc": 30
+   }
+  },
+  "worst": {
+   "rename": 21,
+   "distract": 3,
+   "typos": 6
+  },
+  "subject": {
+   "intermediate_algebra": 11,
+   "number_theory": 5,
+   "prealgebra": 8,
+   "precalculus": 1,
+   "geometry": 5
+  },
+  "level": {
+   "Level 5": 30
+  },
+  "subj_only_acc": 0.9,
+  "eta2": 0.12642048357680882,
+  "subj_tie_auc": 1.0,
+  "subj_tie_pairs": 21
+ },
+ "Olmo": {
+  "n": 31,
+  "n_pos": 21,
+  "n_neg": 10,
+  "auc": 0.7619047619047619,
+  "per_type": {
+   "rename": {
+    "n_missing": 8,
+    "n_broken": 7,
+    "mean_drop": 0.08152173913043478,
+    "max_drop": 0.75,
+    "rho": -0.48517786561264825,
+    "auc": 0.8928571428571429,
+    "n_auc": 23
+   },
+   "typos": {
+    "n_missing": 0,
+    "n_broken": 2,
+    "mean_drop": -0.028225806451612902,
+    "max_drop": 0.5,
+    "rho": -0.0036290322580645167,
+    "auc": 0.30000000000000004,
+    "n_auc": 27
+   },
+   "distract": {
+    "n_missing": 0,
+    "n_broken": 4,
+    "mean_drop": -0.024193548387096774,
+    "max_drop": 0.375,
+    "rho": -0.19637096774193552,
+    "auc": 0.7708333333333334,
+    "n_auc": 28
+   }
+  },
+  "worst": {
+   "rename": 19,
+   "distract": 3,
+   "typos": 9
+  },
+  "subject": {
+   "intermediate_algebra": 8,
+   "number_theory": 5,
+   "prealgebra": 10,
+   "precalculus": 1,
+   "geometry": 7
+  },
+  "level": {
+   "Level 5": 31
+  },
+  "subj_only_acc": 0.7419354838709677,
+  "eta2": 0.3759790056951433,
+  "subj_tie_auc": 0.717391304347826,
+  "subj_tie_pairs": 46
+ },
+ "DeepSeek": {
+  "n": 32,
+  "n_pos": 29,
+  "n_neg": 3,
+  "auc": 0.8735632183908046,
+  "per_type": {
+   "rename": {
+    "n_missing": 9,
+    "n_broken": 1,
+    "mean_drop": 0.02717391304347826,
+    "max_drop": 1.0,
+    "rho": -0.04051383399209487,
+    "auc": 0.8636363636363636,
+    "n_auc": 23
+   },
+   "typos": {
+    "n_missing": 0,
+    "n_broken": 0,
+    "mean_drop": -0.01171875,
+    "max_drop": 0.125,
+    "rho": -0.281891495601173,
+    "auc": null,
+    "n_auc": 30
+   },
+   "distract": {
+    "n_missing": 0,
+    "n_broken": 2,
+    "mean_drop": 0.0,
+    "max_drop": 0.375,
+    "rho": -0.281891495601173,
+    "auc": 0.8833333333333333,
+    "n_auc": 32
+   }
+  },
+  "worst": {
+   "null": 32
+  },
+  "subject": {
+   "intermediate_algebra": 11,
+   "number_theory": 6,
+   "prealgebra": 11,
+   "geometry": 4
+  },
+  "level": {
+   "Level 5": 32
+  },
+  "subj_only_acc": 0.90625,
+  "eta2": 0.09531217181414625,
+  "subj_tie_auc": 0.8928571428571429,
+  "subj_tie_pairs": 28
+ }
+}

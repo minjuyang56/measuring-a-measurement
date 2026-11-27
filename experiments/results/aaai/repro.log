@@ -1,0 +1,89 @@
++ .venv/Scripts/python.exe analysis/probe_gen_eval.py --win 2048 --suffix supp --perms 50 --jobs 10 --out experiments/results/aaai/repro_self_0872.txt
+#GEN-PROBE — 풀이 도중 벡터 프로브 · **창 앞 2048 토큰** · null 50회
+주라벨 `label`(max_drop) · gen_k==8 · #77 프로토콜 과 동일한 폴드·PCA24·C격자·층 내부CV
+
+## Skywork — 특징 파일 없음 (Skywork-OR1-Math-7B_gen2048supp.npz) → 건너뜀
+
+## Olmo — 특징 파일 없음 (Olmo-3-7B-Think_gen2048supp.npz) → 건너뜀
+
+## DeepSeek — 특징 파일 없음 (DeepSeek-R1-0528-Qwen3-8B_gen2048supp.npz) → 건너뜀
+
+모델이 하나도 없다 → 판정 불가
+
+저장 experiments\results\aaai\repro_self_0872.txt
++ .venv/Scripts/python.exe analysis/org_sub2048_transfer.py --eval --perms 50
+#ORG-LABEL 시험2 — sub2048 프로브를 주최측 공개 라벨에 전이 (사전등록 1회)
+   가중치 solutions/sub2048/artifacts/sub2048.json · 창 2048 · PCA 24 · 층 L//2 · 고정 임계
+   테스트 = 공식 train-main-v2 문제단위 라벨 **33문제** (robust 20 / spurious 13)
+   학습·테스트 중복: **0** (우리 자체 라벨 문제와 겹침 0 — 자카드 0.000)
+
+## Skywork-OR1-Math-7B · 층 14 · n 33
+   **AUC 0.642** · 셔플 null 95% [0.30, 0.70] 
+   log(단어수) 잔차 AUC 0.546  (게이트 아님 · 같은 밴드)
+   고정 임계 +3.3565 → 정확도 0.545 · True 비율 0.212 (train True 비율 0.500)
+   참고 train: 자체라벨 n 30 (robust 26) · 내부CV AUC 0.971 · train AUC 1.000
+   [보조] 모델 자기 라벨 행 3개 < 10 → **판정 불가**
+
+## Olmo-3-7B-Think · 층 16 · n 33
+   **AUC 0.627** · 셔플 null 95% [0.30, 0.68] 
+   log(단어수) 잔차 AUC 0.604  (게이트 아님 · 같은 밴드)
+   고정 임계 +2.5114 → 정확도 0.485 · True 비율 0.152 (train True 비율 0.484)
+   참고 train: 자체라벨 n 31 (robust 21) · 내부CV AUC 0.695 · train AUC 1.000
+   [보조] 모델 자기 라벨 행 9개 < 10 → **판정 불가**
+
+## DeepSeek-R1-0528-Qwen3-8B · 층 18 · n 33
+   **AUC 0.562** · 셔플 null 95% [0.30, 0.62] 
+   log(단어수) 잔차 AUC 0.442  (게이트 아님 · 같은 밴드)
+   고정 임계 +2.7068 → 정확도 0.485 · True 비율 0.152 (train True 비율 0.500)
+   참고 train: 자체라벨 n 32 (robust 29) · 내부CV AUC 0.874 · train AUC 1.000
+   [보조] 모델 자기 라벨 10행 (robust 7) · AUC 0.619 · null [0.15, 0.89]
+
+## 기준선 h15C (−log 단어수, train 고정 임계) · Qwen3.5 자리
+   AUC 0.671 · null [0.32, 0.70] · 임계 -4.0840 → 정확도 0.606
+   **이 값은 in-sample 이다** — h15C 임계를 바로 이 33문제에서 고정했다(`n_train` 33).
+   Qwen3.5-4B 는 sub2048 가중치가 없어(자체 라벨 0개) **프로브 판정 불가**이고,
+   제출물에서 그 모델은 이 h15C 폴백으로 떨어진다.
+
+## 주판정 (사전등록: 둘 다 만족해야 '우연 이상')
+   1. 모델평균 AUC **0.610** vs null 상단 평균 0.67 → **미달**
+   2. 모델별 null 초과 **0/3모델** (기준 2 이상) → **미달**
+   → **전이 미입증**
+   (병기) 모델평균 길이잔차 0.531 · 모델평균 고정임계 정확도 0.505 · True 비율 0.172
+
+저장 C:\side\aimo-interp-log\experiments\results\org_sub2048_transfer.txt
++ .venv/Scripts/python.exe analysis/org_train_eval.py --perms 50 --jobs 10
+#ORG-TRAIN — 주최측 라벨로 직접 학습 (사전등록 1회 · 비용 $0)
+   특징 창 2048 · 층 L//2 고정 · 라벨 **주최측 is_robust** 문제단위 33 (robust 20 / spurious 13)
+   문제 단위 LOPO 33폴드 · PCA min(24, n_train−1) = 24 · C (0.003, 0.01, 0.03, 0.1, 0.3) 내부 CV · 임계는 학습 폴드 안에서만
+   셔플 null 50회 (LOPO 파이프라인 전체 재실행) · jobs 10
+
+## 표 — 주지표는 **풀링 AUC** 1개
+   항목                                 AUC          null 95%     우연이상     정확도   True비율
+   A 프로브 · 풀링 99행                   0.573   [0.26, 0.74]      아니다   0.556    0.606   (정확도 null 상단 0.646)
+   A 프로브 · 모델평균 33행                 0.581   [0.23, 0.74]      아니다   0.576      nan
+   A 프로브 · Skywork-OR1-Math-7B      0.565   [0.23, 0.71]      아니다   0.576    0.606   (정확도 null 상단 0.720)
+   A 프로브 · Olmo-3-7B-Think          0.638   [0.21, 0.76]      아니다   0.545    0.576   (정확도 null 상단 0.690)
+   A 프로브 · DeepSeek-R1-0528-Qwen3   0.515   [0.19, 0.70]      아니다   0.545    0.636   (정확도 null 상단 0.636)
+   B 길이 기준선 h15C                    0.671   [0.30, 0.68]      아니다   0.576    0.485   (정확도 null 상단 0.630)
+   C 상수 전부True                      0.500           정의상 0.5        —   0.606    1.000
+
+## 채택 판정 (사전등록: 둘 다 만족해야 채택)
+   1. 풀링 AUC 0.573 ≥ 길이 기준선 0.671 + 0.05 = 0.721 → **미달**
+   2. 풀링 AUC 0.573 > 자기 null 95% 상단 0.737 → **미달**
+   → **미채택**
+
+## 고른 C (폴드별, 과적합 진단)
+   Skywork-OR1-Math-7B        {0.003: 29, 0.01: 2, 0.3: 2}
+   Olmo-3-7B-Think            {0.003: 22, 0.01: 9, 0.03: 1, 0.3: 1}
+   DeepSeek-R1-0528-Qwen3-8B  {0.003: 5, 0.01: 8, 0.03: 11, 0.1: 2, 0.3: 7}
+
+## 읽는 법
+   `풀링 99행` 은 (모델,문제) 행이고 **같은 문제단위 라벨이 3번 반복**된다 — 유효 표본은
+   33 에 가깝다. null 도 같은 구조로 섞으므로 그 반복은 밴드 폭에 반영된다.
+   `정확도` 는 불균형(robust 20/33 = 0.606)에서 상수 예측에 유리하므로 **게이트가 아니다**
+   — 사전등록대로 주지표는 AUC 하나다.
+   B 기준선은 점수(−log 단어수)가 적합 없이 고정이므로 AUC 가 LOPO 와 무관하고, **임계만**
+   폴드 학습분에서 다시 낸다. 출하된 h15C 임계는 바로 이 33문제에서 고정한 in-sample
+   값이라 쓰지 않았다.
+
+저장 C:\side\aimo-interp-log\experiments\results\org_train_report.txt

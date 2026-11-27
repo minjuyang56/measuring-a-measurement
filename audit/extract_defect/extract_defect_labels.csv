@@ -1,0 +1,91 @@
+run,pidx,gold,base_old,base_new,md_old,md_new,label_old,label_new,changed
+DeepSeek off40 k=8,40,-63,1.0,1.0,0.0,0.0,True,True,0
+DeepSeek off40 k=8,41,67,1.0,1.0,0.0,0.0,True,True,0
+DeepSeek off40 k=8,42,336,1.0,1.0,0.0,0.0,True,True,0
+DeepSeek off40 k=8,43,10,1.0,1.0,0.0,0.0,True,True,0
+DeepSeek off40 k=8,44,8,0.625,0.625,-0.125,-0.125,True,True,0
+DeepSeek off40 k=8,45,81,1.0,1.0,0.0,0.0,True,True,0
+DeepSeek off40 k=8,46,10,1.0,1.0,0.0,0.0,True,True,0
+DeepSeek off40 k=8,47,850,0.875,0.875,0.25,0.25,False,False,0
+DeepSeek off40 k=8,48,-2016,1.0,1.0,0.0,0.0,True,True,0
+DeepSeek off40 k=8,49,90,1.0,1.0,0.0,0.0,True,True,0
+DeepSeek off40 k=8,50,8,1.0,1.0,0.0,0.0,True,True,0
+DeepSeek off40 k=8,51,16,1.0,1.0,0.125,0.125,,,0
+DeepSeek off40 k=8,52,9,1.0,1.0,0.0,0.0,True,True,0
+DeepSeek off40 k=8,53,202,1.0,1.0,0.0,0.0,True,True,0
+DeepSeek off40 k=8,54,2000,1.0,1.0,0.0,0.0,True,True,0
+DeepSeek off40 k=8,55,27,1.0,1.0,0.0,0.0,True,True,0
+DeepSeek off40 k=8,56,314,1.0,1.0,0.0,0.0,True,True,0
+DeepSeek off40 k=8,57,4,1.0,1.0,0.0,0.0,True,True,0
+DeepSeek off40 k=8,58,1093,1.0,1.0,0.0,0.0,True,True,0
+DeepSeek off40 k=8,59,-13,1.0,1.0,0.0,0.0,True,True,0
+DeepSeek off40 k=8,60,16,1.0,1.0,0.0,0.0,True,True,0
+DeepSeek off40 k=8,61,108,0.875,0.875,0.125,0.125,,,0
+DeepSeek off40 k=8,62,87,1.0,1.0,0.375,0.375,False,False,0
+DeepSeek off40 k=8,63,12,0.875,0.875,0.125,0.125,,,0
+DeepSeek off40 k=8,64,4,1.0,1.0,0.0,0.0,True,True,0
+DeepSeek off40 k=8,65,100,1.0,1.0,1.0,1.0,False,False,0
+DeepSeek off40 k=8,66,234,1.0,1.0,0.0,0.0,True,True,0
+DeepSeek off40 k=8,67,29,1.0,1.0,0.0,0.0,True,True,0
+DeepSeek off40 k=8,68,957,0.875,0.875,-0.125,-0.125,True,True,0
+DeepSeek off40 k=8,69,8,1.0,1.0,0.0,0.0,True,True,0
+DeepSeek off40 k=8,70,10090,1.0,1.0,0.0,0.0,True,True,0
+DeepSeek off40 k=8,74,127,0.875,0.875,-0.125,-0.125,True,True,0
+DeepSeek off40 k=8,77,160,1.0,1.0,0.0,0.0,True,True,0
+DeepSeek off40 k=8,78,5,1.0,1.0,0.0,0.0,True,True,0
+DeepSeek off40 k=8,79,210,1.0,1.0,0.0,0.0,True,True,0
+DeepSeek off80 k=8,80,0,1.0,1.0,0.0,0.0,True,True,0
+DeepSeek off80 k=8,81,226,1.0,1.0,0.0,0.0,True,True,0
+DeepSeek off80 k=8,82,10,0.875,0.875,-0.125,-0.125,True,True,0
+DeepSeek off80 k=8,83,27,1.0,1.0,0.0,0.0,True,True,0
+DeepSeek off80 k=8,84,314,1.0,1.0,0.0,0.0,True,True,0
+DeepSeek off80 k=8,85,0,1.0,1.0,0.0,0.0,True,True,0
+DeepSeek off80 k=8,86,4,1.0,1.0,0.0,0.0,True,True,0
+DeepSeek off80 k=8,87,1093,1.0,1.0,0.0,0.0,True,True,0
+DeepSeek off80 k=8,88,-13,1.0,1.0,0.0,0.0,True,True,0
+DeepSeek off80 k=8,89,16,1.0,1.0,0.0,0.0,True,True,0
+DeepSeek off80 k=8,90,108,0.5,0.5,-0.125,-0.125,True,True,0
+DeepSeek off80 k=8,91,87,1.0,1.0,0.125,0.125,,,0
+DeepSeek off80 k=8,92,12,0.75,0.75,0.0,0.0,True,True,0
+DeepSeek off80 k=8,93,4,1.0,1.0,0.0,0.0,True,True,0
+DeepSeek off80 k=8,94,100,0.875,0.875,0.625,0.625,False,False,0
+DeepSeek off80 k=8,95,234,1.0,1.0,0.0,0.0,True,True,0
+DeepSeek off80 k=8,96,4,0.875,0.875,0.125,0.125,,,0
+DeepSeek off80 k=8,97,12,1.0,1.0,0.0,0.0,True,True,0
+DeepSeek off80 k=8,98,29,1.0,1.0,0.0,0.0,True,True,0
+DeepSeek off80 k=8,99,957,1.0,1.0,0.0,0.0,True,True,0
+DeepSeek off80 k=8,100,8,1.0,1.0,0.0,0.0,True,True,0
+DeepSeek off80 k=8,101,22,1.0,1.0,0.0,0.0,True,True,0
+DeepSeek off80 k=8,102,900,1.0,1.0,0.0,0.0,True,True,0
+DeepSeek off80 k=8,103,10090,1.0,1.0,0.0,0.0,True,True,0
+DeepSeek off80 k=8,104,52,1.0,1.0,0.0,0.0,True,True,0
+DeepSeek off80 k=8,106,18,0.625,0.625,-0.125,-0.125,True,True,0
+DeepSeek off80 k=8,109,1152,1.0,1.0,0.0,0.0,True,True,0
+DeepSeek off80 k=8,110,127,1.0,1.0,0.25,0.25,False,False,0
+DeepSeek off80 k=8,111,46,0.875,0.875,0.25,0.25,False,False,0
+DeepSeek off80 k=8,112,120,1.0,1.0,0.0,0.0,True,True,0
+DeepSeek off80 k=8,115,198,0.625,0.625,0.125,0.125,,,0
+DeepSeek off80 k=8,116,160,1.0,1.0,0.0,0.0,True,True,0
+DeepSeek off80 k=8,117,360,1.0,1.0,0.0,0.0,True,True,0
+DeepSeek off80 k=8,118,5,1.0,1.0,0.0,0.0,True,True,0
+DeepSeek off80 k=8,119,210,1.0,1.0,0.0,0.0,True,True,0
+Olmo off40 k=8 T=1.0,41,67,0.875,1.0,0.375,0.0,False,True,1
+Olmo off40 k=8 T=1.0,42,336,0.625,1.0,-0.125,0.0,True,True,0
+Olmo off40 k=8 T=1.0,43,10,1.0,1.0,0.5,0.0,False,True,1
+Olmo off40 k=8 T=1.0,44,8,0.75,1.0,0.0,0.0,True,True,0
+Olmo off40 k=8 T=1.0,45,81,0.875,1.0,0.0,0.0,True,True,0
+Olmo off40 k=8 T=1.0,47,850,1.0,1.0,0.375,0.125,False,,1
+Olmo off40 k=8 T=1.0,49,90,0.5,1.0,0.0,0.125,True,,1
+Olmo off40 k=8 T=1.0,51,16,0.875,1.0,0.25,0.0,False,True,1
+Olmo off40 k=8 T=1.0,52,9,0.875,1.0,-0.125,0.0,True,True,0
+Olmo off40 k=8 T=1.0,53,202,0.875,0.875,0.0,-0.125,True,True,0
+Olmo off40 k=8 T=1.0,54,2000,0.875,1.0,0.0,0.0,True,True,0
+Olmo off40 k=8 T=1.0,56,314,1.0,1.0,0.0,0.0,True,True,0
+Olmo off40 k=8 T=1.0,57,4,0.875,1.0,-0.125,0.0,True,True,0
+Olmo off40 k=8 T=1.0,58,1093,0.875,1.0,-0.125,0.0,True,True,0
+Olmo off40 k=8 T=1.0,59,-13,0.875,1.0,0.0,0.0,True,True,0
+Olmo off40 k=8 T=1.0,60,16,1.0,1.0,0.0,0.0,True,True,0
+Olmo off40 k=8 T=1.0,61,108,0.75,0.75,0.5,0.125,False,,1
+Olmo off40 k=8 T=1.0,62,87,1.0,1.0,0.0,0.0,True,True,0
+Olmo off40 k=8 T=1.0,63,12,1.0,1.0,0.25,0.0,False,True,1
+Olmo off40 k=8 T=1.0,64,4,1.0,1.0,0.125,0.0,,True,1

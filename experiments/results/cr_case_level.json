@@ -1,0 +1,58 @@
+{
+ "n_cases": 71,
+ "case_robust_rate": 0.7323943661971831,
+ "overall": {
+  "n": 71,
+  "const": 0.7323943661971831,
+  "length": 0.704225352112676,
+  "probe": 0.6197183098591549
+ },
+ "per_model": {
+  "Qwen/Qwen3.5-4B": {
+   "n": 12,
+   "robust_rate": 0.6666666666666666,
+   "const": 0.6666666666666666,
+   "length": 0.5,
+   "probe": 0.5,
+   "probe_auc": null,
+   "has_weights": false
+  },
+  "Skywork/Skywork-OR1-Math-7B": {
+   "n": 3,
+   "robust_rate": 0.6666666666666666,
+   "const": 0.6666666666666666,
+   "length": 0.6666666666666666,
+   "probe": 0.6666666666666666,
+   "probe_auc": 0.5,
+   "has_weights": true
+  },
+  "allenai/Olmo-3-7B-Think": {
+   "n": 9,
+   "robust_rate": 0.7777777777777778,
+   "const": 0.7777777777777778,
+   "length": 0.7777777777777778,
+   "probe": 0.4444444444444444,
+   "probe_auc": 0.8571428571428571,
+   "has_weights": true
+  },
+  "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B": {
+   "n": 10,
+   "robust_rate": 0.7,
+   "const": 0.7,
+   "length": 0.7,
+   "probe": 0.4,
+   "probe_auc": 0.6190476190476191,
+   "has_weights": true
+  },
+  "openai/gpt-oss-120b": {
+   "n": 37,
+   "robust_rate": 0.7567567567567568,
+   "const": 0.7567567567567568,
+   "length": 0.7567567567567568,
+   "probe": 0.7567567567567568,
+   "probe_auc": null,
+   "has_weights": false
+  }
+ },
+ "length_thr": -4.197173680708696
+}

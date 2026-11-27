@@ -1,0 +1,4 @@
+pidx,k,n,fin,hit,wrong,parse_fail,unfin,missing,base_acc_recomp,base_acc_stored,agree
+0,8,8,8,8,0,0,0,0,1.0000,1.0,True
+1,8,8,8,8,0,0,0,0,1.0000,1.0,True
+3,8,8,8,8,0,0,0,0,1.0000,1.0,True

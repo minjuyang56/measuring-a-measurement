@@ -1,0 +1,26 @@
+{
+ "Skywork": {
+  "n_label": 30,
+  "n_spur": 4,
+  "n_collide": 0,
+  "n_collide_spur": 0,
+  "n_collide_rename": 0,
+  "pidx_collide_spur": []
+ },
+ "Olmo": {
+  "n_label": 31,
+  "n_spur": 10,
+  "n_collide": 0,
+  "n_collide_spur": 0,
+  "n_collide_rename": 0,
+  "pidx_collide_spur": []
+ },
+ "DeepSeek": {
+  "n_label": 32,
+  "n_spur": 3,
+  "n_collide": 0,
+  "n_collide_spur": 0,
+  "n_collide_rename": 0,
+  "pidx_collide_spur": []
+ }
+}

@@ -1,0 +1,74 @@
+TASK 4 — 특이성 검정 (Skywork · 128토큰 구간 해상도)
+==================================================================================================
+
+## (3) 진짜 오류 수정 vs 수사적 자기수정 — **처분을 센다**
+
+저장된 사건 구간: 문제 30개 · 총 219건 · 종류 {'wait': 90, 'hmm': 64, 'recheck': 13, 'retry': 43, 'mistake': 9}
+
+각 구간의 **마커 이후 텍스트**에 무엇이 오는지로 처분을 분류한다(자동·대리지표):
+
+마커                수정        확인       계획      기타        합
+------------------------------------------------------------
+wait               1        15       15      59       90
+hmm                2        10       18      34       64
+retry              0         2       12      29       43
+recheck            2         3        0       8       13
+mistake            0         1        3       5        9
+합계                 5        31       48     135      219
+
+-> `mistake` 패턴 자체가 30문제에서 **9건**뿐이다. 즉 '진짜 오류 수정' 은
+   이 데이터에서 **사건 수가 부족해 측정 자체가 어렵다**.
+   `wait` 는 90건으로 가장 많은데 처분이 '계획·확인' 쪽으로 쏠린다 ->
+   **담화 표지(discourse marker)**로 쓰이고 있다는 쪽이다.
+
+### 저자 육안 판독 — **내 읽기이고 검증된 사실이 아니다.** 원문을 같이 적는다
+(지시: 생성 AI 판정을 ground truth 로 쓰지 말 것. 나도 생성 AI이므로 원문을 남긴다.)
+
+  [wait · pidx 40] '(a + 2d) = 3a + 3d + a + 2d = 4a + 5d.\n\n3c + a = 3*(a + 2d) + a = 3a + 6d + a = 4a + 6d.\n\nWait, hold on, let me check that again.\n\nWait, 3c + a: c is a + 2d, so 3c is 3a + 6d, plus a is 4a + 6d. Yes, '
+  [wait · pidx 40] "c + a = 3*(a + 2d) + a = 3a + 6d + a = 4a + 6d.\n\nWait, hold on, let me check that again.\n\nWait, 3c + a: c is a + 2d, so 3c is 3a + 6d, plus a is 4a + 6d. Yes, that's correct.\n\nSo, the three terms are:"
+  [wait · pidx 41] ' just need to check that P(ω) = 0.\n\nSo, let me compute P(ω) = ω^{2n} + 1 + (ω + 1)^{2n}.\n\nWait, let me compute (ω + 1) first. Since ω² + ω + 1 = 0, that means ω + 1 = -ω². Because ω + 1 = -ω².\n\nSo, (ω'
+  [wait · pidx 41] 'But (-1)^{2n} is just 1, since any even power is positive. So, (ω + 1)^{2n} = (ω²)^{2n}.\n\nWait, ω³ = 1, so ω^k = ω^{k mod 3}. So, let me compute ω^{2n} and ω^{4n} (since (ω²)^{2n} = ω^{4n}).\n\nSo, P(ω)'
+  [wait · pidx 48] "w, go back to equation (1):\n\nB = A + 1.\n\nSubstitute A = -2017:\n\nB = (-2017) + 1 = -2016.\n\nWait, let me double-check my steps to make sure I didn't make a mistake.\n\nFirst, P(-1) = (-1)^2017 + A*(-1) + "
+  [recheck · pidx 48] " equation (1):\n\nB = A + 1.\n\nSubstitute A = -2017:\n\nB = (-2017) + 1 = -2016.\n\nWait, let me double-check my steps to make sure I didn't make a mistake.\n\nFirst, P(-1) = (-1)^2017 + A*(-1) + B.\n\nYes, (-1)"
+
+## (2) 수학적 추론 vs 수학적 서식 — 두 블록을 나란히
+
+블록        지표                   ρ(d) 전체      문제내 ρ 중앙        부호일치
+----------------------------------------------------------------------
+추론        eq_sign               +0.038        +0.035        0.55
+추론        arith_op              +0.052        +0.040        0.53
+추론        num_lit               +0.066        +0.018        0.50
+추론        define                +0.088        +0.081        0.63
+추론        reference             -0.130        -0.094        0.43
+추론        sym_distinct          +0.026        -0.081        0.50
+추론        span_frac             -0.003        +0.109        0.57
+서식        fmt_newline           +0.157        +0.116        0.67
+서식        fmt_boxed             -0.021        -0.296        0.25
+서식        fmt_latexcmd          -0.007        -0.313        0.33
+위치/토큰화    seg_index             +0.020        +0.004        0.50
+위치/토큰화    nchar                 -0.013        +0.129        0.57
+
+블록별 최대 |ρ|: 추론 **0.130** · 서식 **0.157** · 위치/토큰화 **0.020**
+-> 서식·위치 쪽이 추론 쪽만큼 크면 '수학적 추론에 반응한다' 는 주장은 성립하지 않는다.
+
+## (5) 토큰화 효과 vs 의미 효과
+
+구간은 **토큰 수가 거의 같고 문자 수는 다르다**(디코드 길이가 토큰당 가변).
+구간 문자수: 중앙 346 · 사분범위 [274, 432]
+ρ(d, 구간 문자수) 전체 -0.013 · 문제내 중앙 +0.129 · 부호일치 0.57
+ρ(d, 구간 번호) 전체 +0.020 · 문제내 중앙 +0.004 · 부호일치 0.50
+-> 구간 번호가 설명력을 가지면 그것은 **위치 효과**이고 의미가 아니다.
+
+## (1) 기호 철자 vs 기호 역할 — **측정 불가**
+
+가르려면 같은 문제의 **풀이**를 rename 판에서도 받아야 한다(철자만 바뀌고 역할은 같은 짝).
+우리에게 있는 rename 판은 **문제 텍스트** 쪽뿐이고(`probe_variants.py`), 그건 이 방향이
+사는 공간(풀이 도중 벡터)이 아니다. -> `probe_mechanism_gpu_plan.md` §3 의 통제 실험이
+바로 이 칸을 채우는 실험이다(최소형 480시퀀스 · 0.48h · 약 $1.4). **실행하지 않았다.**
+
+## (4) 문제 구조 vs 주제 라벨 — 이미 배제됨
+
+subject: F-12 에서 **동점 쌍 AUC 1.000**(21쌍 · 셔플 p=0.0020) -> 주제로 환원되지 않는다.
+level: 30행 전부 Level 5 -> **분산 0 으로 검정 불가**.
+다만 '문제 구조'(연산 종류·수식 중첩·문제 가족)는 **일부만** 쟀다 — 위 (2) 블록이 그것이고
+'유사 템플릿 문제 가족' 은 라벨이 없어 못 쟀다.

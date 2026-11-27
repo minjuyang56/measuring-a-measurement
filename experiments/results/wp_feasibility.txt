@@ -1,0 +1,57 @@
+문제 내부 비교(정답 풀이 vs 오답 풀이) — 가용성 판정
+====================================================================================================
+
+채점 함수: `genlab_v2.same_answer` · `genlab_v2.debpe` · `solve_common.extract_answer`
+(라벨을 만든 그 함수들을 import 해서 쓴다)
+
+출처               디코딩                                    문제     완주     정답    추출실패 **혼합 문제**
+----------------------------------------------------------------------------------------------------
+DeepSeek off40   k=8 · T=0.6 · cap 32768                40    277    273       0      3
+                   저장된 BPE 마커 수 n_marks = 0
+                   혼합 문제 (pidx·정답수·오답수): [(61, 7, 1), (63, 7, 1), (68, 7, 1)]
+DeepSeek off80   k=8 · T=0.6 · cap 32768                40    273    266       0      2
+                   저장된 BPE 마커 수 n_marks = 0
+                   혼합 문제 (pidx·정답수·오답수): [(90, 4, 4), (115, 5, 3)]
+Olmo off40       k=8 · **T=1.0 · top_k 40** · cap 32768     20    160    140       8     13
+                   저장된 BPE 마커 수 n_marks = 0
+                   혼합 문제 (pidx·정답수·오답수): [(41, 7, 1), (42, 5, 3), (44, 6, 2), (45, 7, 1), (49, 4, 4), (51, 7, 1), (52, 7, 1), (53, 7, 1), (54, 7, 1), (57, 7, 1), (58, 7, 1), (59, 7, 1), (61, 6, 2)]
+
+**혼합 문제 총 18개**
+
+## 오답 샘플의 성격 — '수학적으로 갈라진다' 가 성립하는가
+
+두 종류를 가른다: (a) 답을 내놓았는데 틀림 = 수학적 분기가 있다 ·
+(b) 완주했는데 추출 실패 = 서식 문제일 수 있고 분기 지점이 정의되지 않는다.
+
+혼합 문제들의 오답 샘플 30개 = **답을 낸 오답 22** + 추출실패 8
+-> 답을 낸 오답이 **1개 이상**인 문제: **16개** (이게 설계에 쓸 수 있는 문제 수다)
+
+pidx       모델                                 정답     오답 오답이 낸 답 (gold)              
+------------------------------------------------------------------------------------------
+61         DeepSeek-R1-0528-Qwen3-8B           7      1 ['44'] (gold 108)           
+63         DeepSeek-R1-0528-Qwen3-8B           7      1 ['16'] (gold 12)            
+68         DeepSeek-R1-0528-Qwen3-8B           7      1 ['1002'] (gold 957)         
+90         DeepSeek-R1-0528-Qwen3-8B           4      4 ['44', '44', '44'] (gold 108)
+115        DeepSeek-R1-0528-Qwen3-8B           5      3 ['222', '222', '126'] (gold 198)
+41         Olmo-3-7B-Think                     7      1 ['67" on the last line but since the user is asking me to put the answer within a box perhaps I need to do both? But I can only output one thing. Since the user says "put your final answer within \\boxed{}" I think that is the key instruction here so I will put the box'] (gold 67)
+44         Olmo-3-7B-Think                     6      2 ['8. Wait but let me check once again with concrete examples:'] (gold 8)
+45         Olmo-3-7B-Think                     7      1 ['\\(\\boxed{81}\\)'] (gold 81)
+49         Olmo-3-7B-Think                     4      4 ['\\boxed{90}'] (gold 90)   
+51         Olmo-3-7B-Think                     7      1 ['\\boxed{16}'] (gold 16)   
+53         Olmo-3-7B-Think                     7      1 ['202}'] (gold 202)         
+54         Olmo-3-7B-Think                     7      1 ['\\boxed{2000}'] (gold 2000)
+57         Olmo-3-7B-Think                     7      1 ['4. But let me check online if this is a known problem'] (gold 4)
+58         Olmo-3-7B-Think                     7      1 ['\\(\\boxed{1093}\\)'] (gold 1093)
+59         Olmo-3-7B-Think                     7      1 ['" followed by the box? That would be odd. Or perhaps they just want the box. Since the standard here is to use boxed{} for answers perhaps I should go with that and the first part was just a template'] (gold -13)
+61         Olmo-3-7B-Think                     6      2 ['44', '44'] (gold 108)     
+
+## 판정
+
+혼합 문제 16개로 착수 가능. 다음 단계는 분기 지점 탐색이다.
+
+## 왜 혼합 문제가 적은가 (구조적 이유)
+
+라벨 생성이 `base_acc >= 0.5` 로 선별했고(개정 #37-1) 그 선별을 통과한 문제는
+정의상 **절반 이상의 샘플이 정답**이다. 게다가 실측 `base_acc` 분포가 1.0 에 몰려 있다
+(Skywork 22/30 · DeepSeek 재라벨 평균 0.977). 즉 **'같은 문제에서 갈리는' 문제는
+선별이 이미 걸러낸 쪽**이다 — 설계가 요구하는 모집단과 우리가 만든 모집단이 어긋난다.

@@ -1,0 +1,12 @@
+{
+  "_why": "지휘 #STRONG — 센 섭동(Domain x2 + Rephrase x1)을 재작성기 모델로 한 번만 만들고 세 모델이 같은 섭동을 쓴다. 우리 3유형으로는 과반 규칙 양성이 0이었고(주최측 27% vs 우리 0~15%), 논문의 6유형 중 Domain 이 빠져 있었다.",
+  "entry": "strongvar.py",
+  "files": [
+    "experiments/variants_strong.py"
+  ],
+  "flatten": true,
+  "disk_gb": 220,
+  "out": "/workspace/out",
+  "cmd": "set -e; command -v cc >/dev/null 2>&1 || command -v gcc >/dev/null 2>&1 || { echo '[단계] C 컴파일러 없음 — 설치'; apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq build-essential >/dev/null; }; echo \"[단계] cc=$(command -v cc || command -v gcc || echo 없음)\"; export VLLM_DISABLE_COMPILE_CACHE=1; python3 -V; python3 -m pip install -q vllm accelerate 2>&1 | tail -2; python3 -c 'import vllm;print(\"[단계] vllm\",vllm.__version__)'; python3 strongvar.py --problems \"${SV_PROBLEMS:-problems_4079.json}\" --out /workspace/out --rewriter \"${SV_REWRITER:-Qwen/Qwen2.5-32B-Instruct}\" --limit ${SV_LIMIT:-0}",
+  "_cc_note": "2026-11-20: `pytorch/pytorch:*-runtime` 이미지에 C 컴파일러가 없어 triton 이 `Failed to find C compiler` 로 vLLM 엔진 초기화를 못 한다. 그 이미지를 쓰는 이유는 `vastai/base-image` 가 SSH 키 주입을 깨기 때문이다(2026-11-20 실측). **잡 하나만 고치면 다음 잡에서 같은 자리에서 또 죽으므로 전부에 넣는다.**"
+}

@@ -1,0 +1,35 @@
+{
+ "fixed_s": 531.0,
+ "scr_per_problem": 731.0,
+ "var_per_item": 844.8888888888889,
+ "var_per_problem": 2534.666666666667,
+ "rate": 81.3,
+ "rows": [
+  {
+   "adopt": 0.65,
+   "per": 2378.5333333333338,
+   "per_kernel": 13,
+   "kernels": 5,
+   "gpu_h": 40.37972222222223
+  },
+  {
+   "adopt": 0.83,
+   "per": 2834.7733333333335,
+   "per_kernel": 11,
+   "kernels": 6,
+   "gpu_h": 48.13122222222223
+  },
+  {
+   "adopt": 1.0,
+   "per": 3265.666666666667,
+   "per_kernel": 9,
+   "kernels": 7,
+   "gpu_h": 55.46027777777778
+  }
+ ],
+ "bench_hours": 2.8691111111111107,
+ "remaining_h": 27.13088888888889,
+ "n_fit_this_week": 33,
+ "yield_per_problem": 0.75,
+ "spur_rate": 0.13333333333333333
+}

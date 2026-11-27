@@ -1,0 +1,43 @@
+{
+ "instance": 61478360,
+ "mb": 1,
+ "candidates": [
+  {
+   "name": "machine_dir_ssh_port",
+   "host": "1.208.108.242",
+   "port": 60899,
+   "tcp": true,
+   "rtt": 0.25,
+   "ssh_rc": 255,
+   "ssh_out": "root@1.208.108.242: Permission denied (publickey).\n"
+  },
+  {
+   "name": "direct_port_start",
+   "host": "1.208.108.242",
+   "port": 65535,
+   "tcp": false,
+   "rtt": 8.01
+  },
+  {
+   "name": "ssh_port",
+   "host": "1.208.108.242",
+   "port": 33920,
+   "tcp": false,
+   "rtt": 8.02
+  },
+  {
+   "name": "proxy",
+   "host": "ssh8.vast.ai",
+   "port": 33920,
+   "tcp": true,
+   "rtt": 0.29,
+   "ssh_rc": 0,
+   "ssh_out": "ready\n0\n",
+   "scp_rc": 0,
+   "bytes": 1000000,
+   "secs": 18.4,
+   "mbps": 0.05,
+   "sha_match": true
+  }
+ ]
+}

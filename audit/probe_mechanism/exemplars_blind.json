@@ -1,0 +1,178 @@
+[
+ {
+  "group": "상위",
+  "d": 5.260415138467133,
+  "row": 24,
+  "seg": 7,
+  "tok": [
+   896,
+   1023
+  ],
+  "text": " |z₂| = b.\n\nThen, the equations become:\n\nb³ a = 1/2,\n\nand\n\nb⁷ a³ = 1/2.\n\nSo, we have:\n\nEquation 1: b³ a = 1/2.\n\nEquation 2: b⁷ a³ = 1/2.\n\nWe can solve for a and b.\n\nFrom equation 1: a = 1/(2 b³).\n\nPlug into equation 2:\n\nb⁷ (1/(2 b³))³ = 1/2.\n\nCompute that:\n\nb⁷ * (1/(8 b�"
+ },
+ {
+  "group": "상위",
+  "d": 4.356763564970942,
+  "row": 21,
+  "seg": 11,
+  "tok": [
+   1408,
+   1535
+  ],
+  "text": ", AC is the distance between (-68,0) and (32,0), which is 32 - (-68) = 100 units. Wait, is that right? Because distance on the number line is absolute difference. So, AC = 32 - (-68) = 100 units.\n\nWait, but that seems too straightforward. The problem must be more involved because it's presented as a problem to solve. Maybe I'm missing something.\n\nWait, let me read the problem again.\n\n\"What is the length of AC?\"\n\nGiven that OC = 32 and CB = "
+ },
+ {
+  "group": "상위",
+  "d": 4.255042809295677,
+  "row": 4,
+  "seg": 2,
+  "tok": [
+   256,
+   383
+  ],
+  "text": " - θ₂ = kπ, where k is an integer. But since angles are modulo 2π, k can be 0 or 1 because adding 2π would just bring us back to the same angle.\n\nWait, actually, k can be any integer, but since angles are periodic with period 2π, the distinct cases are when k is 0 or 1. So, θ₁ = θ₂ + kπ. But since k is an integer, let me think about what this means for z₁ and z₂.\n\nIf k is even, say k=2m, then θ"
+ },
+ {
+  "group": "상위",
+  "d": 3.1581704308171137,
+  "row": 29,
+  "seg": 4,
+  "tok": [
+   512,
+   639
+  ],
+  "text": ":\n\nx² + h² = 25  ...(1)\n\n(13 - x)² + h² = 144  ...(2)\n\nSubtract equation (1) from equation (2):\n\n(13 - x)² - x² = 144 - 25\n\nExpanding (13 - x)²: 169 - 26x + x² - x² = 119\n\nSimplify: 169 - 26x = 119\n\nThen, 169 - 119 = 26"
+ },
+ {
+  "group": "상위",
+  "d": 3.0990315190949946,
+  "row": 6,
+  "seg": 14,
+  "tok": [
+   1792,
+   1919
+  ],
+  "text": "Alternatively, since we have expressed the problem in terms of x and y, we can expand the expression and find the minimum by completing the squares or using calculus.\n\nLet me try expanding the expression:\n\nFirst term: (x - 3)² + y² = x² - 6x + 9 + y².\n\nSecond term: (x - 5)² + (y + 2)² = x² - 10x + 25 + y² + 4y + 4 = x² -10x + y² + 4y + 29.\n\nThird term:"
+ },
+ {
+  "group": "상위",
+  "d": 3.088441091215163,
+  "row": 8,
+  "seg": 10,
+  "tok": [
+   1280,
+   1407
+  ],
+  "text": " n's, the terms are z², z, 1.\n\nSimilarly, the sum over each group of 3 terms is z² + z + 1.\n\nBut wait, from the original equation, z² + z + 1 = 0. So z² + z + 1 = 0.\n\nTherefore, each group of 3 terms in the sum of z^{2n} adds up to 0.\n\nWait, let me confirm.\n\nSum over n=1 to 3: z² + z + 1 = 0.\n\nSum over n=4 to 6: z² + z +"
+ },
+ {
+  "group": "하위",
+  "d": -4.593277485338181,
+  "row": 24,
+  "seg": 12,
+  "tok": [
+   1536,
+   1663
+  ],
+  "text": " / z₂² = (z₂¹² z₁⁵) / z₂² = z₂¹⁰ z₁⁵.\n\nWhich must be real.\n\nSo, z₂⁵ is real, and z₂¹⁰ z₁⁵ is real.\n\nGiven that z₂ is a complex number, not real, so it has a non-zero imaginary part.\n\nIf z₂⁵ is real, then z₂ must be a complex number whose fifth power is real. So, z₂ lies on a line through the origin making an angle that is a multiple of π/5 radians.\n\nSimilarly, z₂"
+ },
+ {
+  "group": "하위",
+  "d": -4.424055852898211,
+  "row": 27,
+  "seg": 0,
+  "tok": [
+   0,
+   127
+  ],
+  "text": "Okay, so I have this problem with five points: A, B, C, D, and O. They're all on a flat field. Let me try to visualize their positions first.\n\nA is directly north of O, so if I imagine a coordinate system where O is at (0,0,0), then A would be at (0, a, 0) for some a. Similarly, B is directly west of O, so B would be at (-b, 0, 0) for some b. C is directly south of O, so C is at (0, -c, 0)"
+ },
+ {
+  "group": "하위",
+  "d": -3.985825706451175,
+  "row": 1,
+  "seg": 3,
+  "tok": [
+   384,
+   511
+  ],
+  "text": "� + 1 = -ω².\n\nSo, (ω + 1) = -ω². Therefore, (ω + 1)^{2n} = (-ω²)^{2n} = (ω²)^{2n} * (-1)^{2n}. But (-1)^{2n} is just 1, since any even power is positive. So, (ω + 1)^{2n} = (ω²)^{2n}.\n\nWait, ω³ = 1, so ω^k = ω^{k mod 3}. So, let"
+ },
+ {
+  "group": "하위",
+  "d": -3.6472658055694707,
+  "row": 4,
+  "seg": 7,
+  "tok": [
+   896,
+   1023
+  ],
+  "text": "2, so square roots are at angles -π/4 and (-π/2 + 2π)/2 = (3π/2)/2 = 3π/4.\n\nWait, actually, the square roots of a complex number e^{iφ} are e^{iφ/2} and e^{i(φ/2 + π)}. So for -i, which is e^{-iπ/2}, the square roots are e^{-iπ/4} and e^{-iπ/4 + iπ} = e^{i3π/4}.\n\nSo yes, z₂ can be e^{"
+ },
+ {
+  "group": "하위",
+  "d": -3.6180004074997165,
+  "row": 8,
+  "seg": 13,
+  "tok": [
+   1664,
+   1791
+  ],
+  "text": " compute -2n mod 3.\n\nAlternatively, note that z^{-2n} = (z²)^{-n} = (z^{-2})^n.\n\nBut z^{-2} = z^{1}, since z³=1 => z^{-1}=z², z^{-2}=z.\n\nWait, z^{-1}=z², so z^{-2}=(z^{-1})²=(z²)²=z⁴=z^(3+1)=z^1=z.\n\nSo z^{-2}=z.\n\nTherefore, z^{-2n} = (z^{-2})^n = z^n.\n\n"
+ },
+ {
+  "group": "하위",
+  "d": -3.5733642687279485,
+  "row": 25,
+  "seg": 1,
+  "tok": [
+   128,
+   255
+  ],
+  "text": " equal, and AB is the hypotenuse. So, AC = BC = s, and AB = s√2.\n\nPoint P is inside the triangle, and we know the distances from P to A, B, and C. This seems like a problem that might involve coordinate geometry. Maybe I can place the triangle on a coordinate system to make it easier.\n\nLet me set point C at the origin (0,0). Then, since it's an isosceles right triangle, I can place point A at (s, 0) and point B at (0, s). That way, AC and BC are both"
+ },
+ {
+  "group": "중간(|d|최소)",
+  "d": -0.0013882926148447439,
+  "row": 5,
+  "seg": 14,
+  "tok": [
+   1792,
+   1919
+  ],
+  "text": "'s.\n\nWait, but a can be negative, except when a=0.\n\nWait, for a=1, there are two a's: 1 and -1. Each has 9 b's. So total for a=±1 is 2*9=18.\n\nSimilarly, a=2: 2*9=18.\n\na=3: 2*9=18.\n\na=4: 2*7=14.\n\na=5: 2*1=2.\n\nAnd a=0: 11.\n\nWait, let me sum them all up.\n\nSo:\n\na"
+ },
+ {
+  "group": "중간(|d|최소)",
+  "d": 0.0028943610491332095,
+  "row": 14,
+  "seg": 6,
+  "tok": [
+   768,
+   895
+  ],
+  "text": " the Chinese Remainder Theorem here. So the solution will be unique modulo 5*7*9 = 315. So the smallest non-negative solution will be less than 315.\n\nWait, but let me confirm. So the moduli are 5,7,9, which are pairwise coprime, so CRT applies, and there's a unique solution modulo 5*7*9=315. So the smallest non-negative solution will be between 0 and 314.\n\nWait, but let me check if I can solve it step by step.\n\nLet me first solve two congr"
+ },
+ {
+  "group": "중간(|d|최소)",
+  "d": 0.00888621605048101,
+  "row": 2,
+  "seg": 6,
+  "tok": [
+   768,
+   895
+  ],
+  "text": " 0, which are x = s - 6 where s are the roots of p(x).\n\nTherefore, the roots of the left side must match the roots of the right side.\n\nSo, the roots of the left side are x = -10 and x = r/2 for each root r of p(x).\n\nThe roots of the right side are x = 4 and x = s - 6 for each root s of p(x).\n\nSince p(x) is the same in both, the roots r are the same as s. So, the roots of the left side are -10 and r/2, and"
+ },
+ {
+  "group": "중간(|d|최소)",
+  "d": 0.010921938572928447,
+  "row": 22,
+  "seg": 7,
+  "tok": [
+   896,
+   1023
+  ],
+  "text": " N can be anything greater than or equal to 2, because the minimum would still be 2.\n\nWait, but hold on. Let me clarify. The GCD's exponent for each prime is the minimum of the exponents in the two numbers. So, for the GCD to have 2¹, the exponent of 2 in N must be exactly 1, because 36 has 2². If N had 2⁰, then min(0,2)=0, which is not the case. If N had 2¹, min(1,2)=1, which is what we want"
+ }
+]

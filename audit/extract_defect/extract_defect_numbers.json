@@ -1,0 +1,54 @@
+{
+ "runs": {
+  "DeepSeek off40 k=8": {
+   "n_samples": 1072,
+   "n_fin": 1015,
+   "n_salvaged": 0,
+   "n_problems": 35,
+   "md_changed": 0,
+   "label_changed": 0
+  },
+  "DeepSeek off80 k=8": {
+   "n_samples": 992,
+   "n_fin": 925,
+   "n_salvaged": 0,
+   "n_problems": 35,
+   "md_changed": 0,
+   "label_changed": 0
+  },
+  "Olmo off40 k=8 T=1.0": {
+   "n_samples": 592,
+   "n_fin": 592,
+   "n_salvaged": 65,
+   "n_problems": 20,
+   "md_changed": 13,
+   "label_changed": 8
+  }
+ },
+ "greedy": {
+  "Skywork-OR1-Math-7B": {
+   "n": 30,
+   "n_fin": 23,
+   "raw_ok": 23,
+   "fix_ok": 23,
+   "salvaged": 0
+  },
+  "Olmo-3-7B-Think": {
+   "n": 31,
+   "n_fin": 30,
+   "raw_ok": 25,
+   "fix_ok": 29,
+   "salvaged": 4
+  },
+  "DeepSeek-R1-0528-Qwen3-8B": {
+   "n": 41,
+   "n_fin": 40,
+   "raw_ok": 40,
+   "fix_ok": 40,
+   "salvaged": 0
+  }
+ },
+ "n_sample_rows": 65,
+ "n_broken": 0,
+ "pidx_hits": 37
+}

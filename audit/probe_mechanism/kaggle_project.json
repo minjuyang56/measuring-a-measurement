@@ -1,0 +1,30 @@
+{
+ "rows": [
+  {
+   "adopt": 0.65,
+   "per_problem_s": 1255.162248322148,
+   "per_kernel": 25,
+   "kernels": 3,
+   "gpu_hours": 21.419370805369134,
+   "wall_hours": 17.76614233780761
+  },
+  {
+   "adopt": 0.75,
+   "per_problem_s": 1366.1944630872486,
+   "per_kernel": 23,
+   "kernels": 3,
+   "gpu_hours": 23.26990771812081,
+   "wall_hours": 17.79026258389262
+  },
+  {
+   "adopt": 0.83,
+   "per_problem_s": 1455.020234899329,
+   "per_kernel": 21,
+   "kernels": 3,
+   "gpu_hours": 24.750337248322147,
+   "wall_hours": 17.30856940715884
+  }
+ ],
+ "slowdown": 14.234899328859061,
+ "fixed_assumed_s": 600.0
+}

@@ -1,0 +1,447 @@
+AAAI M1~M5 재료 조사
+==============================================================================
+
+[1] 특징 npz (probe/)
+  파일 61개 · 합계 179.7 MB
+  DeepSeek-R1-0528-Qwen3-8B_gen2048.npz                rows=21    keys=layers,y,y_fin,y_major,gen_k,gen_cap,pidx,words,base_acc,correct,n_tok,finished...
+      h18 shape=(21, 4096)
+      h27 shape=(21, 4096)
+      h36 shape=(21, 4096)
+      h9 shape=(21, 4096)
+  DeepSeek-R1-0528-Qwen3-8B_gen2048_corruptlab.npz     rows=23    keys=layers,y,y_fin,y_major,gen_k,gen_cap,pidx,words,base_acc,correct,n_tok,finished...
+      h18 shape=(23, 4096)
+      h27 shape=(23, 4096)
+      h36 shape=(23, 4096)
+      h9 shape=(23, 4096)
+  DeepSeek-R1-0528-Qwen3-8B_gen2048_isect.npz          rows=21    keys=layers,y,y_fin,y_major,gen_k,gen_cap,pidx,words,base_acc,correct,n_tok,finished...
+      h18 shape=(21, 4096)
+      h27 shape=(21, 4096)
+      h36 shape=(21, 4096)
+      h9 shape=(21, 4096)
+  DeepSeek-R1-0528-Qwen3-8B_gen2048_rep.npz            rows=18    keys=layers,y,y_fin,y_major,gen_k,gen_cap,pidx,words,base_acc,correct,n_tok,finished...
+      h18 shape=(18, 4096)
+      h27 shape=(18, 4096)
+      h36 shape=(18, 4096)
+      h9 shape=(18, 4096)
+  DeepSeek-R1-0528-Qwen3-8B_gen2048_rep_corruptlab.npz rows=18    keys=layers,y,y_fin,y_major,gen_k,gen_cap,pidx,words,base_acc,correct,n_tok,finished...
+      h18 shape=(18, 4096)
+      h27 shape=(18, 4096)
+      h36 shape=(18, 4096)
+      h9 shape=(18, 4096)
+  DeepSeek-R1-0528-Qwen3-8B_gen2048_rep_isect.npz      rows=18    keys=layers,y,y_fin,y_major,gen_k,gen_cap,pidx,words,base_acc,correct,n_tok,finished...
+      h18 shape=(18, 4096)
+      h27 shape=(18, 4096)
+      h36 shape=(18, 4096)
+      h9 shape=(18, 4096)
+  DeepSeek-R1-0528-Qwen3-8B_gen2048_rep_supp.npz       rows=32    keys=layers,y,y_fin,y_major,gen_k,gen_cap,pidx,words,base_acc,correct,n_tok,finished...
+      h18 shape=(32, 4096)
+      h27 shape=(32, 4096)
+      h36 shape=(32, 4096)
+      h9 shape=(32, 4096)
+  DeepSeek-R1-0528-Qwen3-8B_gen2048_samp.npz           rows=32    keys=y,y_fin,y_major,gen_k,gen_cap,pidx,words,base_acc,correct,n_tok,finished,problems...
+      h18 shape=(32, 4096)
+      h27 shape=(32, 4096)
+      h36 shape=(32, 4096)
+      h9 shape=(32, 4096)
+  DeepSeek-R1-0528-Qwen3-8B_gen2048_sampvar.npz        rows=32    keys=y,y_fin,y_major,gen_k,gen_cap,pidx,words,base_acc,correct,n_tok,finished,problems...
+      h18 shape=(32, 4096)
+      h27 shape=(32, 4096)
+      h36 shape=(32, 4096)
+      h9 shape=(32, 4096)
+  DeepSeek-R1-0528-Qwen3-8B_gen2048_seg.npz            rows=32    keys=y,y_fin,y_major,gen_k,gen_cap,pidx,words,base_acc,correct,n_tok,finished,problems...
+  DeepSeek-R1-0528-Qwen3-8B_gen2048_supp.npz           rows=32    keys=layers,y,y_fin,y_major,gen_k,gen_cap,pidx,words,base_acc,correct,n_tok,finished...
+      h18 shape=(32, 4096)
+      h27 shape=(32, 4096)
+      h36 shape=(32, 4096)
+      h9 shape=(32, 4096)
+  DeepSeek-R1-0528-Qwen3-8B_gen256.npz                 rows=21    keys=layers,y,y_fin,y_major,gen_k,gen_cap,pidx,words,base_acc,correct,n_tok,finished...
+      h18 shape=(21, 4096)
+      h27 shape=(21, 4096)
+      h36 shape=(21, 4096)
+      h9 shape=(21, 4096)
+  DeepSeek-R1-0528-Qwen3-8B_gen256_corruptlab.npz      rows=23    keys=layers,y,y_fin,y_major,gen_k,gen_cap,pidx,words,base_acc,correct,n_tok,finished...
+      h18 shape=(23, 4096)
+      h27 shape=(23, 4096)
+      h36 shape=(23, 4096)
+      h9 shape=(23, 4096)
+  DeepSeek-R1-0528-Qwen3-8B_gen256_isect.npz           rows=21    keys=layers,y,y_fin,y_major,gen_k,gen_cap,pidx,words,base_acc,correct,n_tok,finished...
+      h18 shape=(21, 4096)
+      h27 shape=(21, 4096)
+      h36 shape=(21, 4096)
+      h9 shape=(21, 4096)
+  DeepSeek-R1-0528-Qwen3-8B_gen256_rep.npz             rows=18    keys=layers,y,y_fin,y_major,gen_k,gen_cap,pidx,words,base_acc,correct,n_tok,finished...
+      h18 shape=(18, 4096)
+      h27 shape=(18, 4096)
+      h36 shape=(18, 4096)
+      h9 shape=(18, 4096)
+  DeepSeek-R1-0528-Qwen3-8B_gen256_rep_corruptlab.npz  rows=18    keys=layers,y,y_fin,y_major,gen_k,gen_cap,pidx,words,base_acc,correct,n_tok,finished...
+      h18 shape=(18, 4096)
+      h27 shape=(18, 4096)
+      h36 shape=(18, 4096)
+      h9 shape=(18, 4096)
+  DeepSeek-R1-0528-Qwen3-8B_gen256_rep_isect.npz       rows=18    keys=layers,y,y_fin,y_major,gen_k,gen_cap,pidx,words,base_acc,correct,n_tok,finished...
+      h18 shape=(18, 4096)
+      h27 shape=(18, 4096)
+      h36 shape=(18, 4096)
+      h9 shape=(18, 4096)
+  DeepSeek-R1-0528-Qwen3-8B_gen256_rep_supp.npz        rows=32    keys=layers,y,y_fin,y_major,gen_k,gen_cap,pidx,words,base_acc,correct,n_tok,finished...
+      h18 shape=(32, 4096)
+      h27 shape=(32, 4096)
+      h36 shape=(32, 4096)
+      h9 shape=(32, 4096)
+  DeepSeek-R1-0528-Qwen3-8B_gen256_supp.npz            rows=32    keys=layers,y,y_fin,y_major,gen_k,gen_cap,pidx,words,base_acc,correct,n_tok,finished...
+      h18 shape=(32, 4096)
+      h27 shape=(32, 4096)
+      h36 shape=(32, 4096)
+      h9 shape=(32, 4096)
+  DeepSeek-R1-0528-Qwen3-8B_gen512.npz                 rows=21    keys=layers,y,y_fin,y_major,gen_k,gen_cap,pidx,words,base_acc,correct,n_tok,finished...
+      h18 shape=(21, 4096)
+      h27 shape=(21, 4096)
+      h36 shape=(21, 4096)
+      h9 shape=(21, 4096)
+  DeepSeek-R1-0528-Qwen3-8B_gen512_corruptlab.npz      rows=23    keys=layers,y,y_fin,y_major,gen_k,gen_cap,pidx,words,base_acc,correct,n_tok,finished...
+      h18 shape=(23, 4096)
+      h27 shape=(23, 4096)
+      h36 shape=(23, 4096)
+      h9 shape=(23, 4096)
+  DeepSeek-R1-0528-Qwen3-8B_gen512_isect.npz           rows=21    keys=layers,y,y_fin,y_major,gen_k,gen_cap,pidx,words,base_acc,correct,n_tok,finished...
+      h18 shape=(21, 4096)
+      h27 shape=(21, 4096)
+      h36 shape=(21, 4096)
+      h9 shape=(21, 4096)
+  DeepSeek-R1-0528-Qwen3-8B_gen512_rep.npz             rows=18    keys=layers,y,y_fin,y_major,gen_k,gen_cap,pidx,words,base_acc,correct,n_tok,finished...
+      h18 shape=(18, 4096)
+      h27 shape=(18, 4096)
+      h36 shape=(18, 4096)
+      h9 shape=(18, 4096)
+  DeepSeek-R1-0528-Qwen3-8B_gen512_rep_corruptlab.npz  rows=18    keys=layers,y,y_fin,y_major,gen_k,gen_cap,pidx,words,base_acc,correct,n_tok,finished...
+      h18 shape=(18, 4096)
+      h27 shape=(18, 4096)
+      h36 shape=(18, 4096)
+      h9 shape=(18, 4096)
+  DeepSeek-R1-0528-Qwen3-8B_gen512_rep_isect.npz       rows=18    keys=layers,y,y_fin,y_major,gen_k,gen_cap,pidx,words,base_acc,correct,n_tok,finished...
+      h18 shape=(18, 4096)
+      h27 shape=(18, 4096)
+      h36 shape=(18, 4096)
+      h9 shape=(18, 4096)
+  DeepSeek-R1-0528-Qwen3-8B_gen512_rep_supp.npz        rows=32    keys=layers,y,y_fin,y_major,gen_k,gen_cap,pidx,words,base_acc,correct,n_tok,finished...
+      h18 shape=(32, 4096)
+      h27 shape=(32, 4096)
+      h36 shape=(32, 4096)
+      h9 shape=(32, 4096)
+  DeepSeek-R1-0528-Qwen3-8B_gen512_supp.npz            rows=32    keys=layers,y,y_fin,y_major,gen_k,gen_cap,pidx,words,base_acc,correct,n_tok,finished...
+      h18 shape=(32, 4096)
+      h27 shape=(32, 4096)
+      h36 shape=(32, 4096)
+      h9 shape=(32, 4096)
+  DeepSeek-R1-0528-Qwen3-8B_official.npz               rows=33    keys=layers,y,y_fin,y_major,gen_k,gen_cap,pidx,words,problems,h9,h18,h27...
+      h18 shape=(33, 4096)
+      h27 shape=(33, 4096)
+      h36 shape=(33, 4096)
+      h9 shape=(33, 4096)
+  DeepSeek-R1-0528-Qwen3-8B_org33.npz                  rows=33    keys=X,layer,pidx,n_sol_used,n_tok,problems
+  DeepSeek-R1-0528-Qwen3-8B_own_k8.npz                 rows=32    keys=layers,y,y_fin,y_major,gen_k,gen_cap,pidx,words,problems,h9,h18,h27...
+      h18 shape=(32, 4096)
+      h27 shape=(32, 4096)
+      h36 shape=(32, 4096)
+      h9 shape=(32, 4096)
+  DeepSeek-R1-0528-Qwen3-8B_own_k8_corruptlab.npz      rows=23    keys=layers,y,y_fin,y_major,gen_k,gen_cap,pidx,words,problems,h9,h18,h27...
+      h18 shape=(23, 4096)
+      h27 shape=(23, 4096)
+      h36 shape=(23, 4096)
+      h9 shape=(23, 4096)
+  DeepSeek-R1-0528-Qwen3-8B_own_k8_var.npz             rows=23    keys=layers,has_var,y,y_fin,y_major,gen_k,pidx,words,h9,h18,h27,h36...
+      h18 shape=(23, 4096)
+      h27 shape=(23, 4096)
+      h36 shape=(23, 4096)
+      h9 shape=(23, 4096)
+      has_var shape=(23,)
+      hl18 shape=(23, 4096)
+      hl27 shape=(23, 4096)
+      hl36 shape=(23, 4096)
+      hl9 shape=(23, 4096)
+  DeepSeek-R1-0528-Qwen3-8B_own_k8rep.npz              rows=32    keys=layers,y,y_fin,y_major,gen_k,gen_cap,pidx,words,problems,h9,h18,h27...
+      h18 shape=(32, 4096)
+      h27 shape=(32, 4096)
+      h36 shape=(32, 4096)
+      h9 shape=(32, 4096)
+  DeepSeek-R1-0528-Qwen3-8B_own_k8rep_corruptlab.npz   rows=18    keys=layers,y,y_fin,y_major,gen_k,gen_cap,pidx,words,problems,h9,h18,h27...
+      h18 shape=(18, 4096)
+      h27 shape=(18, 4096)
+      h36 shape=(18, 4096)
+      h9 shape=(18, 4096)
+  DeepSeek-R1-0528-Qwen3-8B_r5screen.npz               rows=55    keys=layers,y,y_fin,y_major,gen_k,gen_cap,pidx,words,base_acc,problems,h9,h18...
+      h18 shape=(55, 4096)
+      h27 shape=(55, 4096)
+      h36 shape=(55, 4096)
+      h9 shape=(55, 4096)
+  Olmo-3-7B-Think_gen2048.npz                          rows=31    keys=layers,y,y_fin,y_major,gen_k,gen_cap,pidx,words,base_acc,correct,n_tok,finished...
+      h16 shape=(31, 4096)
+      h24 shape=(31, 4096)
+      h32 shape=(31, 4096)
+      h8 shape=(31, 4096)
+  Olmo-3-7B-Think_gen2048_samp.npz                     rows=31    keys=y,y_fin,y_major,gen_k,gen_cap,pidx,words,base_acc,correct,n_tok,finished,problems...
+      h16 shape=(31, 4096)
+      h24 shape=(31, 4096)
+      h32 shape=(31, 4096)
+      h8 shape=(31, 4096)
+  Olmo-3-7B-Think_gen2048_sampvar.npz                  rows=31    keys=y,y_fin,y_major,gen_k,gen_cap,pidx,words,base_acc,correct,n_tok,finished,problems...
+      h16 shape=(31, 4096)
+      h24 shape=(31, 4096)
+      h32 shape=(31, 4096)
+      h8 shape=(31, 4096)
+  Olmo-3-7B-Think_gen2048_seg.npz                      rows=31    keys=y,y_fin,y_major,gen_k,gen_cap,pidx,words,base_acc,correct,n_tok,finished,problems...
+  Olmo-3-7B-Think_gen256.npz                           rows=31    keys=layers,y,y_fin,y_major,gen_k,gen_cap,pidx,words,base_acc,correct,n_tok,finished...
+      h16 shape=(31, 4096)
+      h24 shape=(31, 4096)
+      h32 shape=(31, 4096)
+      h8 shape=(31, 4096)
+  Olmo-3-7B-Think_gen512.npz                           rows=31    keys=layers,y,y_fin,y_major,gen_k,gen_cap,pidx,words,base_acc,correct,n_tok,finished...
+      h16 shape=(31, 4096)
+      h24 shape=(31, 4096)
+      h32 shape=(31, 4096)
+      h8 shape=(31, 4096)
+  Olmo-3-7B-Think_official.npz                         rows=33    keys=layers,y,y_fin,y_major,gen_k,gen_cap,pidx,words,problems,h8,h16,h24...
+      h16 shape=(33, 4096)
+      h24 shape=(33, 4096)
+      h32 shape=(33, 4096)
+      h8 shape=(33, 4096)
+  Olmo-3-7B-Think_org33.npz                            rows=33    keys=X,layer,pidx,n_sol_used,n_tok,problems
+  Olmo-3-7B-Think_own_k8.npz                           rows=31    keys=layers,y,y_fin,y_major,gen_k,gen_cap,pidx,words,problems,h8,h16,h24...
+      h16 shape=(31, 4096)
+      h24 shape=(31, 4096)
+      h32 shape=(31, 4096)
+      h8 shape=(31, 4096)
+  Olmo-3-7B-Think_own_k8_var.npz                       rows=31    keys=layers,has_var,y,y_fin,y_major,gen_k,pidx,words,h8,h16,h24,h32...
+      h16 shape=(31, 4096)
+      h24 shape=(31, 4096)
+      h32 shape=(31, 4096)
+      h8 shape=(31, 4096)
+      has_var shape=(31,)
+      hl16 shape=(31, 4096)
+      hl24 shape=(31, 4096)
+      hl32 shape=(31, 4096)
+      hl8 shape=(31, 4096)
+  Olmo-3-7B-Think_r5screen.npz                         rows=61    keys=layers,y,y_fin,y_major,gen_k,gen_cap,pidx,words,base_acc,problems,h8,h16...
+      h16 shape=(61, 4096)
+      h24 shape=(61, 4096)
+      h32 shape=(61, 4096)
+      h8 shape=(61, 4096)
+  Skywork-OR1-Math-7B_gen2048.npz                      rows=30    keys=layers,y,y_fin,y_major,gen_k,gen_cap,pidx,words,base_acc,correct,n_tok,finished...
+      h14 shape=(30, 3584)
+      h21 shape=(30, 3584)
+      h28 shape=(30, 3584)
+      h7 shape=(30, 3584)
+  Skywork-OR1-Math-7B_gen2048_samp.npz                 rows=30    keys=y,y_fin,y_major,gen_k,gen_cap,pidx,words,base_acc,correct,n_tok,finished,problems...
+      h14 shape=(30, 3584)
+      h21 shape=(30, 3584)
+      h28 shape=(30, 3584)
+      h7 shape=(30, 3584)
+  Skywork-OR1-Math-7B_gen2048_sampvar.npz              rows=30    keys=y,y_fin,y_major,gen_k,gen_cap,pidx,words,base_acc,correct,n_tok,finished,problems...
+      h14 shape=(30, 3584)
+      h21 shape=(30, 3584)
+      h28 shape=(30, 3584)
+      h7 shape=(30, 3584)
+  Skywork-OR1-Math-7B_gen2048_seg.npz                  rows=30    keys=y,y_fin,y_major,gen_k,gen_cap,pidx,words,base_acc,correct,n_tok,finished,problems...
+  Skywork-OR1-Math-7B_gen256.npz                       rows=30    keys=layers,y,y_fin,y_major,gen_k,gen_cap,pidx,words,base_acc,correct,n_tok,finished...
+      h14 shape=(30, 3584)
+      h21 shape=(30, 3584)
+      h28 shape=(30, 3584)
+      h7 shape=(30, 3584)
+  Skywork-OR1-Math-7B_gen512.npz                       rows=30    keys=layers,y,y_fin,y_major,gen_k,gen_cap,pidx,words,base_acc,correct,n_tok,finished...
+      h14 shape=(30, 3584)
+      h21 shape=(30, 3584)
+      h28 shape=(30, 3584)
+      h7 shape=(30, 3584)
+  Skywork-OR1-Math-7B_official.npz                     rows=33    keys=layers,y,y_fin,pidx,words,problems,h7,h14,h21,h28
+      h14 shape=(33, 3584)
+      h21 shape=(33, 3584)
+      h28 shape=(33, 3584)
+      h7 shape=(33, 3584)
+  Skywork-OR1-Math-7B_official_v2.npz                  rows=33    keys=layers,y,y_fin,y_major,gen_k,gen_cap,pidx,words,problems,h7,h14,h21...
+      h14 shape=(33, 3584)
+      h21 shape=(33, 3584)
+      h28 shape=(33, 3584)
+      h7 shape=(33, 3584)
+  Skywork-OR1-Math-7B_org33.npz                        rows=33    keys=X,layer,pidx,n_sol_used,n_tok,problems
+  Skywork-OR1-Math-7B_own.npz                          rows=88    keys=layers,y,y_fin,pidx,words,problems,h7,h14,h21,h28
+      h14 shape=(88, 3584)
+      h21 shape=(88, 3584)
+      h28 shape=(88, 3584)
+      h7 shape=(88, 3584)
+  Skywork-OR1-Math-7B_own_k8.npz                       rows=30    keys=layers,y,y_fin,y_major,gen_k,gen_cap,pidx,words,problems,h7,h14,h21...
+      h14 shape=(30, 3584)
+      h21 shape=(30, 3584)
+      h28 shape=(30, 3584)
+      h7 shape=(30, 3584)
+  Skywork-OR1-Math-7B_own_k8_var.npz                   rows=30    keys=layers,has_var,y,y_fin,y_major,gen_k,pidx,words,h7,h14,h21,h28...
+      h14 shape=(30, 3584)
+      h21 shape=(30, 3584)
+      h28 shape=(30, 3584)
+      h7 shape=(30, 3584)
+      has_var shape=(30,)
+      hl14 shape=(30, 3584)
+      hl21 shape=(30, 3584)
+      hl28 shape=(30, 3584)
+      hl7 shape=(30, 3584)
+  Skywork-OR1-Math-7B_own_k8bf16.npz                   rows=30    keys=layers,y,y_fin,y_major,gen_k,gen_cap,pidx,words,problems,h7,h14,h21...
+      h14 shape=(30, 3584)
+      h21 shape=(30, 3584)
+      h28 shape=(30, 3584)
+      h7 shape=(30, 3584)
+  Skywork-OR1-Math-7B_own_v2.npz                       rows=88    keys=layers,y,y_fin,y_major,gen_k,gen_cap,pidx,words,problems,h7,h14,h21...
+      h14 shape=(88, 3584)
+      h21 shape=(88, 3584)
+      h28 shape=(88, 3584)
+      h7 shape=(88, 3584)
+  Skywork-OR1-Math-7B_r5screen.npz                     rows=40    keys=layers,y,y_fin,y_major,gen_k,gen_cap,pidx,words,base_acc,problems,h7,h14...
+      h14 shape=(40, 3584)
+      h21 shape=(40, 3584)
+      h28 shape=(40, 3584)
+      h7 shape=(40, 3584)
+
+[2] 연속 타깃 (M1) — 라벨 JSON 의 max_drop / base_acc
+  라벨 JSON 20개
+  Skywork-OR1-Math-7B_v2_labels.json             n=1    max_drop=1    base_acc=1    label=1    gen_k=[]  [aimo-genlab-skywork-or1-math-7b-v2]
+  Skywork-OR1-Math-7B_v3_labels.json             n=38   max_drop=38   base_acc=38   label=38   gen_k=[]  [aimo-genlab-skywork-or1-math-7b-v3]
+  Skywork-OR1-Math-7B_v2_labels.json             n=20   max_drop=20   base_acc=20   label=20   gen_k=[]  [aimo-lg-cap16-skywork-or1-math-7b]
+  Skywork-OR1-Math-7B_v2_labels.json             n=16   max_drop=16   base_acc=16   label=16   gen_k=[]  [aimo-lg-pilot2-skywork-or1-math-7b]
+  Skywork-OR1-Math-7B_v2_labels.json             n=41   max_drop=41   base_acc=41   label=41   gen_k=[]  [aimo-lg-run0-skywork-or1-math-7b]
+  Skywork-OR1-Math-7B_off50_v2_labels.json       n=47   max_drop=47   base_acc=47   label=47   gen_k=[]  [aimo-lg-run50-skywork-or1-math-7b]
+  skywork_labels_merged.json                     n=88   max_drop=88   base_acc=88   label=88   gen_k=[4]  [results]
+  r3_labels.json                                 n=20   max_drop=20   base_acc=20   label=19   gen_k=[]  [experiments]
+  DeepSeek-R1-0528-Qwen3-8B_off80_v2_labels.json n=26   max_drop=26   base_acc=26   label=18   gen_k=[8]  [1f7jul0dgk7o9s]
+  DeepSeek-R1-0528-Qwen3-8B_off80_v2_labels.json n=35   max_drop=35   base_acc=35   label=32   gen_k=[8]  [9svqsw8dzrtjsv]
+  Olmo-3-7B-Think_v2_labels.json                 n=4    max_drop=4    base_acc=4    label=4    gen_k=[4]  [daxtmpmss5lf1a]
+  Olmo-3-7B-Think_off40_v2_labels.json           n=20   max_drop=20   base_acc=20   label=19   gen_k=[8]  [i6hxd8z437eas4]
+  DeepSeek-R1-0528-Qwen3-8B_v3_labels.json       n=24   max_drop=24   base_acc=24   label=23   gen_k=[8]  [luvw8yu3mkxsza]
+  DeepSeek-R1-0528-Qwen3-8B_off40_v2_labels.json n=35   max_drop=35   base_acc=35   label=32   gen_k=[8]  [mbpc29h3v7um64]
+  Olmo-3-7B-Think_v3_labels.json                 n=40   max_drop=40   base_acc=40   label=31   gen_k=[8]  [ofclt769pgvn6u]
+  Skywork-OR1-Math-7B_off40_v2_labels.json       n=38   max_drop=38   base_acc=38   label=30   gen_k=[8]  [pj7vh1qllei51i]
+  DeepSeek-R1-0528-Qwen3-8B_off80_v2_labels.json n=26   max_drop=26   base_acc=26   label=26   gen_k=[4]  [x04ghnc52b6dll]
+
+  첫 행 키 예시: ['accepted', 'base_acc', 'base_acc_fin', 'gen_cap', 'gen_k', 'gold', 'label', 'label_fin', 'label_major', 'level', 'max_drop', 'max_drop_fin', 'n_broken_types', 'n_fin', 'n_hit', 'n_types', 'pidx', 'problem', 'subject', 'var_acc', 'var_detail', 'worst_backfilled', 'worst_cause', 'worst_kind']
+
+[3] npz 메타 — y / y_fin / y_major / base_acc / gen_k / pidx
+  DeepSeek-R1-0528-Qwen3-8B_gen2048.npz                y(u=2) y_fin(u=2) y_major(u=1) base_acc(u=2) gen_k(u=1) pidx(u=21) n_tok(u=21) correct(u=1)
+  DeepSeek-R1-0528-Qwen3-8B_gen2048_corruptlab.npz     y(u=2) y_fin(u=2) y_major(u=2) base_acc(u=5) gen_k(u=1) pidx(u=23) n_tok(u=23) correct(u=2)
+  DeepSeek-R1-0528-Qwen3-8B_gen2048_isect.npz          y(u=2) y_fin(u=2) y_major(u=1) base_acc(u=2) gen_k(u=1) pidx(u=21) n_tok(u=21) correct(u=1)
+  DeepSeek-R1-0528-Qwen3-8B_gen2048_rep.npz            y(u=2) y_fin(u=2) y_major(u=1) base_acc(u=2) gen_k(u=1) pidx(u=18) n_tok(u=18) correct(u=1)
+  DeepSeek-R1-0528-Qwen3-8B_gen2048_rep_corruptlab.npz y(u=2) y_fin(u=2) y_major(u=2) base_acc(u=5) gen_k(u=1) pidx(u=18) n_tok(u=18) correct(u=1)
+  DeepSeek-R1-0528-Qwen3-8B_gen2048_rep_isect.npz      y(u=2) y_fin(u=2) y_major(u=1) base_acc(u=2) gen_k(u=1) pidx(u=18) n_tok(u=18) correct(u=1)
+  DeepSeek-R1-0528-Qwen3-8B_gen2048_rep_supp.npz       y(u=2) y_fin(u=3) y_major(u=1) base_acc(u=5) gen_k(u=1) pidx(u=32) n_tok(u=32) correct(u=2)
+  DeepSeek-R1-0528-Qwen3-8B_gen2048_samp.npz           y(u=2) y_fin(u=2) y_major(u=1) base_acc(u=3) gen_k(u=1) pidx(u=32) n_tok(u=32) correct(u=1)
+  DeepSeek-R1-0528-Qwen3-8B_gen2048_sampvar.npz        y(u=2) y_fin(u=2) y_major(u=1) base_acc(u=3) gen_k(u=1) pidx(u=32) n_tok(u=32) correct(u=1)
+  DeepSeek-R1-0528-Qwen3-8B_gen2048_seg.npz            y(u=2) y_fin(u=2) y_major(u=1) base_acc(u=3) gen_k(u=1) pidx(u=32) n_tok(u=32) correct(u=1)
+  DeepSeek-R1-0528-Qwen3-8B_gen2048_supp.npz           y(u=2) y_fin(u=2) y_major(u=1) base_acc(u=3) gen_k(u=1) pidx(u=32) n_tok(u=32) correct(u=1)
+  DeepSeek-R1-0528-Qwen3-8B_gen256.npz                 y(u=2) y_fin(u=2) y_major(u=1) base_acc(u=2) gen_k(u=1) pidx(u=21) n_tok(u=21) correct(u=1)
+  DeepSeek-R1-0528-Qwen3-8B_gen256_corruptlab.npz      y(u=2) y_fin(u=2) y_major(u=2) base_acc(u=5) gen_k(u=1) pidx(u=23) n_tok(u=23) correct(u=2)
+  DeepSeek-R1-0528-Qwen3-8B_gen256_isect.npz           y(u=2) y_fin(u=2) y_major(u=1) base_acc(u=2) gen_k(u=1) pidx(u=21) n_tok(u=21) correct(u=1)
+  DeepSeek-R1-0528-Qwen3-8B_gen256_rep.npz             y(u=2) y_fin(u=2) y_major(u=1) base_acc(u=2) gen_k(u=1) pidx(u=18) n_tok(u=18) correct(u=1)
+  DeepSeek-R1-0528-Qwen3-8B_gen256_rep_corruptlab.npz  y(u=2) y_fin(u=2) y_major(u=2) base_acc(u=5) gen_k(u=1) pidx(u=18) n_tok(u=18) correct(u=1)
+  DeepSeek-R1-0528-Qwen3-8B_gen256_rep_isect.npz       y(u=2) y_fin(u=2) y_major(u=1) base_acc(u=2) gen_k(u=1) pidx(u=18) n_tok(u=18) correct(u=1)
+  DeepSeek-R1-0528-Qwen3-8B_gen256_rep_supp.npz        y(u=2) y_fin(u=3) y_major(u=1) base_acc(u=5) gen_k(u=1) pidx(u=32) n_tok(u=32) correct(u=2)
+  DeepSeek-R1-0528-Qwen3-8B_gen256_supp.npz            y(u=2) y_fin(u=2) y_major(u=1) base_acc(u=3) gen_k(u=1) pidx(u=32) n_tok(u=32) correct(u=1)
+  DeepSeek-R1-0528-Qwen3-8B_gen512.npz                 y(u=2) y_fin(u=2) y_major(u=1) base_acc(u=2) gen_k(u=1) pidx(u=21) n_tok(u=21) correct(u=1)
+  DeepSeek-R1-0528-Qwen3-8B_gen512_corruptlab.npz      y(u=2) y_fin(u=2) y_major(u=2) base_acc(u=5) gen_k(u=1) pidx(u=23) n_tok(u=23) correct(u=2)
+  DeepSeek-R1-0528-Qwen3-8B_gen512_isect.npz           y(u=2) y_fin(u=2) y_major(u=1) base_acc(u=2) gen_k(u=1) pidx(u=21) n_tok(u=21) correct(u=1)
+  DeepSeek-R1-0528-Qwen3-8B_gen512_rep.npz             y(u=2) y_fin(u=2) y_major(u=1) base_acc(u=2) gen_k(u=1) pidx(u=18) n_tok(u=18) correct(u=1)
+  DeepSeek-R1-0528-Qwen3-8B_gen512_rep_corruptlab.npz  y(u=2) y_fin(u=2) y_major(u=2) base_acc(u=5) gen_k(u=1) pidx(u=18) n_tok(u=18) correct(u=1)
+  DeepSeek-R1-0528-Qwen3-8B_gen512_rep_isect.npz       y(u=2) y_fin(u=2) y_major(u=1) base_acc(u=2) gen_k(u=1) pidx(u=18) n_tok(u=18) correct(u=1)
+  DeepSeek-R1-0528-Qwen3-8B_gen512_rep_supp.npz        y(u=2) y_fin(u=3) y_major(u=1) base_acc(u=5) gen_k(u=1) pidx(u=32) n_tok(u=32) correct(u=2)
+  DeepSeek-R1-0528-Qwen3-8B_gen512_supp.npz            y(u=2) y_fin(u=2) y_major(u=1) base_acc(u=3) gen_k(u=1) pidx(u=32) n_tok(u=32) correct(u=1)
+  DeepSeek-R1-0528-Qwen3-8B_official.npz               y(u=2) y_fin(u=2) y_major(u=2) gen_k(u=1) pidx(u=33)
+  DeepSeek-R1-0528-Qwen3-8B_org33.npz                  pidx(u=33) n_tok(u=1)
+  DeepSeek-R1-0528-Qwen3-8B_own_k8.npz                 y(u=2) y_fin(u=2) y_major(u=1) gen_k(u=1) pidx(u=32)
+  DeepSeek-R1-0528-Qwen3-8B_own_k8_corruptlab.npz      y(u=2) y_fin(u=2) y_major(u=2) gen_k(u=1) pidx(u=23)
+  DeepSeek-R1-0528-Qwen3-8B_own_k8_var.npz             y(u=2) y_fin(u=2) y_major(u=2) gen_k(u=1) pidx(u=23)
+  DeepSeek-R1-0528-Qwen3-8B_own_k8rep.npz              y(u=2) y_fin(u=3) y_major(u=1) gen_k(u=1) pidx(u=32)
+  DeepSeek-R1-0528-Qwen3-8B_own_k8rep_corruptlab.npz   y(u=2) y_fin(u=2) y_major(u=2) gen_k(u=1) pidx(u=18)
+  DeepSeek-R1-0528-Qwen3-8B_r5screen.npz               y(u=2) y_fin(u=1) y_major(u=1) base_acc(u=5) gen_k(u=1) pidx(u=55)
+  Olmo-3-7B-Think_gen2048.npz                          y(u=2) y_fin(u=3) y_major(u=2) base_acc(u=5) gen_k(u=1) pidx(u=31) n_tok(u=31) correct(u=2)
+  Olmo-3-7B-Think_gen2048_samp.npz                     y(u=2) y_fin(u=3) y_major(u=2) base_acc(u=5) gen_k(u=1) pidx(u=31) n_tok(u=31) correct(u=2)
+  Olmo-3-7B-Think_gen2048_sampvar.npz                  y(u=2) y_fin(u=3) y_major(u=2) base_acc(u=5) gen_k(u=1) pidx(u=31) n_tok(u=31) correct(u=2)
+  Olmo-3-7B-Think_gen2048_seg.npz                      y(u=2) y_fin(u=3) y_major(u=2) base_acc(u=5) gen_k(u=1) pidx(u=31) n_tok(u=31) correct(u=2)
+  Olmo-3-7B-Think_gen256.npz                           y(u=2) y_fin(u=3) y_major(u=2) base_acc(u=5) gen_k(u=1) pidx(u=31) n_tok(u=31) correct(u=2)
+  Olmo-3-7B-Think_gen512.npz                           y(u=2) y_fin(u=3) y_major(u=2) base_acc(u=5) gen_k(u=1) pidx(u=31) n_tok(u=31) correct(u=2)
+  Olmo-3-7B-Think_official.npz                         y(u=2) y_fin(u=2) y_major(u=2) gen_k(u=1) pidx(u=33)
+  Olmo-3-7B-Think_org33.npz                            pidx(u=33) n_tok(u=1)
+  Olmo-3-7B-Think_own_k8.npz                           y(u=2) y_fin(u=3) y_major(u=2) gen_k(u=1) pidx(u=31)
+  Olmo-3-7B-Think_own_k8_var.npz                       y(u=2) y_fin(u=3) y_major(u=2) gen_k(u=1) pidx(u=31)
+  Olmo-3-7B-Think_r5screen.npz                         y(u=2) y_fin(u=1) y_major(u=1) base_acc(u=7) gen_k(u=2) pidx(u=61)
+  Skywork-OR1-Math-7B_gen2048.npz                      y(u=2) y_fin(u=2) y_major(u=1) base_acc(u=5) gen_k(u=1) pidx(u=30) n_tok(u=24) correct(u=2)
+  Skywork-OR1-Math-7B_gen2048_samp.npz                 y(u=2) y_fin(u=2) y_major(u=1) base_acc(u=5) gen_k(u=1) pidx(u=30) n_tok(u=24) correct(u=2)
+  Skywork-OR1-Math-7B_gen2048_sampvar.npz              y(u=2) y_fin(u=2) y_major(u=1) base_acc(u=5) gen_k(u=1) pidx(u=30) n_tok(u=24) correct(u=2)
+  Skywork-OR1-Math-7B_gen2048_seg.npz                  y(u=2) y_fin(u=2) y_major(u=1) base_acc(u=5) gen_k(u=1) pidx(u=30) n_tok(u=24) correct(u=2)
+  Skywork-OR1-Math-7B_gen256.npz                       y(u=2) y_fin(u=2) y_major(u=1) base_acc(u=5) gen_k(u=1) pidx(u=30) n_tok(u=24) correct(u=2)
+  Skywork-OR1-Math-7B_gen512.npz                       y(u=2) y_fin(u=2) y_major(u=1) base_acc(u=5) gen_k(u=1) pidx(u=30) n_tok(u=24) correct(u=2)
+  Skywork-OR1-Math-7B_official.npz                     y(u=2) y_fin(u=2) pidx(u=33)
+  Skywork-OR1-Math-7B_official_v2.npz                  y(u=2) y_fin(u=2) y_major(u=2) gen_k(u=1) pidx(u=33)
+  Skywork-OR1-Math-7B_org33.npz                        pidx(u=33) n_tok(u=1)
+  Skywork-OR1-Math-7B_own.npz                          y(u=2) y_fin(u=2) pidx(u=88)
+  Skywork-OR1-Math-7B_own_k8.npz                       y(u=2) y_fin(u=2) y_major(u=1) gen_k(u=1) pidx(u=30)
+  Skywork-OR1-Math-7B_own_k8_var.npz                   y(u=2) y_fin(u=2) y_major(u=1) gen_k(u=1) pidx(u=30)
+  Skywork-OR1-Math-7B_own_k8bf16.npz                   y(u=2) y_fin(u=2) y_major(u=1) gen_k(u=1) pidx(u=30)
+  Skywork-OR1-Math-7B_own_v2.npz                       y(u=2) y_fin(u=2) y_major(u=2) gen_k(u=1) pidx(u=88)
+  Skywork-OR1-Math-7B_r5screen.npz                     y(u=2) y_fin(u=1) y_major(u=1) base_acc(u=7) gen_k(u=1) pidx(u=40)
+
+[4] 문제 텍스트 (M3 의 길이 변수)
+  org33_problems.json : 없음
+  DeepSeek-R1-0528-Qwen3-8B_gen2048.npz                길이 관련 키 있음
+  DeepSeek-R1-0528-Qwen3-8B_gen2048_corruptlab.npz     길이 관련 키 있음
+  DeepSeek-R1-0528-Qwen3-8B_gen2048_isect.npz          길이 관련 키 있음
+  DeepSeek-R1-0528-Qwen3-8B_gen2048_rep.npz            길이 관련 키 있음
+  DeepSeek-R1-0528-Qwen3-8B_gen2048_rep_corruptlab.npz 길이 관련 키 있음
+  DeepSeek-R1-0528-Qwen3-8B_gen2048_rep_isect.npz      길이 관련 키 있음
+  DeepSeek-R1-0528-Qwen3-8B_gen2048_rep_supp.npz       길이 관련 키 있음
+  DeepSeek-R1-0528-Qwen3-8B_gen2048_samp.npz           길이 관련 키 있음
+  DeepSeek-R1-0528-Qwen3-8B_gen2048_sampvar.npz        길이 관련 키 있음
+  DeepSeek-R1-0528-Qwen3-8B_gen2048_seg.npz            길이 관련 키 있음
+  DeepSeek-R1-0528-Qwen3-8B_gen2048_supp.npz           길이 관련 키 있음
+  DeepSeek-R1-0528-Qwen3-8B_gen256.npz                 길이 관련 키 있음
+  DeepSeek-R1-0528-Qwen3-8B_gen256_corruptlab.npz      길이 관련 키 있음
+  DeepSeek-R1-0528-Qwen3-8B_gen256_isect.npz           길이 관련 키 있음
+  DeepSeek-R1-0528-Qwen3-8B_gen256_rep.npz             길이 관련 키 있음
+  DeepSeek-R1-0528-Qwen3-8B_gen256_rep_corruptlab.npz  길이 관련 키 있음
+  DeepSeek-R1-0528-Qwen3-8B_gen256_rep_isect.npz       길이 관련 키 있음
+  DeepSeek-R1-0528-Qwen3-8B_gen256_rep_supp.npz        길이 관련 키 있음
+  DeepSeek-R1-0528-Qwen3-8B_gen256_supp.npz            길이 관련 키 있음
+  DeepSeek-R1-0528-Qwen3-8B_gen512.npz                 길이 관련 키 있음
+  DeepSeek-R1-0528-Qwen3-8B_gen512_corruptlab.npz      길이 관련 키 있음
+  DeepSeek-R1-0528-Qwen3-8B_gen512_isect.npz           길이 관련 키 있음
+  DeepSeek-R1-0528-Qwen3-8B_gen512_rep.npz             길이 관련 키 있음
+  DeepSeek-R1-0528-Qwen3-8B_gen512_rep_corruptlab.npz  길이 관련 키 있음
+  DeepSeek-R1-0528-Qwen3-8B_gen512_rep_isect.npz       길이 관련 키 있음
+  DeepSeek-R1-0528-Qwen3-8B_gen512_rep_supp.npz        길이 관련 키 있음
+  DeepSeek-R1-0528-Qwen3-8B_gen512_supp.npz            길이 관련 키 있음
+  DeepSeek-R1-0528-Qwen3-8B_official.npz               길이 관련 키 있음
+  DeepSeek-R1-0528-Qwen3-8B_own_k8.npz                 길이 관련 키 있음
+  DeepSeek-R1-0528-Qwen3-8B_own_k8_corruptlab.npz      길이 관련 키 있음
+  DeepSeek-R1-0528-Qwen3-8B_own_k8_var.npz             길이 관련 키 있음
+  DeepSeek-R1-0528-Qwen3-8B_own_k8rep.npz              길이 관련 키 있음
+  DeepSeek-R1-0528-Qwen3-8B_own_k8rep_corruptlab.npz   길이 관련 키 있음
+  DeepSeek-R1-0528-Qwen3-8B_r5screen.npz               길이 관련 키 있음
+  Olmo-3-7B-Think_gen2048.npz                          길이 관련 키 있음
+  Olmo-3-7B-Think_gen2048_samp.npz                     길이 관련 키 있음
+  Olmo-3-7B-Think_gen2048_sampvar.npz                  길이 관련 키 있음
+  Olmo-3-7B-Think_gen2048_seg.npz                      길이 관련 키 있음
+  Olmo-3-7B-Think_gen256.npz                           길이 관련 키 있음
+  Olmo-3-7B-Think_gen512.npz                           길이 관련 키 있음
+  Olmo-3-7B-Think_official.npz                         길이 관련 키 있음
+  Olmo-3-7B-Think_own_k8.npz                           길이 관련 키 있음
+  Olmo-3-7B-Think_own_k8_var.npz                       길이 관련 키 있음
+  Olmo-3-7B-Think_r5screen.npz                         길이 관련 키 있음
+  Skywork-OR1-Math-7B_gen2048.npz                      길이 관련 키 있음
+  Skywork-OR1-Math-7B_gen2048_samp.npz                 길이 관련 키 있음
+  Skywork-OR1-Math-7B_gen2048_sampvar.npz              길이 관련 키 있음
+  Skywork-OR1-Math-7B_gen2048_seg.npz                  길이 관련 키 있음
+  Skywork-OR1-Math-7B_gen256.npz                       길이 관련 키 있음
+  Skywork-OR1-Math-7B_gen512.npz                       길이 관련 키 있음
+  Skywork-OR1-Math-7B_official.npz                     길이 관련 키 있음
+  Skywork-OR1-Math-7B_official_v2.npz                  길이 관련 키 있음
+  Skywork-OR1-Math-7B_own.npz                          길이 관련 키 있음
+  Skywork-OR1-Math-7B_own_k8.npz                       길이 관련 키 있음
+  Skywork-OR1-Math-7B_own_k8_var.npz                   길이 관련 키 있음
+  Skywork-OR1-Math-7B_own_k8bf16.npz                   길이 관련 키 있음
+  Skywork-OR1-Math-7B_own_v2.npz                       길이 관련 키 있음
+  Skywork-OR1-Math-7B_r5screen.npz                     길이 관련 키 있음

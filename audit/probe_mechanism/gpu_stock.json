@@ -1,0 +1,127 @@
+{
+ "dc_queried": false,
+ "rows": [
+  {
+   "id": "NVIDIA RTX A4000",
+   "name": "RTX A4000",
+   "mem": 16,
+   "secure": 0.25,
+   "community": 0.17,
+   "stock": null,
+   "secure_cloud": true,
+   "community_cloud": true,
+   "cost_n60": 0.405875
+  },
+  {
+   "id": "NVIDIA A100-SXM4-40GB",
+   "name": "A100 SXM 40GB",
+   "mem": 40,
+   "secure": null,
+   "community": 1,
+   "stock": null,
+   "secure_cloud": false,
+   "community_cloud": true,
+   "cost_n60": 2.3874999999999997
+  },
+  {
+   "id": "NVIDIA A40",
+   "name": "A40",
+   "mem": 48,
+   "secure": 0.59,
+   "community": 0.35,
+   "stock": null,
+   "secure_cloud": true,
+   "community_cloud": false,
+   "cost_n60": 0.8356249999999998
+  },
+  {
+   "id": "NVIDIA L40S",
+   "name": "L40S",
+   "mem": 48,
+   "secure": 1.09,
+   "community": 0.79,
+   "stock": null,
+   "secure_cloud": true,
+   "community_cloud": true,
+   "cost_n60": 1.8861249999999998
+  },
+  {
+   "id": "NVIDIA RTX 6000 Ada Generation",
+   "name": "RTX 6000 Ada",
+   "mem": 48,
+   "secure": 1.09,
+   "community": 0.74,
+   "stock": null,
+   "secure_cloud": true,
+   "community_cloud": true,
+   "cost_n60": 1.7667499999999998
+  },
+  {
+   "id": "NVIDIA RTX A6000",
+   "name": "RTX A6000",
+   "mem": 48,
+   "secure": 0.69,
+   "community": 0.33,
+   "stock": null,
+   "secure_cloud": true,
+   "community_cloud": true,
+   "cost_n60": 0.787875
+  },
+  {
+   "id": "NVIDIA A100 80GB PCIe",
+   "name": "A100 PCIe",
+   "mem": 80,
+   "secure": 2.09,
+   "community": 1.19,
+   "stock": null,
+   "secure_cloud": true,
+   "community_cloud": true,
+   "cost_n60": 2.8411249999999995
+  },
+  {
+   "id": "NVIDIA A100-SXM4-80GB",
+   "name": "A100 SXM",
+   "mem": 80,
+   "secure": 2.19,
+   "community": 1.39,
+   "stock": null,
+   "secure_cloud": true,
+   "community_cloud": true,
+   "cost_n60": 3.3186249999999995
+  },
+  {
+   "id": "NVIDIA H100 80GB HBM3",
+   "name": "H100 SXM",
+   "mem": 80,
+   "secure": 4.39,
+   "community": 2.69,
+   "stock": null,
+   "secure_cloud": true,
+   "community_cloud": true,
+   "cost_n60": 6.422374999999999
+  },
+  {
+   "id": "NVIDIA H100 PCIe",
+   "name": "H100 PCIe",
+   "mem": 80,
+   "secure": 2.89,
+   "community": 1.99,
+   "stock": null,
+   "secure_cloud": true,
+   "community_cloud": true,
+   "cost_n60": 4.751124999999999
+  },
+  {
+   "id": "NVIDIA H100 NVL",
+   "name": "H100 NVL",
+   "mem": 94,
+   "secure": 3.19,
+   "community": 2.59,
+   "stock": null,
+   "secure_cloud": true,
+   "community_cloud": true,
+   "cost_n60": 6.183624999999999
+  }
+ ],
+ "work_hours_n60": 2.3874999999999997
+}

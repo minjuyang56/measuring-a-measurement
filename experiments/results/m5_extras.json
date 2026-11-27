@@ -1,0 +1,39 @@
+{
+ "probe_sha256": "4de697b1d4c8f84d52c2a5b6c7ed42ba78655df944035f806ba731ba00ed1a6c",
+ "npz": "Skywork-OR1-Math-7B_gen2048_m5.npz",
+ "npz_sha256": "0a3ede95a013f65eeb56e767459bf89cf2d4cb335ef214104c0adeb143d572bb",
+ "layer": 14,
+ "n": 45,
+ "auc_probe": 0.7142857142857143,
+ "auc_base_acc": 0.7894736842105263,
+ "diff_point": -0.07518796992481203,
+ "diff_ci": [
+  -0.35478707874541204,
+  0.23986486486486483
+ ],
+ "p_base_gt_probe": 0.7032016008004002,
+ "nboot_valid": 19990,
+ "item6": {
+  "auc_reproduced": 0.7142857142857143,
+  "n_mid": 10,
+  "n_main_overlap": 45,
+  "all_robust": {
+   "n": 55,
+   "n_pos": 48,
+   "n_neg": 7,
+   "auc": 0.7053571428571429,
+   "null_p95": 0.6934523809523809,
+   "null_how": "몬테카를로 200000회 (전수 2.03e+08조합은 불가)",
+   "p_one_sided": 0.041815
+  },
+  "all_spurious": {
+   "n": 55,
+   "n_pos": 38,
+   "n_neg": 17,
+   "auc": 0.6470588235294118,
+   "null_p95": 0.6408668730650154,
+   "null_how": "몬테카를로 200000회 (전수 6.82e+13조합은 불가)",
+   "p_one_sided": 0.043465
+  }
+ }
+}

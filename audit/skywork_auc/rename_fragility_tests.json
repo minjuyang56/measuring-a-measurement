@@ -1,0 +1,164 @@
+{
+ "Skywork": {
+  "n": 30,
+  "auc": 0.9807692307692308,
+  "t1": [
+   {
+    "row": 4,
+    "base_acc": 0.875,
+    "var_rename": 0.625,
+    "worst": "rename",
+    "n_sym": 8,
+    "score": -0.18169144615138721
+   },
+   {
+    "row": 21,
+    "base_acc": 1.0,
+    "var_rename": 0.0,
+    "worst": "rename",
+    "n_sym": 9,
+    "score": 0.56506339614886
+   },
+   {
+    "row": 24,
+    "base_acc": 0.875,
+    "var_rename": 0.875,
+    "worst": "distract",
+    "n_sym": 21,
+    "score": 0.5467827298648396
+   },
+   {
+    "row": 26,
+    "base_acc": 0.75,
+    "var_rename": 0.5,
+    "worst": "rename",
+    "n_sym": 23,
+    "score": -0.6937425432045101
+   }
+  ],
+  "t2": {
+   "n_sym (rename 이 바꾸는 문자 수)": {
+    "rho": -0.3050055617352614,
+    "auc_neg": 0.8173076923076923
+   },
+   "n_var (홀로 선 한 글자 기호 종류)": {
+    "rho": 0.25428253615127916,
+    "auc_neg": 0.36538461538461536
+   },
+   "단어 수": {
+    "rho": -0.2,
+    "auc_neg": 0.6682692307692308
+   }
+  },
+  "rename_only_auc": 0.9682539682539684,
+  "robust_rho": 0.051127819548872175,
+  "robust_rho_p": 0.7456508698260348,
+  "n_robust_rename": 20,
+  "resid_auc": 0.9711538461538461
+ },
+ "Olmo": {
+  "n": 31,
+  "auc": 0.7619047619047619,
+  "t1": [
+   {
+    "row": 0,
+    "base_acc": 1.0,
+    "var_rename": 0.75,
+    "worst": "rename",
+    "n_sym": 8,
+    "score": -0.725889826840695
+   },
+   {
+    "row": 3,
+    "base_acc": 0.75,
+    "var_rename": 0.5,
+    "worst": "rename",
+    "n_sym": 8,
+    "score": -1.1611594988284621
+   },
+   {
+    "row": 4,
+    "base_acc": 1.0,
+    "var_rename": 1.0,
+    "worst": "distract",
+    "n_sym": 3,
+    "score": 1.6388056123325585
+   },
+   {
+    "row": 5,
+    "base_acc": 1.0,
+    "var_rename": 0.75,
+    "worst": "rename",
+    "n_sym": 22,
+    "score": -1.1318669103547627
+   },
+   {
+    "row": 6,
+    "base_acc": 0.875,
+    "var_rename": 0.125,
+    "worst": "rename",
+    "n_sym": 11,
+    "score": -1.6907579921221423
+   },
+   {
+    "row": 13,
+    "base_acc": 1.0,
+    "var_rename": null,
+    "worst": "typos",
+    "n_sym": 0,
+    "score": 1.7126631299034685
+   },
+   {
+    "row": 16,
+    "base_acc": 0.875,
+    "var_rename": null,
+    "worst": "typos",
+    "n_sym": 0,
+    "score": 2.923586886728156
+   },
+   {
+    "row": 20,
+    "base_acc": 0.5,
+    "var_rename": 0.0,
+    "worst": "rename",
+    "n_sym": 9,
+    "score": -2.4435995947735187
+   },
+   {
+    "row": 24,
+    "base_acc": 0.875,
+    "var_rename": 0.125,
+    "worst": "rename",
+    "n_sym": 25,
+    "score": -0.5616826052145711
+   },
+   {
+    "row": 29,
+    "base_acc": 1.0,
+    "var_rename": 0.625,
+    "worst": "rename",
+    "n_sym": 40,
+    "score": 1.164482998274048
+   }
+  ],
+  "t2": {
+   "n_sym (rename 이 바꾸는 문자 수)": {
+    "rho": -0.7322580645161291,
+    "auc_neg": 0.6428571428571428
+   },
+   "n_var (홀로 선 한 글자 기호 종류)": {
+    "rho": -0.1975806451612903,
+    "auc_neg": 0.48571428571428577
+   },
+   "단어 수": {
+    "rho": -0.14717741935483872,
+    "auc_neg": 0.569047619047619
+   }
+  },
+  "rename_only_auc": 0.8928571428571429,
+  "robust_rho": -0.1857142857142857,
+  "robust_rho_p": 0.6192761447710458,
+  "n_robust_rename": 15,
+  "resid_auc": 0.7238095238095237
+ }
+}

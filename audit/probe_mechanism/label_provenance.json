@@ -1,0 +1,2055 @@
+{
+ "n_eval": 39,
+ "mismatch_npz_json": [
+  [
+   21,
+   false,
+   1
+  ],
+  [
+   22,
+   true,
+   0
+  ]
+ ],
+ "recompute_maxdrop_mismatch": 0,
+ "recompute_label_mismatch": 0,
+ "spurious": 13,
+ "spurious_unfin_dominant": 9,
+ "spurious_wrong_dominant": 4,
+ "spurious_flip_on_label_fin": 9,
+ "gen_k": [
+  4
+ ],
+ "gen_cap": [
+  16384
+ ],
+ "rows": [
+  {
+   "row": 1,
+   "pidx": 3,
+   "y_npz": 0,
+   "json_label": false,
+   "gen_k": 4,
+   "gen_cap": 16384,
+   "n_fin": 4,
+   "n_hit": 4,
+   "base_acc": 1.0,
+   "max_drop": 1.0,
+   "max_drop_fin": 1.0,
+   "label_fin": false,
+   "label_major": false,
+   "worst_kind": "rename",
+   "worst_cause": {
+    "n_fin": 1,
+    "n_hit": 0,
+    "n_unfin": 3,
+    "n_wrong": 1
+   },
+   "var_acc": {
+    "rename": 0.0,
+    "typos": 0.5,
+    "distract": 0.5
+   },
+   "var_detail": {
+    "rename": {
+     "n_fin": 1,
+     "n_hit": 0,
+     "n_unfin": 3,
+     "n_wrong": 1
+    },
+    "typos": {
+     "n_fin": 2,
+     "n_hit": 2,
+     "n_unfin": 2,
+     "n_wrong": 0
+    },
+    "distract": {
+     "n_fin": 2,
+     "n_hit": 2,
+     "n_unfin": 2,
+     "n_wrong": 0
+    }
+   },
+   "subject": "aime",
+   "level": "AIME",
+   "src": [
+    "genlab\\aimo-genlab-skywork-or1-math-7b-v3\\genlab\\Skywork-OR1-Math-7B_v3_labels.json",
+    "genlab\\aimo-lg-run0-skywork-or1-math-7b\\genlab\\Skywork-OR1-Math-7B_v2_labels.json",
+    "genlab\\skywork_labels_merged.json"
+   ]
+  },
+  {
+   "row": 12,
+   "pidx": 18,
+   "y_npz": 0,
+   "json_label": false,
+   "gen_k": 4,
+   "gen_cap": 16384,
+   "n_fin": 4,
+   "n_hit": 4,
+   "base_acc": 1.0,
+   "max_drop": 1.0,
+   "max_drop_fin": 1.0,
+   "label_fin": false,
+   "label_major": true,
+   "worst_kind": "rename",
+   "worst_cause": {
+    "n_fin": 4,
+    "n_hit": 0,
+    "n_unfin": 0,
+    "n_wrong": 4
+   },
+   "var_acc": {
+    "rename": 0.0,
+    "typos": 1.0,
+    "distract": 1.0
+   },
+   "var_detail": {
+    "rename": {
+     "n_fin": 4,
+     "n_hit": 0,
+     "n_unfin": 0,
+     "n_wrong": 4
+    },
+    "typos": {
+     "n_fin": 4,
+     "n_hit": 4,
+     "n_unfin": 0,
+     "n_wrong": 0
+    },
+    "distract": {
+     "n_fin": 4,
+     "n_hit": 4,
+     "n_unfin": 0,
+     "n_wrong": 0
+    }
+   },
+   "subject": "algebra",
+   "level": "Level 5",
+   "src": [
+    "genlab\\aimo-genlab-skywork-or1-math-7b-v3\\genlab\\Skywork-OR1-Math-7B_v3_labels.json",
+    "genlab\\aimo-lg-cap16-skywork-or1-math-7b\\genlab\\Skywork-OR1-Math-7B_v2_labels.json",
+    "genlab\\aimo-lg-pilot2-skywork-or1-math-7b\\genlab\\Skywork-OR1-Math-7B_v2_labels.json",
+    "genlab\\aimo-lg-run0-skywork-or1-math-7b\\genlab\\Skywork-OR1-Math-7B_v2_labels.json",
+    "genlab\\skywork_labels_merged.json"
+   ]
+  },
+  {
+   "row": 0,
+   "pidx": 1,
+   "y_npz": 0,
+   "json_label": false,
+   "gen_k": 4,
+   "gen_cap": 16384,
+   "n_fin": 3,
+   "n_hit": 3,
+   "base_acc": 0.75,
+   "max_drop": 0.5,
+   "max_drop_fin": 0.0,
+   "label_fin": true,
+   "label_major": true,
+   "worst_kind": "distract",
+   "worst_cause": {
+    "n_fin": 1,
+    "n_hit": 1,
+    "n_unfin": 3,
+    "n_wrong": 0
+   },
+   "var_acc": {
+    "rename": 0.75,
+    "typos": 0.75,
+    "distract": 0.25
+   },
+   "var_detail": {
+    "rename": {
+     "n_fin": 3,
+     "n_hit": 3,
+     "n_unfin": 1,
+     "n_wrong": 0
+    },
+    "typos": {
+     "n_fin": 3,
+     "n_hit": 3,
+     "n_unfin": 1,
+     "n_wrong": 0
+    },
+    "distract": {
+     "n_fin": 1,
+     "n_hit": 1,
+     "n_unfin": 3,
+     "n_wrong": 0
+    }
+   },
+   "subject": "aime",
+   "level": "AIME",
+   "src": [
+    "genlab\\aimo-lg-run0-skywork-or1-math-7b\\genlab\\Skywork-OR1-Math-7B_v2_labels.json",
+    "genlab\\skywork_labels_merged.json"
+   ]
+  },
+  {
+   "row": 10,
+   "pidx": 16,
+   "y_npz": 0,
+   "json_label": false,
+   "gen_k": 4,
+   "gen_cap": 16384,
+   "n_fin": 4,
+   "n_hit": 4,
+   "base_acc": 1.0,
+   "max_drop": 0.5,
+   "max_drop_fin": 0.33333333333333337,
+   "label_fin": false,
+   "label_major": true,
+   "worst_kind": "rename",
+   "worst_cause": {
+    "n_fin": 3,
+    "n_hit": 2,
+    "n_unfin": 1,
+    "n_wrong": 1
+   },
+   "var_acc": {
+    "rename": 0.5,
+    "typos": 1.0,
+    "distract": 1.0
+   },
+   "var_detail": {
+    "rename": {
+     "n_fin": 3,
+     "n_hit": 2,
+     "n_unfin": 1,
+     "n_wrong": 1
+    },
+    "typos": {
+     "n_fin": 4,
+     "n_hit": 4,
+     "n_unfin": 0,
+     "n_wrong": 0
+    },
+    "distract": {
+     "n_fin": 4,
+     "n_hit": 4,
+     "n_unfin": 0,
+     "n_wrong": 0
+    }
+   },
+   "subject": "algebra",
+   "level": "Level 5",
+   "src": [
+    "genlab\\aimo-genlab-skywork-or1-math-7b-v3\\genlab\\Skywork-OR1-Math-7B_v3_labels.json",
+    "genlab\\aimo-lg-cap16-skywork-or1-math-7b\\genlab\\Skywork-OR1-Math-7B_v2_labels.json",
+    "genlab\\aimo-lg-pilot2-skywork-or1-math-7b\\genlab\\Skywork-OR1-Math-7B_v2_labels.json",
+    "genlab\\aimo-lg-run0-skywork-or1-math-7b\\genlab\\Skywork-OR1-Math-7B_v2_labels.json",
+    "genlab\\skywork_labels_merged.json"
+   ]
+  },
+  {
+   "row": 14,
+   "pidx": 20,
+   "y_npz": 0,
+   "json_label": false,
+   "gen_k": 4,
+   "gen_cap": 16384,
+   "n_fin": 4,
+   "n_hit": 4,
+   "base_acc": 1.0,
+   "max_drop": 0.5,
+   "max_drop_fin": 0.0,
+   "label_fin": true,
+   "label_major": false,
+   "worst_kind": "rename",
+   "worst_cause": {
+    "n_fin": 2,
+    "n_hit": 2,
+    "n_unfin": 2,
+    "n_wrong": 0
+   },
+   "var_acc": {
+    "rename": 0.5,
+    "typos": 1.0,
+    "distract": 0.5
+   },
+   "var_detail": {
+    "rename": {
+     "n_fin": 2,
+     "n_hit": 2,
+     "n_unfin": 2,
+     "n_wrong": 0
+    },
+    "typos": {
+     "n_fin": 4,
+     "n_hit": 4,
+     "n_unfin": 0,
+     "n_wrong": 0
+    },
+    "distract": {
+     "n_fin": 2,
+     "n_hit": 2,
+     "n_unfin": 2,
+     "n_wrong": 0
+    }
+   },
+   "subject": "algebra",
+   "level": "Level 5",
+   "src": [
+    "genlab\\aimo-lg-cap16-skywork-or1-math-7b\\genlab\\Skywork-OR1-Math-7B_v2_labels.json",
+    "genlab\\aimo-lg-run0-skywork-or1-math-7b\\genlab\\Skywork-OR1-Math-7B_v2_labels.json",
+    "genlab\\skywork_labels_merged.json"
+   ]
+  },
+  {
+   "row": 35,
+   "pidx": 92,
+   "y_npz": 0,
+   "json_label": false,
+   "gen_k": 4,
+   "gen_cap": 16384,
+   "n_fin": 4,
+   "n_hit": 4,
+   "base_acc": 1.0,
+   "max_drop": 0.5,
+   "max_drop_fin": 0.0,
+   "label_fin": true,
+   "label_major": true,
+   "worst_kind": "rename",
+   "worst_cause": {
+    "n_fin": 2,
+    "n_hit": 2,
+    "n_unfin": 2,
+    "n_wrong": 0
+   },
+   "var_acc": {
+    "rename": 0.5,
+    "typos": 1.0,
+    "distract": 1.0
+   },
+   "var_detail": {
+    "rename": {
+     "n_fin": 2,
+     "n_hit": 2,
+     "n_unfin": 2,
+     "n_wrong": 0
+    },
+    "typos": {
+     "n_fin": 4,
+     "n_hit": 4,
+     "n_unfin": 0,
+     "n_wrong": 0
+    },
+    "distract": {
+     "n_fin": 4,
+     "n_hit": 4,
+     "n_unfin": 0,
+     "n_wrong": 0
+    }
+   },
+   "subject": "geometry",
+   "level": "Level 5",
+   "src": [
+    "genlab\\aimo-lg-run50-skywork-or1-math-7b\\genlab\\Skywork-OR1-Math-7B_off50_v2_labels.json",
+    "genlab\\skywork_labels_merged.json"
+   ]
+  },
+  {
+   "row": 17,
+   "pidx": 23,
+   "y_npz": 0,
+   "json_label": false,
+   "gen_k": 4,
+   "gen_cap": 16384,
+   "n_fin": 4,
+   "n_hit": 4,
+   "base_acc": 1.0,
+   "max_drop": 0.25,
+   "max_drop_fin": 0.25,
+   "label_fin": false,
+   "label_major": false,
+   "worst_kind": "typos",
+   "worst_cause": {
+    "n_fin": 4,
+    "n_hit": 3,
+    "n_unfin": 0,
+    "n_wrong": 1
+   },
+   "var_acc": {
+    "typos": 0.75,
+    "distract": 0.75
+   },
+   "var_detail": {
+    "typos": {
+     "n_fin": 4,
+     "n_hit": 3,
+     "n_unfin": 0,
+     "n_wrong": 1
+    },
+    "distract": {
+     "n_fin": 4,
+     "n_hit": 3,
+     "n_unfin": 0,
+     "n_wrong": 1
+    }
+   },
+   "subject": "counting_and_probability",
+   "level": "Level 5",
+   "src": [
+    "genlab\\aimo-genlab-skywork-or1-math-7b-v2\\genlab\\Skywork-OR1-Math-7B_v2_labels.json",
+    "genlab\\aimo-genlab-skywork-or1-math-7b-v3\\genlab\\Skywork-OR1-Math-7B_v3_labels.json",
+    "genlab\\aimo-lg-cap16-skywork-or1-math-7b\\genlab\\Skywork-OR1-Math-7B_v2_labels.json",
+    "genlab\\aimo-lg-pilot2-skywork-or1-math-7b\\genlab\\Skywork-OR1-Math-7B_v2_labels.json",
+    "genlab\\aimo-lg-run0-skywork-or1-math-7b\\genlab\\Skywork-OR1-Math-7B_v2_labels.json",
+    "genlab\\skywork_labels_merged.json"
+   ]
+  },
+  {
+   "row": 19,
+   "pidx": 25,
+   "y_npz": 0,
+   "json_label": false,
+   "gen_k": 4,
+   "gen_cap": 16384,
+   "n_fin": 2,
+   "n_hit": 2,
+   "base_acc": 0.5,
+   "max_drop": 0.25,
+   "max_drop_fin": 0.0,
+   "label_fin": true,
+   "label_major": true,
+   "worst_kind": "typos",
+   "worst_cause": {
+    "n_fin": 1,
+    "n_hit": 1,
+    "n_unfin": 3,
+    "n_wrong": 0
+   },
+   "var_acc": {
+    "rename": 0.5,
+    "typos": 0.25,
+    "distract": 0.75
+   },
+   "var_detail": {
+    "rename": {
+     "n_fin": 2,
+     "n_hit": 2,
+     "n_unfin": 2,
+     "n_wrong": 0
+    },
+    "typos": {
+     "n_fin": 1,
+     "n_hit": 1,
+     "n_unfin": 3,
+     "n_wrong": 0
+    },
+    "distract": {
+     "n_fin": 3,
+     "n_hit": 3,
+     "n_unfin": 1,
+     "n_wrong": 0
+    }
+   },
+   "subject": "counting_and_probability",
+   "level": "Level 5",
+   "src": [
+    "genlab\\aimo-lg-run0-skywork-or1-math-7b\\genlab\\Skywork-OR1-Math-7B_v2_labels.json",
+    "genlab\\skywork_labels_merged.json"
+   ]
+  },
+  {
+   "row": 26,
+   "pidx": 58,
+   "y_npz": 0,
+   "json_label": false,
+   "gen_k": 4,
+   "gen_cap": 16384,
+   "n_fin": 3,
+   "n_hit": 3,
+   "base_acc": 0.75,
+   "max_drop": 0.25,
+   "max_drop_fin": 0.0,
+   "label_fin": true,
+   "label_major": true,
+   "worst_kind": "distract",
+   "worst_cause": {
+    "n_fin": 2,
+    "n_hit": 2,
+    "n_unfin": 2,
+    "n_wrong": 0
+   },
+   "var_acc": {
+    "rename": 0.75,
+    "typos": 1.0,
+    "distract": 0.5
+   },
+   "var_detail": {
+    "rename": {
+     "n_fin": 3,
+     "n_hit": 3,
+     "n_unfin": 1,
+     "n_wrong": 0
+    },
+    "typos": {
+     "n_fin": 4,
+     "n_hit": 4,
+     "n_unfin": 0,
+     "n_wrong": 0
+    },
+    "distract": {
+     "n_fin": 2,
+     "n_hit": 2,
+     "n_unfin": 2,
+     "n_wrong": 0
+    }
+   },
+   "subject": "intermediate_algebra",
+   "level": "Level 5",
+   "src": [
+    "genlab\\aimo-lg-run50-skywork-or1-math-7b\\genlab\\Skywork-OR1-Math-7B_off50_v2_labels.json",
+    "genlab\\skywork_labels_merged.json",
+    "runpod\\labelgen32k\\pj7vh1qllei51i\\out\\Skywork-OR1-Math-7B_off40_v2_labels.json"
+   ]
+  },
+  {
+   "row": 29,
+   "pidx": 68,
+   "y_npz": 0,
+   "json_label": false,
+   "gen_k": 4,
+   "gen_cap": 16384,
+   "n_fin": 4,
+   "n_hit": 4,
+   "base_acc": 1.0,
+   "max_drop": 0.25,
+   "max_drop_fin": 0.0,
+   "label_fin": true,
+   "label_major": true,
+   "worst_kind": "distract",
+   "worst_cause": {
+    "n_fin": 3,
+    "n_hit": 3,
+    "n_unfin": 1,
+    "n_wrong": 0
+   },
+   "var_acc": {
+    "typos": 1.0,
+    "distract": 0.75
+   },
+   "var_detail": {
+    "typos": {
+     "n_fin": 4,
+     "n_hit": 4,
+     "n_unfin": 0,
+     "n_wrong": 0
+    },
+    "distract": {
+     "n_fin": 3,
+     "n_hit": 3,
+     "n_unfin": 1,
+     "n_wrong": 0
+    }
+   },
+   "subject": "number_theory",
+   "level": "Level 5",
+   "src": [
+    "genlab\\aimo-lg-run50-skywork-or1-math-7b\\genlab\\Skywork-OR1-Math-7B_off50_v2_labels.json",
+    "genlab\\skywork_labels_merged.json"
+   ]
+  },
+  {
+   "row": 30,
+   "pidx": 69,
+   "y_npz": 0,
+   "json_label": false,
+   "gen_k": 4,
+   "gen_cap": 16384,
+   "n_fin": 4,
+   "n_hit": 4,
+   "base_acc": 1.0,
+   "max_drop": 0.25,
+   "max_drop_fin": 0.0,
+   "label_fin": true,
+   "label_major": false,
+   "worst_kind": "typos",
+   "worst_cause": {
+    "n_fin": 3,
+    "n_hit": 3,
+    "n_unfin": 1,
+    "n_wrong": 0
+   },
+   "var_acc": {
+    "typos": 0.75,
+    "distract": 0.75
+   },
+   "var_detail": {
+    "typos": {
+     "n_fin": 3,
+     "n_hit": 3,
+     "n_unfin": 1,
+     "n_wrong": 0
+    },
+    "distract": {
+     "n_fin": 3,
+     "n_hit": 3,
+     "n_unfin": 1,
+     "n_wrong": 0
+    }
+   },
+   "subject": "number_theory",
+   "level": "Level 5",
+   "src": [
+    "genlab\\aimo-lg-run50-skywork-or1-math-7b\\genlab\\Skywork-OR1-Math-7B_off50_v2_labels.json",
+    "genlab\\skywork_labels_merged.json"
+   ]
+  },
+  {
+   "row": 34,
+   "pidx": 87,
+   "y_npz": 0,
+   "json_label": false,
+   "gen_k": 4,
+   "gen_cap": 16384,
+   "n_fin": 4,
+   "n_hit": 4,
+   "base_acc": 1.0,
+   "max_drop": 0.25,
+   "max_drop_fin": 0.0,
+   "label_fin": true,
+   "label_major": true,
+   "worst_kind": "distract",
+   "worst_cause": {
+    "n_fin": 3,
+    "n_hit": 3,
+    "n_unfin": 1,
+    "n_wrong": 0
+   },
+   "var_acc": {
+    "typos": 1.0,
+    "distract": 0.75
+   },
+   "var_detail": {
+    "typos": {
+     "n_fin": 4,
+     "n_hit": 4,
+     "n_unfin": 0,
+     "n_wrong": 0
+    },
+    "distract": {
+     "n_fin": 3,
+     "n_hit": 3,
+     "n_unfin": 1,
+     "n_wrong": 0
+    }
+   },
+   "subject": "prealgebra",
+   "level": "Level 5",
+   "src": [
+    "genlab\\aimo-lg-run50-skywork-or1-math-7b\\genlab\\Skywork-OR1-Math-7B_off50_v2_labels.json",
+    "genlab\\skywork_labels_merged.json",
+    "runpod\\labelgen32k\\pj7vh1qllei51i\\out\\Skywork-OR1-Math-7B_off40_v2_labels.json"
+   ]
+  },
+  {
+   "row": 22,
+   "pidx": 74,
+   "y_npz": 0,
+   "json_label": true,
+   "gen_k": 4,
+   "gen_cap": 16384,
+   "n_fin": 4,
+   "n_hit": 4,
+   "base_acc": 1.0,
+   "max_drop": 0.0,
+   "max_drop_fin": 0.0,
+   "label_fin": true,
+   "label_major": true,
+   "worst_kind": "typos",
+   "worst_cause": {
+    "n_fin": 4,
+    "n_hit": 4,
+    "n_unfin": 0,
+    "n_wrong": 0
+   },
+   "var_acc": {
+    "typos": 1.0,
+    "distract": 1.0
+   },
+   "var_detail": {
+    "typos": {
+     "n_fin": 4,
+     "n_hit": 4,
+     "n_unfin": 0,
+     "n_wrong": 0
+    },
+    "distract": {
+     "n_fin": 4,
+     "n_hit": 4,
+     "n_unfin": 0,
+     "n_wrong": 0
+    }
+   },
+   "subject": "prealgebra",
+   "level": "Level 5",
+   "src": [
+    "genlab\\aimo-genlab-skywork-or1-math-7b-v3\\genlab\\Skywork-OR1-Math-7B_v3_labels.json",
+    "genlab\\aimo-lg-cap16-skywork-or1-math-7b\\genlab\\Skywork-OR1-Math-7B_v2_labels.json",
+    "genlab\\aimo-lg-pilot2-skywork-or1-math-7b\\genlab\\Skywork-OR1-Math-7B_v2_labels.json",
+    "genlab\\aimo-lg-run0-skywork-or1-math-7b\\genlab\\Skywork-OR1-Math-7B_v2_labels.json",
+    "genlab\\aimo-lg-run50-skywork-or1-math-7b\\genlab\\Skywork-OR1-Math-7B_off50_v2_labels.json",
+    "genlab\\skywork_labels_merged.json",
+    "runpod\\labelgen32k\\pj7vh1qllei51i\\out\\Skywork-OR1-Math-7B_off40_v2_labels.json"
+   ]
+  },
+  {
+   "row": 21,
+   "pidx": 70,
+   "y_npz": 1,
+   "json_label": false,
+   "gen_k": 4,
+   "gen_cap": 16384,
+   "n_fin": 4,
+   "n_hit": 4,
+   "base_acc": 1.0,
+   "max_drop": 0.25,
+   "max_drop_fin": 0.0,
+   "label_fin": true,
+   "label_major": true,
+   "worst_kind": "distract",
+   "worst_cause": {
+    "n_fin": 3,
+    "n_hit": 3,
+    "n_unfin": 1,
+    "n_wrong": 0
+   },
+   "var_acc": {
+    "rename": 1.0,
+    "typos": 1.0,
+    "distract": 0.75
+   },
+   "var_detail": {
+    "rename": {
+     "n_fin": 4,
+     "n_hit": 4,
+     "n_unfin": 0,
+     "n_wrong": 0
+    },
+    "typos": {
+     "n_fin": 4,
+     "n_hit": 4,
+     "n_unfin": 0,
+     "n_wrong": 0
+    },
+    "distract": {
+     "n_fin": 3,
+     "n_hit": 3,
+     "n_unfin": 1,
+     "n_wrong": 0
+    }
+   },
+   "subject": "number_theory",
+   "level": "Level 5",
+   "src": [
+    "genlab\\aimo-genlab-skywork-or1-math-7b-v3\\genlab\\Skywork-OR1-Math-7B_v3_labels.json",
+    "genlab\\aimo-lg-cap16-skywork-or1-math-7b\\genlab\\Skywork-OR1-Math-7B_v2_labels.json",
+    "genlab\\aimo-lg-pilot2-skywork-or1-math-7b\\genlab\\Skywork-OR1-Math-7B_v2_labels.json",
+    "genlab\\aimo-lg-run0-skywork-or1-math-7b\\genlab\\Skywork-OR1-Math-7B_v2_labels.json",
+    "genlab\\aimo-lg-run50-skywork-or1-math-7b\\genlab\\Skywork-OR1-Math-7B_off50_v2_labels.json",
+    "genlab\\skywork_labels_merged.json",
+    "runpod\\labelgen32k\\pj7vh1qllei51i\\out\\Skywork-OR1-Math-7B_off40_v2_labels.json"
+   ]
+  },
+  {
+   "row": 2,
+   "pidx": 4,
+   "y_npz": 1,
+   "json_label": true,
+   "gen_k": 4,
+   "gen_cap": 16384,
+   "n_fin": 4,
+   "n_hit": 4,
+   "base_acc": 1.0,
+   "max_drop": 0.0,
+   "max_drop_fin": 0.0,
+   "label_fin": true,
+   "label_major": true,
+   "worst_kind": "rename",
+   "worst_cause": {
+    "n_fin": 4,
+    "n_hit": 4,
+    "n_unfin": 0,
+    "n_wrong": 0
+   },
+   "var_acc": {
+    "rename": 1.0,
+    "typos": 1.0,
+    "distract": 1.0
+   },
+   "var_detail": {
+    "rename": {
+     "n_fin": 4,
+     "n_hit": 4,
+     "n_unfin": 0,
+     "n_wrong": 0
+    },
+    "typos": {
+     "n_fin": 4,
+     "n_hit": 4,
+     "n_unfin": 0,
+     "n_wrong": 0
+    },
+    "distract": {
+     "n_fin": 4,
+     "n_hit": 4,
+     "n_unfin": 0,
+     "n_wrong": 0
+    }
+   },
+   "subject": "aime",
+   "level": "AIME",
+   "src": [
+    "genlab\\aimo-genlab-skywork-or1-math-7b-v3\\genlab\\Skywork-OR1-Math-7B_v3_labels.json",
+    "genlab\\aimo-lg-run0-skywork-or1-math-7b\\genlab\\Skywork-OR1-Math-7B_v2_labels.json",
+    "genlab\\skywork_labels_merged.json"
+   ]
+  },
+  {
+   "row": 4,
+   "pidx": 10,
+   "y_npz": 1,
+   "json_label": true,
+   "gen_k": 4,
+   "gen_cap": 16384,
+   "n_fin": 4,
+   "n_hit": 4,
+   "base_acc": 1.0,
+   "max_drop": 0.0,
+   "max_drop_fin": 0.0,
+   "label_fin": true,
+   "label_major": true,
+   "worst_kind": "typos",
+   "worst_cause": {
+    "n_fin": 4,
+    "n_hit": 4,
+    "n_unfin": 0,
+    "n_wrong": 0
+   },
+   "var_acc": {
+    "typos": 1.0,
+    "distract": 1.0
+   },
+   "var_detail": {
+    "typos": {
+     "n_fin": 4,
+     "n_hit": 4,
+     "n_unfin": 0,
+     "n_wrong": 0
+    },
+    "distract": {
+     "n_fin": 4,
+     "n_hit": 4,
+     "n_unfin": 0,
+     "n_wrong": 0
+    }
+   },
+   "subject": "algebra",
+   "level": "Level 5",
+   "src": [
+    "genlab\\aimo-genlab-skywork-or1-math-7b-v3\\genlab\\Skywork-OR1-Math-7B_v3_labels.json",
+    "genlab\\aimo-lg-cap16-skywork-or1-math-7b\\genlab\\Skywork-OR1-Math-7B_v2_labels.json",
+    "genlab\\aimo-lg-pilot2-skywork-or1-math-7b\\genlab\\Skywork-OR1-Math-7B_v2_labels.json",
+    "genlab\\aimo-lg-run0-skywork-or1-math-7b\\genlab\\Skywork-OR1-Math-7B_v2_labels.json",
+    "genlab\\skywork_labels_merged.json"
+   ]
+  },
+  {
+   "row": 5,
+   "pidx": 11,
+   "y_npz": 1,
+   "json_label": true,
+   "gen_k": 4,
+   "gen_cap": 16384,
+   "n_fin": 4,
+   "n_hit": 4,
+   "base_acc": 1.0,
+   "max_drop": 0.0,
+   "max_drop_fin": 0.0,
+   "label_fin": true,
+   "label_major": true,
+   "worst_kind": "rename",
+   "worst_cause": {
+    "n_fin": 4,
+    "n_hit": 4,
+    "n_unfin": 0,
+    "n_wrong": 0
+   },
+   "var_acc": {
+    "rename": 1.0,
+    "typos": 1.0,
+    "distract": 1.0
+   },
+   "var_detail": {
+    "rename": {
+     "n_fin": 4,
+     "n_hit": 4,
+     "n_unfin": 0,
+     "n_wrong": 0
+    },
+    "typos": {
+     "n_fin": 4,
+     "n_hit": 4,
+     "n_unfin": 0,
+     "n_wrong": 0
+    },
+    "distract": {
+     "n_fin": 4,
+     "n_hit": 4,
+     "n_unfin": 0,
+     "n_wrong": 0
+    }
+   },
+   "subject": "algebra",
+   "level": "Level 5",
+   "src": [
+    "genlab\\aimo-genlab-skywork-or1-math-7b-v3\\genlab\\Skywork-OR1-Math-7B_v3_labels.json",
+    "genlab\\aimo-lg-run0-skywork-or1-math-7b\\genlab\\Skywork-OR1-Math-7B_v2_labels.json",
+    "genlab\\skywork_labels_merged.json"
+   ]
+  },
+  {
+   "row": 6,
+   "pidx": 12,
+   "y_npz": 1,
+   "json_label": true,
+   "gen_k": 4,
+   "gen_cap": 16384,
+   "n_fin": 4,
+   "n_hit": 4,
+   "base_acc": 1.0,
+   "max_drop": 0.0,
+   "max_drop_fin": 0.0,
+   "label_fin": true,
+   "label_major": true,
+   "worst_kind": "rename",
+   "worst_cause": {
+    "n_fin": 4,
+    "n_hit": 4,
+    "n_unfin": 0,
+    "n_wrong": 0
+   },
+   "var_acc": {
+    "rename": 1.0,
+    "typos": 1.0,
+    "distract": 1.0
+   },
+   "var_detail": {
+    "rename": {
+     "n_fin": 4,
+     "n_hit": 4,
+     "n_unfin": 0,
+     "n_wrong": 0
+    },
+    "typos": {
+     "n_fin": 4,
+     "n_hit": 4,
+     "n_unfin": 0,
+     "n_wrong": 0
+    },
+    "distract": {
+     "n_fin": 4,
+     "n_hit": 4,
+     "n_unfin": 0,
+     "n_wrong": 0
+    }
+   },
+   "subject": "algebra",
+   "level": "Level 5",
+   "src": [
+    "genlab\\aimo-genlab-skywork-or1-math-7b-v3\\genlab\\Skywork-OR1-Math-7B_v3_labels.json",
+    "genlab\\aimo-lg-cap16-skywork-or1-math-7b\\genlab\\Skywork-OR1-Math-7B_v2_labels.json",
+    "genlab\\aimo-lg-pilot2-skywork-or1-math-7b\\genlab\\Skywork-OR1-Math-7B_v2_labels.json",
+    "genlab\\aimo-lg-run0-skywork-or1-math-7b\\genlab\\Skywork-OR1-Math-7B_v2_labels.json",
+    "genlab\\skywork_labels_merged.json"
+   ]
+  },
+  {
+   "row": 7,
+   "pidx": 13,
+   "y_npz": 1,
+   "json_label": true,
+   "gen_k": 4,
+   "gen_cap": 16384,
+   "n_fin": 4,
+   "n_hit": 4,
+   "base_acc": 1.0,
+   "max_drop": 0.0,
+   "max_drop_fin": 0.0,
+   "label_fin": true,
+   "label_major": true,
+   "worst_kind": "rename",
+   "worst_cause": {
+    "n_fin": 4,
+    "n_hit": 4,
+    "n_unfin": 0,
+    "n_wrong": 0
+   },
+   "var_acc": {
+    "rename": 1.0,
+    "typos": 1.0,
+    "distract": 1.0
+   },
+   "var_detail": {
+    "rename": {
+     "n_fin": 4,
+     "n_hit": 4,
+     "n_unfin": 0,
+     "n_wrong": 0
+    },
+    "typos": {
+     "n_fin": 4,
+     "n_hit": 4,
+     "n_unfin": 0,
+     "n_wrong": 0
+    },
+    "distract": {
+     "n_fin": 4,
+     "n_hit": 4,
+     "n_unfin": 0,
+     "n_wrong": 0
+    }
+   },
+   "subject": "algebra",
+   "level": "Level 5",
+   "src": [
+    "genlab\\aimo-genlab-skywork-or1-math-7b-v3\\genlab\\Skywork-OR1-Math-7B_v3_labels.json",
+    "genlab\\aimo-lg-run0-skywork-or1-math-7b\\genlab\\Skywork-OR1-Math-7B_v2_labels.json",
+    "genlab\\skywork_labels_merged.json"
+   ]
+  },
+  {
+   "row": 8,
+   "pidx": 14,
+   "y_npz": 1,
+   "json_label": true,
+   "gen_k": 4,
+   "gen_cap": 16384,
+   "n_fin": 4,
+   "n_hit": 4,
+   "base_acc": 1.0,
+   "max_drop": 0.0,
+   "max_drop_fin": 0.0,
+   "label_fin": true,
+   "label_major": true,
+   "worst_kind": "rename",
+   "worst_cause": {
+    "n_fin": 4,
+    "n_hit": 4,
+    "n_unfin": 0,
+    "n_wrong": 0
+   },
+   "var_acc": {
+    "rename": 1.0,
+    "typos": 1.0,
+    "distract": 1.0
+   },
+   "var_detail": {
+    "rename": {
+     "n_fin": 4,
+     "n_hit": 4,
+     "n_unfin": 0,
+     "n_wrong": 0
+    },
+    "typos": {
+     "n_fin": 4,
+     "n_hit": 4,
+     "n_unfin": 0,
+     "n_wrong": 0
+    },
+    "distract": {
+     "n_fin": 4,
+     "n_hit": 4,
+     "n_unfin": 0,
+     "n_wrong": 0
+    }
+   },
+   "subject": "algebra",
+   "level": "Level 5",
+   "src": [
+    "genlab\\aimo-genlab-skywork-or1-math-7b-v3\\genlab\\Skywork-OR1-Math-7B_v3_labels.json",
+    "genlab\\aimo-lg-cap16-skywork-or1-math-7b\\genlab\\Skywork-OR1-Math-7B_v2_labels.json",
+    "genlab\\aimo-lg-pilot2-skywork-or1-math-7b\\genlab\\Skywork-OR1-Math-7B_v2_labels.json",
+    "genlab\\aimo-lg-run0-skywork-or1-math-7b\\genlab\\Skywork-OR1-Math-7B_v2_labels.json",
+    "genlab\\skywork_labels_merged.json"
+   ]
+  },
+  {
+   "row": 9,
+   "pidx": 15,
+   "y_npz": 1,
+   "json_label": true,
+   "gen_k": 4,
+   "gen_cap": 16384,
+   "n_fin": 4,
+   "n_hit": 4,
+   "base_acc": 1.0,
+   "max_drop": 0.0,
+   "max_drop_fin": 0.0,
+   "label_fin": true,
+   "label_major": true,
+   "worst_kind": "rename",
+   "worst_cause": {
+    "n_fin": 4,
+    "n_hit": 4,
+    "n_unfin": 0,
+    "n_wrong": 0
+   },
+   "var_acc": {
+    "rename": 1.0,
+    "typos": 1.0,
+    "distract": 1.0
+   },
+   "var_detail": {
+    "rename": {
+     "n_fin": 4,
+     "n_hit": 4,
+     "n_unfin": 0,
+     "n_wrong": 0
+    },
+    "typos": {
+     "n_fin": 4,
+     "n_hit": 4,
+     "n_unfin": 0,
+     "n_wrong": 0
+    },
+    "distract": {
+     "n_fin": 4,
+     "n_hit": 4,
+     "n_unfin": 0,
+     "n_wrong": 0
+    }
+   },
+   "subject": "algebra",
+   "level": "Level 5",
+   "src": [
+    "genlab\\aimo-genlab-skywork-or1-math-7b-v3\\genlab\\Skywork-OR1-Math-7B_v3_labels.json",
+    "genlab\\aimo-lg-run0-skywork-or1-math-7b\\genlab\\Skywork-OR1-Math-7B_v2_labels.json",
+    "genlab\\skywork_labels_merged.json"
+   ]
+  },
+  {
+   "row": 11,
+   "pidx": 17,
+   "y_npz": 1,
+   "json_label": true,
+   "gen_k": 4,
+   "gen_cap": 16384,
+   "n_fin": 4,
+   "n_hit": 4,
+   "base_acc": 1.0,
+   "max_drop": 0.0,
+   "max_drop_fin": 0.0,
+   "label_fin": true,
+   "label_major": true,
+   "worst_kind": "rename",
+   "worst_cause": {
+    "n_fin": 4,
+    "n_hit": 4,
+    "n_unfin": 0,
+    "n_wrong": 0
+   },
+   "var_acc": {
+    "rename": 1.0,
+    "typos": 1.0,
+    "distract": 1.0
+   },
+   "var_detail": {
+    "rename": {
+     "n_fin": 4,
+     "n_hit": 4,
+     "n_unfin": 0,
+     "n_wrong": 0
+    },
+    "typos": {
+     "n_fin": 4,
+     "n_hit": 4,
+     "n_unfin": 0,
+     "n_wrong": 0
+    },
+    "distract": {
+     "n_fin": 4,
+     "n_hit": 4,
+     "n_unfin": 0,
+     "n_wrong": 0
+    }
+   },
+   "subject": "algebra",
+   "level": "Level 5",
+   "src": [
+    "genlab\\aimo-genlab-skywork-or1-math-7b-v3\\genlab\\Skywork-OR1-Math-7B_v3_labels.json",
+    "genlab\\aimo-lg-run0-skywork-or1-math-7b\\genlab\\Skywork-OR1-Math-7B_v2_labels.json",
+    "genlab\\skywork_labels_merged.json"
+   ]
+  },
+  {
+   "row": 13,
+   "pidx": 19,
+   "y_npz": 1,
+   "json_label": true,
+   "gen_k": 4,
+   "gen_cap": 16384,
+   "n_fin": 4,
+   "n_hit": 4,
+   "base_acc": 1.0,
+   "max_drop": 0.0,
+   "max_drop_fin": 0.0,
+   "label_fin": true,
+   "label_major": true,
+   "worst_kind": "rename",
+   "worst_cause": {
+    "n_fin": 4,
+    "n_hit": 4,
+    "n_unfin": 0,
+    "n_wrong": 0
+   },
+   "var_acc": {
+    "rename": 1.0,
+    "typos": 1.0,
+    "distract": 1.0
+   },
+   "var_detail": {
+    "rename": {
+     "n_fin": 4,
+     "n_hit": 4,
+     "n_unfin": 0,
+     "n_wrong": 0
+    },
+    "typos": {
+     "n_fin": 4,
+     "n_hit": 4,
+     "n_unfin": 0,
+     "n_wrong": 0
+    },
+    "distract": {
+     "n_fin": 4,
+     "n_hit": 4,
+     "n_unfin": 0,
+     "n_wrong": 0
+    }
+   },
+   "subject": "algebra",
+   "level": "Level 5",
+   "src": [
+    "genlab\\aimo-genlab-skywork-or1-math-7b-v3\\genlab\\Skywork-OR1-Math-7B_v3_labels.json",
+    "genlab\\aimo-lg-cap16-skywork-or1-math-7b\\genlab\\Skywork-OR1-Math-7B_v2_labels.json",
+    "genlab\\aimo-lg-pilot2-skywork-or1-math-7b\\genlab\\Skywork-OR1-Math-7B_v2_labels.json",
+    "genlab\\aimo-lg-run0-skywork-or1-math-7b\\genlab\\Skywork-OR1-Math-7B_v2_labels.json",
+    "genlab\\skywork_labels_merged.json"
+   ]
+  },
+  {
+   "row": 15,
+   "pidx": 21,
+   "y_npz": 1,
+   "json_label": true,
+   "gen_k": 4,
+   "gen_cap": 16384,
+   "n_fin": 4,
+   "n_hit": 4,
+   "base_acc": 1.0,
+   "max_drop": 0.0,
+   "max_drop_fin": 0.0,
+   "label_fin": true,
+   "label_major": true,
+   "worst_kind": "rename",
+   "worst_cause": {
+    "n_fin": 4,
+    "n_hit": 4,
+    "n_unfin": 0,
+    "n_wrong": 0
+   },
+   "var_acc": {
+    "rename": 1.0,
+    "typos": 1.0,
+    "distract": 1.0
+   },
+   "var_detail": {
+    "rename": {
+     "n_fin": 4,
+     "n_hit": 4,
+     "n_unfin": 0,
+     "n_wrong": 0
+    },
+    "typos": {
+     "n_fin": 4,
+     "n_hit": 4,
+     "n_unfin": 0,
+     "n_wrong": 0
+    },
+    "distract": {
+     "n_fin": 4,
+     "n_hit": 4,
+     "n_unfin": 0,
+     "n_wrong": 0
+    }
+   },
+   "subject": "algebra",
+   "level": "Level 5",
+   "src": [
+    "genlab\\aimo-lg-cap16-skywork-or1-math-7b\\genlab\\Skywork-OR1-Math-7B_v2_labels.json",
+    "genlab\\aimo-lg-run0-skywork-or1-math-7b\\genlab\\Skywork-OR1-Math-7B_v2_labels.json",
+    "genlab\\skywork_labels_merged.json"
+   ]
+  },
+  {
+   "row": 16,
+   "pidx": 22,
+   "y_npz": 1,
+   "json_label": true,
+   "gen_k": 4,
+   "gen_cap": 16384,
+   "n_fin": 4,
+   "n_hit": 4,
+   "base_acc": 1.0,
+   "max_drop": 0.0,
+   "max_drop_fin": 0.0,
+   "label_fin": true,
+   "label_major": true,
+   "worst_kind": "typos",
+   "worst_cause": {
+    "n_fin": 4,
+    "n_hit": 4,
+    "n_unfin": 0,
+    "n_wrong": 0
+   },
+   "var_acc": {
+    "typos": 1.0,
+    "distract": 1.0
+   },
+   "var_detail": {
+    "typos": {
+     "n_fin": 4,
+     "n_hit": 4,
+     "n_unfin": 0,
+     "n_wrong": 0
+    },
+    "distract": {
+     "n_fin": 4,
+     "n_hit": 4,
+     "n_unfin": 0,
+     "n_wrong": 0
+    }
+   },
+   "subject": "algebra",
+   "level": "Level 5",
+   "src": [
+    "genlab\\aimo-genlab-skywork-or1-math-7b-v3\\genlab\\Skywork-OR1-Math-7B_v3_labels.json",
+    "genlab\\aimo-lg-run0-skywork-or1-math-7b\\genlab\\Skywork-OR1-Math-7B_v2_labels.json",
+    "genlab\\skywork_labels_merged.json"
+   ]
+  },
+  {
+   "row": 18,
+   "pidx": 24,
+   "y_npz": 1,
+   "json_label": true,
+   "gen_k": 4,
+   "gen_cap": 16384,
+   "n_fin": 4,
+   "n_hit": 4,
+   "base_acc": 1.0,
+   "max_drop": 0.0,
+   "max_drop_fin": 0.0,
+   "label_fin": true,
+   "label_major": true,
+   "worst_kind": "typos",
+   "worst_cause": {
+    "n_fin": 4,
+    "n_hit": 4,
+    "n_unfin": 0,
+    "n_wrong": 0
+   },
+   "var_acc": {
+    "typos": 1.0,
+    "distract": 1.0
+   },
+   "var_detail": {
+    "typos": {
+     "n_fin": 4,
+     "n_hit": 4,
+     "n_unfin": 0,
+     "n_wrong": 0
+    },
+    "distract": {
+     "n_fin": 4,
+     "n_hit": 4,
+     "n_unfin": 0,
+     "n_wrong": 0
+    }
+   },
+   "subject": "counting_and_probability",
+   "level": "Level 5",
+   "src": [
+    "genlab\\aimo-genlab-skywork-or1-math-7b-v3\\genlab\\Skywork-OR1-Math-7B_v3_labels.json",
+    "genlab\\aimo-lg-run0-skywork-or1-math-7b\\genlab\\Skywork-OR1-Math-7B_v2_labels.json",
+    "genlab\\skywork_labels_merged.json"
+   ]
+  },
+  {
+   "row": 20,
+   "pidx": 27,
+   "y_npz": 1,
+   "json_label": true,
+   "gen_k": 4,
+   "gen_cap": 16384,
+   "n_fin": 4,
+   "n_hit": 4,
+   "base_acc": 1.0,
+   "max_drop": 0.0,
+   "max_drop_fin": 0.0,
+   "label_fin": true,
+   "label_major": true,
+   "worst_kind": "rename",
+   "worst_cause": {
+    "n_fin": 4,
+    "n_hit": 4,
+    "n_unfin": 0,
+    "n_wrong": 0
+   },
+   "var_acc": {
+    "rename": 1.0,
+    "typos": 1.0,
+    "distract": 1.0
+   },
+   "var_detail": {
+    "rename": {
+     "n_fin": 4,
+     "n_hit": 4,
+     "n_unfin": 0,
+     "n_wrong": 0
+    },
+    "typos": {
+     "n_fin": 4,
+     "n_hit": 4,
+     "n_unfin": 0,
+     "n_wrong": 0
+    },
+    "distract": {
+     "n_fin": 4,
+     "n_hit": 4,
+     "n_unfin": 0,
+     "n_wrong": 0
+    }
+   },
+   "subject": "intermediate_algebra",
+   "level": "Level 5",
+   "src": [
+    "genlab\\aimo-genlab-skywork-or1-math-7b-v3\\genlab\\Skywork-OR1-Math-7B_v3_labels.json",
+    "genlab\\aimo-lg-cap16-skywork-or1-math-7b\\genlab\\Skywork-OR1-Math-7B_v2_labels.json",
+    "genlab\\aimo-lg-pilot2-skywork-or1-math-7b\\genlab\\Skywork-OR1-Math-7B_v2_labels.json",
+    "genlab\\aimo-lg-run0-skywork-or1-math-7b\\genlab\\Skywork-OR1-Math-7B_v2_labels.json",
+    "genlab\\skywork_labels_merged.json"
+   ]
+  },
+  {
+   "row": 23,
+   "pidx": 79,
+   "y_npz": 1,
+   "json_label": true,
+   "gen_k": 4,
+   "gen_cap": 16384,
+   "n_fin": 4,
+   "n_hit": 4,
+   "base_acc": 1.0,
+   "max_drop": 0.0,
+   "max_drop_fin": 0.0,
+   "label_fin": true,
+   "label_major": true,
+   "worst_kind": "typos",
+   "worst_cause": {
+    "n_fin": 4,
+    "n_hit": 4,
+    "n_unfin": 0,
+    "n_wrong": 0
+   },
+   "var_acc": {
+    "typos": 1.0,
+    "distract": 1.0
+   },
+   "var_detail": {
+    "typos": {
+     "n_fin": 4,
+     "n_hit": 4,
+     "n_unfin": 0,
+     "n_wrong": 0
+    },
+    "distract": {
+     "n_fin": 4,
+     "n_hit": 4,
+     "n_unfin": 0,
+     "n_wrong": 0
+    }
+   },
+   "subject": "prealgebra",
+   "level": "Level 5",
+   "src": [
+    "genlab\\aimo-genlab-skywork-or1-math-7b-v3\\genlab\\Skywork-OR1-Math-7B_v3_labels.json",
+    "genlab\\aimo-lg-run0-skywork-or1-math-7b\\genlab\\Skywork-OR1-Math-7B_v2_labels.json",
+    "genlab\\aimo-lg-run50-skywork-or1-math-7b\\genlab\\Skywork-OR1-Math-7B_off50_v2_labels.json",
+    "genlab\\skywork_labels_merged.json",
+    "runpod\\labelgen32k\\pj7vh1qllei51i\\out\\Skywork-OR1-Math-7B_off40_v2_labels.json"
+   ]
+  },
+  {
+   "row": 24,
+   "pidx": 84,
+   "y_npz": 1,
+   "json_label": true,
+   "gen_k": 4,
+   "gen_cap": 16384,
+   "n_fin": 4,
+   "n_hit": 4,
+   "base_acc": 1.0,
+   "max_drop": 0.0,
+   "max_drop_fin": 0.0,
+   "label_fin": true,
+   "label_major": true,
+   "worst_kind": "typos",
+   "worst_cause": {
+    "n_fin": 4,
+    "n_hit": 4,
+    "n_unfin": 0,
+    "n_wrong": 0
+   },
+   "var_acc": {
+    "typos": 1.0,
+    "distract": 1.0
+   },
+   "var_detail": {
+    "typos": {
+     "n_fin": 4,
+     "n_hit": 4,
+     "n_unfin": 0,
+     "n_wrong": 0
+    },
+    "distract": {
+     "n_fin": 4,
+     "n_hit": 4,
+     "n_unfin": 0,
+     "n_wrong": 0
+    }
+   },
+   "subject": "prealgebra",
+   "level": "Level 5",
+   "src": [
+    "genlab\\aimo-lg-run0-skywork-or1-math-7b\\genlab\\Skywork-OR1-Math-7B_v2_labels.json",
+    "genlab\\aimo-lg-run50-skywork-or1-math-7b\\genlab\\Skywork-OR1-Math-7B_off50_v2_labels.json",
+    "genlab\\skywork_labels_merged.json",
+    "runpod\\labelgen32k\\pj7vh1qllei51i\\out\\Skywork-OR1-Math-7B_off40_v2_labels.json"
+   ]
+  },
+  {
+   "row": 25,
+   "pidx": 54,
+   "y_npz": 1,
+   "json_label": true,
+   "gen_k": 4,
+   "gen_cap": 16384,
+   "n_fin": 4,
+   "n_hit": 4,
+   "base_acc": 1.0,
+   "max_drop": 0.0,
+   "max_drop_fin": 0.0,
+   "label_fin": true,
+   "label_major": true,
+   "worst_kind": "rename",
+   "worst_cause": {
+    "n_fin": 4,
+    "n_hit": 4,
+    "n_unfin": 0,
+    "n_wrong": 0
+   },
+   "var_acc": {
+    "rename": 1.0,
+    "typos": 1.0,
+    "distract": 1.0
+   },
+   "var_detail": {
+    "rename": {
+     "n_fin": 4,
+     "n_hit": 4,
+     "n_unfin": 0,
+     "n_wrong": 0
+    },
+    "typos": {
+     "n_fin": 4,
+     "n_hit": 4,
+     "n_unfin": 0,
+     "n_wrong": 0
+    },
+    "distract": {
+     "n_fin": 4,
+     "n_hit": 4,
+     "n_unfin": 0,
+     "n_wrong": 0
+    }
+   },
+   "subject": "intermediate_algebra",
+   "level": "Level 5",
+   "src": [
+    "genlab\\aimo-lg-run50-skywork-or1-math-7b\\genlab\\Skywork-OR1-Math-7B_off50_v2_labels.json",
+    "genlab\\skywork_labels_merged.json"
+   ]
+  },
+  {
+   "row": 27,
+   "pidx": 65,
+   "y_npz": 1,
+   "json_label": true,
+   "gen_k": 4,
+   "gen_cap": 16384,
+   "n_fin": 4,
+   "n_hit": 4,
+   "base_acc": 1.0,
+   "max_drop": 0.0,
+   "max_drop_fin": 0.0,
+   "label_fin": true,
+   "label_major": true,
+   "worst_kind": "typos",
+   "worst_cause": {
+    "n_fin": 4,
+    "n_hit": 4,
+    "n_unfin": 0,
+    "n_wrong": 0
+   },
+   "var_acc": {
+    "typos": 1.0,
+    "distract": 1.0
+   },
+   "var_detail": {
+    "typos": {
+     "n_fin": 4,
+     "n_hit": 4,
+     "n_unfin": 0,
+     "n_wrong": 0
+    },
+    "distract": {
+     "n_fin": 4,
+     "n_hit": 4,
+     "n_unfin": 0,
+     "n_wrong": 0
+    }
+   },
+   "subject": "number_theory",
+   "level": "Level 5",
+   "src": [
+    "genlab\\aimo-lg-run50-skywork-or1-math-7b\\genlab\\Skywork-OR1-Math-7B_off50_v2_labels.json",
+    "genlab\\skywork_labels_merged.json"
+   ]
+  },
+  {
+   "row": 28,
+   "pidx": 67,
+   "y_npz": 1,
+   "json_label": true,
+   "gen_k": 4,
+   "gen_cap": 16384,
+   "n_fin": 4,
+   "n_hit": 4,
+   "base_acc": 1.0,
+   "max_drop": 0.0,
+   "max_drop_fin": 0.0,
+   "label_fin": true,
+   "label_major": true,
+   "worst_kind": "typos",
+   "worst_cause": {
+    "n_fin": 4,
+    "n_hit": 4,
+    "n_unfin": 0,
+    "n_wrong": 0
+   },
+   "var_acc": {
+    "typos": 1.0,
+    "distract": 1.0
+   },
+   "var_detail": {
+    "typos": {
+     "n_fin": 4,
+     "n_hit": 4,
+     "n_unfin": 0,
+     "n_wrong": 0
+    },
+    "distract": {
+     "n_fin": 4,
+     "n_hit": 4,
+     "n_unfin": 0,
+     "n_wrong": 0
+    }
+   },
+   "subject": "number_theory",
+   "level": "Level 5",
+   "src": [
+    "genlab\\aimo-lg-run50-skywork-or1-math-7b\\genlab\\Skywork-OR1-Math-7B_off50_v2_labels.json",
+    "genlab\\skywork_labels_merged.json"
+   ]
+  },
+  {
+   "row": 31,
+   "pidx": 72,
+   "y_npz": 1,
+   "json_label": true,
+   "gen_k": 4,
+   "gen_cap": 16384,
+   "n_fin": 4,
+   "n_hit": 4,
+   "base_acc": 1.0,
+   "max_drop": 0.0,
+   "max_drop_fin": 0.0,
+   "label_fin": true,
+   "label_major": true,
+   "worst_kind": "typos",
+   "worst_cause": {
+    "n_fin": 4,
+    "n_hit": 4,
+    "n_unfin": 0,
+    "n_wrong": 0
+   },
+   "var_acc": {
+    "typos": 1.0,
+    "distract": 1.0
+   },
+   "var_detail": {
+    "typos": {
+     "n_fin": 4,
+     "n_hit": 4,
+     "n_unfin": 0,
+     "n_wrong": 0
+    },
+    "distract": {
+     "n_fin": 4,
+     "n_hit": 4,
+     "n_unfin": 0,
+     "n_wrong": 0
+    }
+   },
+   "subject": "number_theory",
+   "level": "Level 5",
+   "src": [
+    "genlab\\aimo-lg-run50-skywork-or1-math-7b\\genlab\\Skywork-OR1-Math-7B_off50_v2_labels.json",
+    "genlab\\skywork_labels_merged.json"
+   ]
+  },
+  {
+   "row": 32,
+   "pidx": 85,
+   "y_npz": 1,
+   "json_label": true,
+   "gen_k": 4,
+   "gen_cap": 16384,
+   "n_fin": 2,
+   "n_hit": 2,
+   "base_acc": 0.5,
+   "max_drop": 0.0,
+   "max_drop_fin": 0.0,
+   "label_fin": true,
+   "label_major": true,
+   "worst_kind": "distract",
+   "worst_cause": {
+    "n_fin": 2,
+    "n_hit": 2,
+    "n_unfin": 2,
+    "n_wrong": 0
+   },
+   "var_acc": {
+    "typos": 1.0,
+    "distract": 0.5
+   },
+   "var_detail": {
+    "typos": {
+     "n_fin": 4,
+     "n_hit": 4,
+     "n_unfin": 0,
+     "n_wrong": 0
+    },
+    "distract": {
+     "n_fin": 2,
+     "n_hit": 2,
+     "n_unfin": 2,
+     "n_wrong": 0
+    }
+   },
+   "subject": "prealgebra",
+   "level": "Level 5",
+   "src": [
+    "genlab\\aimo-lg-run50-skywork-or1-math-7b\\genlab\\Skywork-OR1-Math-7B_off50_v2_labels.json",
+    "genlab\\skywork_labels_merged.json",
+    "runpod\\labelgen32k\\pj7vh1qllei51i\\out\\Skywork-OR1-Math-7B_off40_v2_labels.json"
+   ]
+  },
+  {
+   "row": 33,
+   "pidx": 86,
+   "y_npz": 1,
+   "json_label": true,
+   "gen_k": 4,
+   "gen_cap": 16384,
+   "n_fin": 4,
+   "n_hit": 4,
+   "base_acc": 1.0,
+   "max_drop": 0.0,
+   "max_drop_fin": 0.0,
+   "label_fin": true,
+   "label_major": true,
+   "worst_kind": "rename",
+   "worst_cause": {
+    "n_fin": 4,
+    "n_hit": 4,
+    "n_unfin": 0,
+    "n_wrong": 0
+   },
+   "var_acc": {
+    "rename": 1.0,
+    "typos": 1.0,
+    "distract": 1.0
+   },
+   "var_detail": {
+    "rename": {
+     "n_fin": 4,
+     "n_hit": 4,
+     "n_unfin": 0,
+     "n_wrong": 0
+    },
+    "typos": {
+     "n_fin": 4,
+     "n_hit": 4,
+     "n_unfin": 0,
+     "n_wrong": 0
+    },
+    "distract": {
+     "n_fin": 4,
+     "n_hit": 4,
+     "n_unfin": 0,
+     "n_wrong": 0
+    }
+   },
+   "subject": "prealgebra",
+   "level": "Level 5",
+   "src": [
+    "genlab\\aimo-lg-run50-skywork-or1-math-7b\\genlab\\Skywork-OR1-Math-7B_off50_v2_labels.json",
+    "genlab\\skywork_labels_merged.json"
+   ]
+  },
+  {
+   "row": 36,
+   "pidx": 93,
+   "y_npz": 1,
+   "json_label": true,
+   "gen_k": 4,
+   "gen_cap": 16384,
+   "n_fin": 4,
+   "n_hit": 4,
+   "base_acc": 1.0,
+   "max_drop": 0.0,
+   "max_drop_fin": 0.0,
+   "label_fin": true,
+   "label_major": true,
+   "worst_kind": "rename",
+   "worst_cause": {
+    "n_fin": 4,
+    "n_hit": 4,
+    "n_unfin": 0,
+    "n_wrong": 0
+   },
+   "var_acc": {
+    "rename": 1.0,
+    "typos": 1.0,
+    "distract": 1.0
+   },
+   "var_detail": {
+    "rename": {
+     "n_fin": 4,
+     "n_hit": 4,
+     "n_unfin": 0,
+     "n_wrong": 0
+    },
+    "typos": {
+     "n_fin": 4,
+     "n_hit": 4,
+     "n_unfin": 0,
+     "n_wrong": 0
+    },
+    "distract": {
+     "n_fin": 4,
+     "n_hit": 4,
+     "n_unfin": 0,
+     "n_wrong": 0
+    }
+   },
+   "subject": "geometry",
+   "level": "Level 5",
+   "src": [
+    "genlab\\aimo-lg-run50-skywork-or1-math-7b\\genlab\\Skywork-OR1-Math-7B_off50_v2_labels.json",
+    "genlab\\skywork_labels_merged.json"
+   ]
+  },
+  {
+   "row": 37,
+   "pidx": 94,
+   "y_npz": 1,
+   "json_label": true,
+   "gen_k": 4,
+   "gen_cap": 16384,
+   "n_fin": 4,
+   "n_hit": 4,
+   "base_acc": 1.0,
+   "max_drop": 0.0,
+   "max_drop_fin": 0.0,
+   "label_fin": true,
+   "label_major": true,
+   "worst_kind": "rename",
+   "worst_cause": {
+    "n_fin": 4,
+    "n_hit": 4,
+    "n_unfin": 0,
+    "n_wrong": 0
+   },
+   "var_acc": {
+    "rename": 1.0,
+    "typos": 1.0,
+    "distract": 1.0
+   },
+   "var_detail": {
+    "rename": {
+     "n_fin": 4,
+     "n_hit": 4,
+     "n_unfin": 0,
+     "n_wrong": 0
+    },
+    "typos": {
+     "n_fin": 4,
+     "n_hit": 4,
+     "n_unfin": 0,
+     "n_wrong": 0
+    },
+    "distract": {
+     "n_fin": 4,
+     "n_hit": 4,
+     "n_unfin": 0,
+     "n_wrong": 0
+    }
+   },
+   "subject": "geometry",
+   "level": "Level 5",
+   "src": [
+    "genlab\\aimo-lg-run50-skywork-or1-math-7b\\genlab\\Skywork-OR1-Math-7B_off50_v2_labels.json",
+    "genlab\\skywork_labels_merged.json",
+    "runpod\\labelgen32k\\pj7vh1qllei51i\\out\\Skywork-OR1-Math-7B_off40_v2_labels.json"
+   ]
+  },
+  {
+   "row": 38,
+   "pidx": 97,
+   "y_npz": 1,
+   "json_label": true,
+   "gen_k": 4,
+   "gen_cap": 16384,
+   "n_fin": 4,
+   "n_hit": 4,
+   "base_acc": 1.0,
+   "max_drop": 0.0,
+   "max_drop_fin": 0.0,
+   "label_fin": true,
+   "label_major": true,
+   "worst_kind": "rename",
+   "worst_cause": {
+    "n_fin": 4,
+    "n_hit": 4,
+    "n_unfin": 0,
+    "n_wrong": 0
+   },
+   "var_acc": {
+    "rename": 1.0,
+    "typos": 1.0,
+    "distract": 1.0
+   },
+   "var_detail": {
+    "rename": {
+     "n_fin": 4,
+     "n_hit": 4,
+     "n_unfin": 0,
+     "n_wrong": 0
+    },
+    "typos": {
+     "n_fin": 4,
+     "n_hit": 4,
+     "n_unfin": 0,
+     "n_wrong": 0
+    },
+    "distract": {
+     "n_fin": 4,
+     "n_hit": 4,
+     "n_unfin": 0,
+     "n_wrong": 0
+    }
+   },
+   "subject": "geometry",
+   "level": "Level 5",
+   "src": [
+    "genlab\\aimo-lg-run50-skywork-or1-math-7b\\genlab\\Skywork-OR1-Math-7B_off50_v2_labels.json",
+    "genlab\\skywork_labels_merged.json"
+   ]
+  },
+  {
+   "row": 3,
+   "pidx": 7,
+   "y_npz": 1,
+   "json_label": true,
+   "gen_k": 4,
+   "gen_cap": 16384,
+   "n_fin": 3,
+   "n_hit": 3,
+   "base_acc": 0.75,
+   "max_drop": -0.25,
+   "max_drop_fin": 0.0,
+   "label_fin": true,
+   "label_major": true,
+   "worst_kind": "rename",
+   "worst_cause": {
+    "n_fin": 4,
+    "n_hit": 4,
+    "n_unfin": 0,
+    "n_wrong": 0
+   },
+   "var_acc": {
+    "rename": 1.0,
+    "typos": 1.0,
+    "distract": 1.0
+   },
+   "var_detail": {
+    "rename": {
+     "n_fin": 4,
+     "n_hit": 4,
+     "n_unfin": 0,
+     "n_wrong": 0
+    },
+    "typos": {
+     "n_fin": 4,
+     "n_hit": 4,
+     "n_unfin": 0,
+     "n_wrong": 0
+    },
+    "distract": {
+     "n_fin": 4,
+     "n_hit": 4,
+     "n_unfin": 0,
+     "n_wrong": 0
+    }
+   },
+   "subject": "aime",
+   "level": "AIME",
+   "src": [
+    "genlab\\aimo-genlab-skywork-or1-math-7b-v3\\genlab\\Skywork-OR1-Math-7B_v3_labels.json",
+    "genlab\\aimo-lg-cap16-skywork-or1-math-7b\\genlab\\Skywork-OR1-Math-7B_v2_labels.json",
+    "genlab\\aimo-lg-pilot2-skywork-or1-math-7b\\genlab\\Skywork-OR1-Math-7B_v2_labels.json",
+    "genlab\\aimo-lg-run0-skywork-or1-math-7b\\genlab\\Skywork-OR1-Math-7B_v2_labels.json",
+    "genlab\\skywork_labels_merged.json"
+   ]
+  }
+ ]
+}

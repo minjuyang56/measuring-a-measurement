@@ -1,0 +1,36 @@
+RunPod 재고 전수 조회 (키 출처 프로세스 환경변수 · 길이 50 · 값은 찍지 않는다)
+================================================================================================
+N=60 실험 작업 시간 추정 **2.39h** (실측 단가에서 유도)
+
+데이터센터 **53개**: AP-IN-1, AP-IN-2, AP-IN-3, AP-JP-1, CA-MTL-1, CA-MTL-2, CA-MTL-3, CA-MTL-4, EU-CZ-1, EU-DK-1, EU-FR-1, EU-NL-1, EU-RO-1, EU-SE-1, EU-SE-2, EUR-IS-1, EUR-IS-2, EUR-IS-3, EUR-IS-4, EUR-IS-5, EUR-NO-1, EUR-NO-2, OC-AU-1, SEA-SG-1, US-CA-1, US-CA-2, US-CO-1, US-DE-1, US-GA-1, US-GA-2, US-IL-1, US-KS-1, US-KS-2, US-KS-3, US-MD-1, US-MO-1, US-MO-2, US-NC-1, US-NC-2, US-NC-3, US-NE-1, US-OR-1, US-OR-2, US-PA-1, US-TX-1, US-TX-2, US-TX-3, US-TX-4, US-TX-5, US-TX-6, US-TX-7, US-WA-1, US-WA-2
+
+## GPU 타입별 재고 (lowestPrice.stockStatus)
+
+GPU                            메모리     secure$/h  comm$/h    재고           N=60 비용(싼쪽)
+------------------------------------------------------------------------------------------------
+상세 조회 실패(QueryError) — get_gpu 로 폴백
+RTX A4000                      16GB    0.250      0.170      None         $0.41
+A100 SXM 40GB                  40GB    -          1.000      None         $2.39
+A40                            48GB    0.590      0.350      None         $0.84
+L40S                           48GB    1.090      0.790      None         $1.89
+RTX 6000 Ada                   48GB    1.090      0.740      None         $1.77
+RTX A6000                      48GB    0.690      0.330      None         $0.79
+A100 PCIe                      80GB    2.090      1.190      None         $2.84
+A100 SXM                       80GB    2.190      1.390      None         $3.32
+H100 SXM                       80GB    4.390      2.690      None         $6.42
+H100 PCIe                      80GB    2.890      1.990      None         $4.75
+H100 NVL                       94GB    3.190      2.590      None         $6.18
+
+재고 상태가 보고된 GPU: **0개** / 조회 11개
+
+## DC 별 가용성 (조회 기반 · 실제 생성은 하지 않는다)
+
+  DC 별 조회 미지원/실패: QueryError Variable "$dc" is never used.
+
+## 템플릿·볼륨의 리전 제한
+
+  현재 파드 0개
+  이 런처는 `volume_in_gb=0` 으로 **영구 볼륨을 쓰지 않는다** -> 볼륨 리전 제약 없음
+  템플릿도 쓰지 않고 `image_name` 을 직접 넘긴다 -> 템플릿 리전 제약 없음
+  다만 `allowed_cuda_versions=['12.9', '13.0']` 로 **호스트를 거르고 있다** — 이게 후보를 줄인다.
+  (근거: #LG-RP 에서 cu130 torch 가 CUDA 12.8 호스트에서 죽어 호스트를 고르게 했다)

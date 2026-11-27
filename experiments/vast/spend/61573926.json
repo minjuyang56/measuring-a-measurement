@@ -1,0 +1,11 @@
+{
+ "instance_id": 61573926,
+ "when": "2026-11-20T13:17:11",
+ "gpu": "A100 PCIE",
+ "price": 0.8688888888888889,
+ "worst_usd": 3.4755555555555557,
+ "hours": 0.0414,
+ "cost_usd": 0.036,
+ "job": "labelgen32k",
+ "note": "이미지 결함으로 수동 종료 — VAST_IMAGE 기본값 vastai/base-image 가 SSH 키 주입을 깨 생성 0"
+}

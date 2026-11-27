@@ -1,0 +1,32 @@
+E0 — AAAI M1~M5 재료 조립 검사
+==============================================================================
+
+[A] 시험지 A = 주최측 라벨 33문제
+  Skywork-OR1-Math-7B          org33=n33[X] official=n33[h14,h21,h28,h7]+y+words official_v2=n33[h14,h21,h28,h7]+y+words
+  Olmo-3-7B-Think              org33=n33[X] official=n33[h16,h24,h32,h8]+y+words official_v2=없음
+  DeepSeek-R1-0528-Qwen3-8B    org33=n33[X] official=n33[h18,h27,h36,h9]+y+words official_v2=없음
+  ** 주최측 라벨 로드 실패: KeyError 1
+
+[B] M1 연속 타깃 — 라벨 JSON 의 max_drop ↔ 학습 npz 행 붙이기
+  라벨 JSON 색인: (모델,문제) 236쌍
+  Skywork-OR1-Math-7B          n=30 · 라벨매칭 30/30 · max_drop 30개 · 출처 ['Skywork-OR1-Math-7B_off50_v2_labels.json', 'Skywork-OR1-Math-7B_v2_labels.json', 'Skywork-OR1-Math-7B_v3_labels.json']
+      max_drop 값 7종: [-0.5, -0.25, 0.0, 0.25, 0.5, 0.75, 1.0]
+  Olmo-3-7B-Think              n=31 · 라벨매칭 31/31 · max_drop 31개 · 출처 ['Olmo-3-7B-Think_off40_v2_labels.json', 'Olmo-3-7B-Think_v2_labels.json', 'Olmo-3-7B-Think_v3_labels.json']
+      max_drop 값 8종: [-0.25, -0.125, 0.0, 0.125, 0.25, 0.375, 0.5, 0.75]
+  DeepSeek-R1-0528-Qwen3-8B    n=32 · 라벨매칭 32/32 · max_drop 32개 · 출처 ['DeepSeek-R1-0528-Qwen3-8B_off40_v2_labels.json', 'DeepSeek-R1-0528-Qwen3-8B_off80_v2_labels.json', 'DeepSeek-R1-0528-Qwen3-8B_v3_labels.json']
+      max_drop 값 7종: [-0.25, -0.125, 0.0, 0.125, 0.25, 0.375, 0.75]
+
+[C] M3 길이 변수 (words)
+  Skywork-OR1-Math-7B          gen2048        words n=30 중앙 40 [14, 206]
+  Skywork-OR1-Math-7B          official       words n=33 중앙 59 [16, 218]
+  Skywork-OR1-Math-7B          official_v2    words n=33 중앙 59 [16, 218]
+  Skywork-OR1-Math-7B          org33          words **없음** (키: X,layer,n_sol_used,n_tok,pidx,problems)
+  Olmo-3-7B-Think              gen2048        words n=31 중앙 46 [14, 206]
+  Olmo-3-7B-Think              official       words n=33 중앙 59 [16, 218]
+  Olmo-3-7B-Think              org33          words **없음** (키: X,layer,n_sol_used,n_tok,pidx,problems)
+  DeepSeek-R1-0528-Qwen3-8B    gen2048        words n=21 중앙 46 [13, 206]
+  DeepSeek-R1-0528-Qwen3-8B    gen2048_supp   words n=32 중앙 37 [13, 206]
+  DeepSeek-R1-0528-Qwen3-8B    official       words n=33 중앙 59 [16, 218]
+  DeepSeek-R1-0528-Qwen3-8B    org33          words **없음** (키: X,layer,n_sol_used,n_tok,pidx,problems)
+
+[D] 누출 점검 — 학습(자체 라벨) ∩ 시험지 A(주최측 33)

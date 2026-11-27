@@ -1,0 +1,105 @@
+{
+ "kinds": {
+  "wait": 90,
+  "hmm": 64,
+  "recheck": 13,
+  "retry": 43,
+  "mistake": 9
+ },
+ "disposition": {
+  "wait|confirm": 15,
+  "wait|none": 59,
+  "hmm|confirm": 10,
+  "hmm|none": 34,
+  "wait|plan": 15,
+  "recheck|none": 8,
+  "hmm|plan": 18,
+  "retry|plan": 12,
+  "retry|none": 29,
+  "retry|confirm": 2,
+  "recheck|confirm": 3,
+  "mistake|plan": 3,
+  "wait|correct": 1,
+  "recheck|correct": 2,
+  "mistake|confirm": 1,
+  "mistake|none": 5,
+  "hmm|correct": 2
+ },
+ "metrics": {
+  "eq_sign": {
+   "block": "추론",
+   "rho_all": 0.03833436777069345,
+   "rho_within_median": 0.03529411764705882,
+   "sign_agree": 0.5517241379310345
+  },
+  "arith_op": {
+   "block": "추론",
+   "rho_all": 0.05208290834595636,
+   "rho_within_median": 0.039705882352941174,
+   "sign_agree": 0.5333333333333333
+  },
+  "num_lit": {
+   "block": "추론",
+   "rho_all": 0.06609349432940247,
+   "rho_within_median": 0.01764705882352941,
+   "sign_agree": 0.5
+  },
+  "define": {
+   "block": "추론",
+   "rho_all": 0.08764295851978522,
+   "rho_within_median": 0.08088235294117649,
+   "sign_agree": 0.6333333333333333
+  },
+  "reference": {
+   "block": "추론",
+   "rho_all": -0.1300665367471213,
+   "rho_within_median": -0.09411764705882353,
+   "sign_agree": 0.43333333333333335
+  },
+  "sym_distinct": {
+   "block": "추론",
+   "rho_all": 0.02576617086011658,
+   "rho_within_median": -0.08088235294117646,
+   "sign_agree": 0.5
+  },
+  "span_frac": {
+   "block": "추론",
+   "rho_all": -0.002879895312045625,
+   "rho_within_median": 0.10882352941176471,
+   "sign_agree": 0.5714285714285714
+  },
+  "fmt_newline": {
+   "block": "서식",
+   "rho_all": 0.15659768488578507,
+   "rho_within_median": 0.1161764705882353,
+   "sign_agree": 0.6666666666666666
+  },
+  "fmt_boxed": {
+   "block": "서식",
+   "rho_all": -0.020898962235079144,
+   "rho_within_median": -0.2955882352941176,
+   "sign_agree": 0.25
+  },
+  "fmt_latexcmd": {
+   "block": "서식",
+   "rho_all": -0.007246776244688561,
+   "rho_within_median": -0.31323529411764706,
+   "sign_agree": 0.3333333333333333
+  },
+  "seg_index": {
+   "block": "위치/토큰화",
+   "rho_all": 0.019826257926466695,
+   "rho_within_median": 0.004411764705882353,
+   "sign_agree": 0.5
+  },
+  "nchar": {
+   "block": "위치/토큰화",
+   "rho_all": -0.01269298043828315,
+   "rho_within_median": 0.12941176470588237,
+   "sign_agree": 0.5666666666666667
+  }
+ },
+ "best_reason": 0.1300665367471213,
+ "best_format": 0.15659768488578507,
+ "best_position": 0.019826257926466695
+}

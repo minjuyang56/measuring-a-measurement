@@ -1,0 +1,98 @@
+TASK 2-3 — 활성 예시와 후보 의미 (Skywork · 128토큰 구간 해상도)
+====================================================================================================
+
+## TASK 2 첫 요구 — 토큰 단위 활성값이 있나: **없다**
+`h{7,14,21,28}` 이 (30, 3584) 2차원이고 ids/logits npz 0개(inventory.txt §3).
+재생성 계획은 `probe_mechanism_gpu_plan.md` §1 (로컬 $0 · 3~5분). **실행하지 않았다.**
+-> 가장 고운 대체 해상도는 **16구간(구간당 약 128토큰)** 이다. 이건 Anthropic 식
+   '최대 활성 **토큰** 문맥' 과 해상도가 다르고, 구간 내부는 가릴 수 없다.
+
+방향: 기술용 전체적합 w (층 14 · C 0.1) · |w| = 1.1174 · **in-sample 적합임을 명시**
+구간 기여 C[i,s] = w·x_{i,s} + b · 모양 (30, 16)
+구간 원문 디코드: 문제 30 × 구간 16 = **480개 (텍스트, 기여) 쌍**
+
+## 해석 가능성의 전제 점검 — 이 방향은 위치에 따라 켜지고 꺼지는가
+
+기여의 **문제 간** 분산 14.025 vs **문제 안(구간)** 분산 1.759 -> 문제 간이 **8.0배**
+문제 안 기여 폭(최대−최소) 중앙 3.89 · 문제 간 평균기여 폭 12.98
+구간끼리 기여 상관(120쌍) 중앙 **+0.896**
+
+-> Anthropic 식 '최대 활성 문맥' 해석은 **특징이 특정 문맥에서 켜진다**는 전제에 기댄다.
+   문제 간 분산이 문제 안 분산을 압도하면 그 전제가 약해진다. 그래서 아래는
+   **문제 내부 중심화** d[i,s] = C[i,s] − mean_s C[i,s] 로 본다 —
+   문제 수준 성분(라벨과 상관된 부분)이 구성상 제거된다.
+
+## TASK 2 — 활성 예시 (상위·하위·중간) · **라벨 보지 않음** · 문제당 최대 1개
+
+### 상위
+  d=+5.260  구간  7/16  토큰 896-1023  [문제 24]
+     |z₂| = b.⏎⏎Then, the equations become:⏎⏎b³ a = 1/2,⏎⏎and⏎⏎b⁷ a³ = 1/2.⏎⏎So, we have:⏎⏎Equation 1: b³ a = 1/2.⏎⏎Equation 2: b⁷ a³ = 1/2.⏎⏎We can solve for a and b.⏎⏎From equation 1: a = 1/(2 b³).⏎⏎Plug into equation 2:⏎⏎b⁷ (1/(2 b³))³ = 1/2…
+  d=+4.357  구간 11/16  토큰 1408-1535  [문제 21]
+    , AC is the distance between (-68,0) and (32,0), which is 32 - (-68) = 100 units. Wait, is that right? Because distance on the number line is absolute difference. So, AC = 32 - (-68) = 100 units.⏎⏎Wait, but that seems too straightforward. T…
+  d=+4.255  구간  2/16  토큰 256-383  [문제 4]
+     - θ₂ = kπ, where k is an integer. But since angles are modulo 2π, k can be 0 or 1 because adding 2π would just bring us back to the same angle.⏎⏎Wait, actually, k can be any integer, but since angles are periodic with period 2π, the distin…
+  d=+3.158  구간  4/16  토큰 512-639  [문제 29]
+    :⏎⏎x² + h² = 25  ...(1)⏎⏎(13 - x)² + h² = 144  ...(2)⏎⏎Subtract equation (1) from equation (2):⏎⏎(13 - x)² - x² = 144 - 25⏎⏎Expanding (13 - x)²: 169 - 26x + x² - x² = 119⏎⏎Simplify: 169 - 26x = 119⏎⏎Then, 169 - 119 = 26
+  d=+3.099  구간 14/16  토큰 1792-1919  [문제 6]
+    Alternatively, since we have expressed the problem in terms of x and y, we can expand the expression and find the minimum by completing the squares or using calculus.⏎⏎Let me try expanding the expression:⏎⏎First term: (x - 3)² + y² = x² - 6…
+  d=+3.088  구간 10/16  토큰 1280-1407  [문제 8]
+     n's, the terms are z², z, 1.⏎⏎Similarly, the sum over each group of 3 terms is z² + z + 1.⏎⏎But wait, from the original equation, z² + z + 1 = 0. So z² + z + 1 = 0.⏎⏎Therefore, each group of 3 terms in the sum of z^{2n} adds up to 0.⏎⏎Wait…
+
+### 하위
+  d=-4.593  구간 12/16  토큰 1536-1663  [문제 24]
+     / z₂² = (z₂¹² z₁⁵) / z₂² = z₂¹⁰ z₁⁵.⏎⏎Which must be real.⏎⏎So, z₂⁵ is real, and z₂¹⁰ z₁⁵ is real.⏎⏎Given that z₂ is a complex number, not real, so it has a non-zero imaginary part.⏎⏎If z₂⁵ is real, then z₂ must be a complex number whose fi…
+  d=-4.424  구간  0/16  토큰 0-127  [문제 27]
+    Okay, so I have this problem with five points: A, B, C, D, and O. They're all on a flat field. Let me try to visualize their positions first.⏎⏎A is directly north of O, so if I imagine a coordinate system where O is at (0,0,0), then A would…
+  d=-3.986  구간  3/16  토큰 384-511  [문제 1]
+    � + 1 = -ω².⏎⏎So, (ω + 1) = -ω². Therefore, (ω + 1)^{2n} = (-ω²)^{2n} = (ω²)^{2n} * (-1)^{2n}. But (-1)^{2n} is just 1, since any even power is positive. So, (ω + 1)^{2n} = (ω²)^{2n}.⏎⏎Wait, ω³ = 1, so ω^k = ω^{k mod 3}. So, let
+  d=-3.647  구간  7/16  토큰 896-1023  [문제 4]
+    2, so square roots are at angles -π/4 and (-π/2 + 2π)/2 = (3π/2)/2 = 3π/4.⏎⏎Wait, actually, the square roots of a complex number e^{iφ} are e^{iφ/2} and e^{i(φ/2 + π)}. So for -i, which is e^{-iπ/2}, the square roots are e^{-iπ/4} and e^{-i…
+  d=-3.618  구간 13/16  토큰 1664-1791  [문제 8]
+     compute -2n mod 3.⏎⏎Alternatively, note that z^{-2n} = (z²)^{-n} = (z^{-2})^n.⏎⏎But z^{-2} = z^{1}, since z³=1 => z^{-1}=z², z^{-2}=z.⏎⏎Wait, z^{-1}=z², so z^{-2}=(z^{-1})²=(z²)²=z⁴=z^(3+1)=z^1=z.⏎⏎So z^{-2}=z.⏎⏎Therefore, z^{-2n} = (z^{-2…
+  d=-3.573  구간  1/16  토큰 128-255  [문제 25]
+     equal, and AB is the hypotenuse. So, AC = BC = s, and AB = s√2.⏎⏎Point P is inside the triangle, and we know the distances from P to A, B, and C. This seems like a problem that might involve coordinate geometry. Maybe I can place the trian…
+
+### 중간(|d|최소)
+  d=-0.001  구간 14/16  토큰 1792-1919  [문제 5]
+    's.⏎⏎Wait, but a can be negative, except when a=0.⏎⏎Wait, for a=1, there are two a's: 1 and -1. Each has 9 b's. So total for a=±1 is 2*9=18.⏎⏎Similarly, a=2: 2*9=18.⏎⏎a=3: 2*9=18.⏎⏎a=4: 2*7=14.⏎⏎a=5: 2*1=2.⏎⏎And a=0: 11.⏎⏎Wait, let me sum t…
+  d=+0.003  구간  6/16  토큰 768-895  [문제 14]
+     the Chinese Remainder Theorem here. So the solution will be unique modulo 5*7*9 = 315. So the smallest non-negative solution will be less than 315.⏎⏎Wait, but let me confirm. So the moduli are 5,7,9, which are pairwise coprime, so CRT appl…
+  d=+0.009  구간  6/16  토큰 768-895  [문제 2]
+     0, which are x = s - 6 where s are the roots of p(x).⏎⏎Therefore, the roots of the left side must match the roots of the right side.⏎⏎So, the roots of the left side are x = -10 and x = r/2 for each root r of p(x).⏎⏎The roots of the right s…
+  d=+0.011  구간  7/16  토큰 896-1023  [문제 22]
+     N can be anything greater than or equal to 2, because the minimum would still be 2.⏎⏎Wait, but hold on. Let me clarify. The GCD's exponent for each prime is the minimum of the exponents in the two numbers. So, for the GCD to have 2¹, the e…
+
+## TASK 3 — 후보 범주가 **문제 내부 변동**을 설명하나 (라벨 미사용)
+
+후보 범주                ρ(d) 전체      문제내 ρ 중앙  문제내 ρ 부호일치
+------------------------------------------------------------------------
+arith_op              +0.052        +0.040        0.53
+correct               -0.103        -0.087        0.37
+define                +0.088        +0.081        0.63
+eq_sign               +0.038        +0.035        0.55
+fmt_boxed             -0.021        -0.296        0.25
+fmt_latexcmd          -0.007        -0.313        0.33
+fmt_newline           +0.157        +0.116        0.67
+nchar                 -0.013        +0.129        0.57
+num_lit               +0.066        +0.018        0.50
+reference             -0.130        -0.094        0.43
+span_frac             -0.003        +0.109        0.57
+sym_distinct          +0.026        -0.081        0.50
+transition            +0.032        +0.035        0.53
+seg_index             +0.020        +0.004        0.50
+
+가족별 최대통계량 순열(1000회, **문제 안에서만** d 섞기, 범주 14개 동시): |ρ| > **0.114**
+  통과: ['fmt_newline', 'reference']
+
+## 라벨은 여기서 처음 꺼낸다
+
+문제 평균 기여 mean_s C[i,s] 의 AUC(라벨) = **1.0000** (= 전체 점수와 같은 양)
+문제 내부 변동 폭(최대−최소)의 AUC(라벨) = 0.0865 · 표준편차의 AUC = 0.0865
+  -> 내부 변동 자체가 라벨을 가르면 '사건' 해석에 유리하다. 가르지 못하면 불리하다.
+길이 통제: ρ(문제 평균 기여, log 단어수) = -0.257 · 길이잔차 AUC = 1.0000
+
+## 한계 — 이 절의 모든 숫자에 붙는다
+1. **128토큰 해상도**다. 토큰 단위가 아니므로 '무엇에 켜지나' 를 토큰으로 못 짚는다.
+2. 방향 w 는 **전체 적합**(in-sample)이다. 폴드 방향 4개와 cos 0.86~0.88 이지만 같지 않다.
+3. 자동 범주는 **대리지표**이고 검증된 의미가 아니다.
+4. 문제 30개 · 구간 16개라 문제 내부 상관의 표본이 작다(문제당 16점).

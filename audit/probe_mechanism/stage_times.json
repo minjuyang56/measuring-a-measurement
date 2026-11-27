@@ -1,0 +1,155 @@
+{
+ "rows": [
+  {
+   "file": "C:/side/aimo-interp-log/experiments/results/runpod/labelgen32k/1f7jul0dgk7o9s/remote.log",
+   "lines": 199,
+   "scr_n": 40,
+   "scr_k": 8,
+   "scr_s": 6336.0,
+   "scr_rate": 749.2,
+   "var_n": 61,
+   "var_s": 6458.0,
+   "wall_s": 12964.0,
+   "fixed_s_lower": 170.0,
+   "scr_per_problem": 158.4,
+   "var_per_item": 105.8688524590164
+  },
+  {
+   "file": "C:/side/aimo-interp-log/experiments/results/runpod/labelgen32k/67elv2je7wzefw/remote.log",
+   "lines": 126,
+   "scr_n": 40,
+   "scr_k": 8,
+   "scr_s": 6583.0,
+   "scr_rate": 764.9,
+   "wall_s": 74.0,
+   "fixed_s_lower": 0.0,
+   "scr_per_problem": 164.575
+  },
+  {
+   "file": "C:/side/aimo-interp-log/experiments/results/runpod/labelgen32k/9svqsw8dzrtjsv/remote.log",
+   "lines": 296,
+   "scr_n": 40,
+   "scr_k": 8,
+   "scr_s": 5985.0,
+   "scr_rate": 808.9,
+   "var_n": 84,
+   "var_s": 8466.0,
+   "wall_s": 14545.0,
+   "fixed_s_lower": 94.0,
+   "scr_per_problem": 149.625,
+   "var_per_item": 100.78571428571429
+  },
+  {
+   "file": "C:/side/aimo-interp-log/experiments/results/runpod/labelgen32k/daxtmpmss5lf1a/remote.log",
+   "lines": 123,
+   "scr_n": 5,
+   "scr_k": 4,
+   "scr_s": 551.0,
+   "scr_rate": 338.2,
+   "var_n": 12,
+   "var_s": 486.0,
+   "wall_s": 1097.0,
+   "fixed_s_lower": 60.0,
+   "scr_per_problem": 110.2,
+   "var_per_item": 40.5
+  },
+  {
+   "file": "C:/side/aimo-interp-log/experiments/results/runpod/labelgen32k/luvw8yu3mkxsza/remote.log",
+   "lines": 155,
+   "var_n": 64,
+   "var_s": 7096.0,
+   "wall_s": 7172.0,
+   "fixed_s_lower": 76.0,
+   "var_per_item": 110.875
+  },
+  {
+   "file": "C:/side/aimo-interp-log/experiments/results/runpod/labelgen32k/mbpc29h3v7um64/remote.log",
+   "lines": 311,
+   "scr_n": 40,
+   "scr_k": 8,
+   "scr_s": 6363.0,
+   "scr_rate": 800.7,
+   "var_n": 94,
+   "var_s": 10003.0,
+   "wall_s": 16460.0,
+   "fixed_s_lower": 94.0,
+   "scr_per_problem": 159.075,
+   "var_per_item": 106.41489361702128
+  },
+  {
+   "file": "C:/side/aimo-interp-log/experiments/results/runpod/labelgen32k/nbgd17ti5ydns8/remote.log",
+   "lines": 232,
+   "scr_n": 40,
+   "scr_k": 4,
+   "scr_s": 3262.0,
+   "scr_rate": 509.9,
+   "wall_s": 58.0,
+   "fixed_s_lower": 0.0,
+   "scr_per_problem": 81.55
+  },
+  {
+   "file": "C:/side/aimo-interp-log/experiments/results/runpod/labelgen32k/ofclt769pgvn6u/remote.log",
+   "lines": 218,
+   "var_n": 109,
+   "var_s": 14767.0,
+   "wall_s": 14858.0,
+   "fixed_s_lower": 91.0,
+   "var_per_item": 135.47706422018348
+  },
+  {
+   "file": "C:/side/aimo-interp-log/experiments/results/runpod/labelgen32k/p2x24f1mlossk5/remote.log",
+   "lines": 185,
+   "scr_n": 40,
+   "scr_k": 4,
+   "scr_s": 3097.0,
+   "scr_rate": 797.7,
+   "wall_s": 85.0,
+   "fixed_s_lower": 0.0,
+   "scr_per_problem": 77.425
+  },
+  {
+   "file": "C:/side/aimo-interp-log/experiments/results/runpod/labelgen32k/pj7vh1qllei51i/remote.log",
+   "lines": 253,
+   "scr_n": 40,
+   "scr_k": 8,
+   "scr_s": 1499.0,
+   "scr_rate": 1785.5,
+   "var_n": 103,
+   "var_s": 2964.0,
+   "wall_s": 4502.0,
+   "fixed_s_lower": 39.0,
+   "scr_per_problem": 37.475,
+   "var_per_item": 28.776699029126213
+  },
+  {
+   "file": "C:/side/aimo-interp-log/experiments/results/runpod/labelgen32k/sprwmaodvz095s/remote.log",
+   "lines": 152,
+   "scr_n": 40,
+   "scr_k": 8,
+   "scr_s": 4977.0,
+   "scr_rate": 571.6,
+   "wall_s": 85.0,
+   "fixed_s_lower": 0.0,
+   "scr_per_problem": 124.425
+  },
+  {
+   "file": "C:/side/aimo-interp-log/experiments/results/runpod/labelgen32k/x04ghnc52b6dll/remote.log",
+   "lines": 222,
+   "scr_n": 40,
+   "scr_k": 4,
+   "scr_s": 3301.0,
+   "scr_rate": 738.7,
+   "var_n": 63,
+   "var_s": 3223.0,
+   "wall_s": 6600.0,
+   "fixed_s_lower": 76.0,
+   "scr_per_problem": 82.525,
+   "var_per_item": 51.15873015873016
+  }
+ ],
+ "verify": {
+  "n": 3,
+  "ok": 3,
+  "bad": 0
+ }
+}

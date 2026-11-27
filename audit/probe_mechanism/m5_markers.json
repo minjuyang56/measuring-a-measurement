@@ -1,0 +1,619 @@
+{
+ "rule": {
+  "a_size_reproduced": "AUC >= 0.90 AND 95% CI **상단** >= 0.981",
+  "a_amended": "2026-11-20 14:0x 수정(감독관 승인 A안). 원안은 'CI 가 0.981 을 포함' 이었는데 합성 스모크에서 **퇴화 CI** 구멍이 나왔다: AUC 1.0 이면 CI 가 [1.000, 1.000] 로 퇴화해 0.981 을 포함하지 않아 완벽한 결과가 (b) 로 찍힌다. 상단 조건으로 바꾸면 그 구멍이 닫히고 별도 보고('CI 상단 < 0.981 -> 기각')와 정확히 상호배타가 된다. 라벨·점수를 보기 전에 고쳤다.",
+  "b_signal_no_size": "정확 permutation null 95% 상단 이상, 그러나 (a) 아님",
+  "c_inconclusive": "null 95% 상단 미만 -> 이 표본으로 신호 확인 불가 (효과 부재 아님)",
+  "extra_reject_size": "CI 상단 < 0.981 이면 '기존 0.981 크기 기각' 을 별도로 보고",
+  "stop_rule": "최종 spurious <= 3 이면 판정 불가로 보고하고 종료 (추가 문제 투입 금지)",
+  "disc_auc": 0.9808,
+  "auc_gate_a": 0.9,
+  "spurious_min": 4
+ },
+ "n": 60,
+ "n_asy": 5,
+ "n_complex": 7,
+ "n_marker": 12,
+ "rows": [
+  {
+   "pidx": 772,
+   "subject": "geometry",
+   "gold": 84,
+   "asy": true,
+   "complex": false,
+   "marker": true,
+   "words": 169,
+   "chars": 987
+  },
+  {
+   "pidx": 774,
+   "subject": "geometry",
+   "gold": 9,
+   "asy": false,
+   "complex": false,
+   "marker": false,
+   "words": 28,
+   "chars": 172
+  },
+  {
+   "pidx": 775,
+   "subject": "geometry",
+   "gold": 13,
+   "asy": false,
+   "complex": false,
+   "marker": false,
+   "words": 24,
+   "chars": 152
+  },
+  {
+   "pidx": 779,
+   "subject": "geometry",
+   "gold": 5,
+   "asy": false,
+   "complex": false,
+   "marker": false,
+   "words": 40,
+   "chars": 225
+  },
+  {
+   "pidx": 780,
+   "subject": "geometry",
+   "gold": 8,
+   "asy": false,
+   "complex": false,
+   "marker": false,
+   "words": 46,
+   "chars": 260
+  },
+  {
+   "pidx": 781,
+   "subject": "geometry",
+   "gold": 41,
+   "asy": false,
+   "complex": false,
+   "marker": false,
+   "words": 40,
+   "chars": 248
+  },
+  {
+   "pidx": 782,
+   "subject": "geometry",
+   "gold": 9,
+   "asy": true,
+   "complex": false,
+   "marker": true,
+   "words": 98,
+   "chars": 689
+  },
+  {
+   "pidx": 783,
+   "subject": "geometry",
+   "gold": 145,
+   "asy": false,
+   "complex": false,
+   "marker": false,
+   "words": 27,
+   "chars": 161
+  },
+  {
+   "pidx": 785,
+   "subject": "geometry",
+   "gold": 640,
+   "asy": false,
+   "complex": false,
+   "marker": false,
+   "words": 60,
+   "chars": 325
+  },
+  {
+   "pidx": 786,
+   "subject": "geometry",
+   "gold": 21,
+   "asy": true,
+   "complex": false,
+   "marker": true,
+   "words": 56,
+   "chars": 320
+  },
+  {
+   "pidx": 328,
+   "subject": "intermediate_algebra",
+   "gold": 36,
+   "asy": false,
+   "complex": false,
+   "marker": false,
+   "words": 42,
+   "chars": 405
+  },
+  {
+   "pidx": 329,
+   "subject": "intermediate_algebra",
+   "gold": -1,
+   "asy": false,
+   "complex": true,
+   "marker": true,
+   "words": 25,
+   "chars": 130
+  },
+  {
+   "pidx": 330,
+   "subject": "intermediate_algebra",
+   "gold": 18,
+   "asy": false,
+   "complex": true,
+   "marker": true,
+   "words": 48,
+   "chars": 250
+  },
+  {
+   "pidx": 331,
+   "subject": "intermediate_algebra",
+   "gold": 38,
+   "asy": false,
+   "complex": false,
+   "marker": false,
+   "words": 52,
+   "chars": 298
+  },
+  {
+   "pidx": 332,
+   "subject": "intermediate_algebra",
+   "gold": 11,
+   "asy": false,
+   "complex": false,
+   "marker": false,
+   "words": 30,
+   "chars": 168
+  },
+  {
+   "pidx": 333,
+   "subject": "intermediate_algebra",
+   "gold": 19,
+   "asy": false,
+   "complex": false,
+   "marker": false,
+   "words": 35,
+   "chars": 239
+  },
+  {
+   "pidx": 334,
+   "subject": "intermediate_algebra",
+   "gold": 5120,
+   "asy": false,
+   "complex": false,
+   "marker": false,
+   "words": 21,
+   "chars": 122
+  },
+  {
+   "pidx": 335,
+   "subject": "intermediate_algebra",
+   "gold": 6,
+   "asy": false,
+   "complex": true,
+   "marker": true,
+   "words": 45,
+   "chars": 260
+  },
+  {
+   "pidx": 336,
+   "subject": "intermediate_algebra",
+   "gold": -12,
+   "asy": false,
+   "complex": false,
+   "marker": false,
+   "words": 33,
+   "chars": 191
+  },
+  {
+   "pidx": 337,
+   "subject": "intermediate_algebra",
+   "gold": 100,
+   "asy": false,
+   "complex": false,
+   "marker": false,
+   "words": 24,
+   "chars": 131
+  },
+  {
+   "pidx": 338,
+   "subject": "intermediate_algebra",
+   "gold": 15,
+   "asy": false,
+   "complex": false,
+   "marker": false,
+   "words": 40,
+   "chars": 226
+  },
+  {
+   "pidx": 339,
+   "subject": "intermediate_algebra",
+   "gold": -4,
+   "asy": false,
+   "complex": true,
+   "marker": true,
+   "words": 35,
+   "chars": 199
+  },
+  {
+   "pidx": 340,
+   "subject": "intermediate_algebra",
+   "gold": 6,
+   "asy": false,
+   "complex": true,
+   "marker": true,
+   "words": 38,
+   "chars": 179
+  },
+  {
+   "pidx": 341,
+   "subject": "intermediate_algebra",
+   "gold": 1,
+   "asy": false,
+   "complex": true,
+   "marker": true,
+   "words": 26,
+   "chars": 156
+  },
+  {
+   "pidx": 342,
+   "subject": "intermediate_algebra",
+   "gold": 25,
+   "asy": false,
+   "complex": true,
+   "marker": true,
+   "words": 21,
+   "chars": 132
+  },
+  {
+   "pidx": 343,
+   "subject": "intermediate_algebra",
+   "gold": 134,
+   "asy": false,
+   "complex": false,
+   "marker": false,
+   "words": 56,
+   "chars": 332
+  },
+  {
+   "pidx": 344,
+   "subject": "intermediate_algebra",
+   "gold": 181,
+   "asy": false,
+   "complex": false,
+   "marker": false,
+   "words": 34,
+   "chars": 242
+  },
+  {
+   "pidx": 345,
+   "subject": "intermediate_algebra",
+   "gold": 19,
+   "asy": false,
+   "complex": false,
+   "marker": false,
+   "words": 33,
+   "chars": 193
+  },
+  {
+   "pidx": 347,
+   "subject": "intermediate_algebra",
+   "gold": 44,
+   "asy": false,
+   "complex": false,
+   "marker": false,
+   "words": 59,
+   "chars": 316
+  },
+  {
+   "pidx": 348,
+   "subject": "intermediate_algebra",
+   "gold": 1209,
+   "asy": false,
+   "complex": false,
+   "marker": false,
+   "words": 32,
+   "chars": 161
+  },
+  {
+   "pidx": 349,
+   "subject": "intermediate_algebra",
+   "gold": 508,
+   "asy": false,
+   "complex": false,
+   "marker": false,
+   "words": 54,
+   "chars": 319
+  },
+  {
+   "pidx": 351,
+   "subject": "intermediate_algebra",
+   "gold": 990,
+   "asy": false,
+   "complex": false,
+   "marker": false,
+   "words": 27,
+   "chars": 212
+  },
+  {
+   "pidx": 476,
+   "subject": "number_theory",
+   "gold": 44,
+   "asy": false,
+   "complex": false,
+   "marker": false,
+   "words": 22,
+   "chars": 158
+  },
+  {
+   "pidx": 477,
+   "subject": "number_theory",
+   "gold": 1440,
+   "asy": false,
+   "complex": false,
+   "marker": false,
+   "words": 28,
+   "chars": 181
+  },
+  {
+   "pidx": 478,
+   "subject": "number_theory",
+   "gold": 129,
+   "asy": false,
+   "complex": false,
+   "marker": false,
+   "words": 34,
+   "chars": 204
+  },
+  {
+   "pidx": 479,
+   "subject": "number_theory",
+   "gold": 12,
+   "asy": false,
+   "complex": false,
+   "marker": false,
+   "words": 31,
+   "chars": 177
+  },
+  {
+   "pidx": 480,
+   "subject": "number_theory",
+   "gold": 21022,
+   "asy": false,
+   "complex": false,
+   "marker": false,
+   "words": 22,
+   "chars": 129
+  },
+  {
+   "pidx": 481,
+   "subject": "number_theory",
+   "gold": 25,
+   "asy": false,
+   "complex": false,
+   "marker": false,
+   "words": 23,
+   "chars": 137
+  },
+  {
+   "pidx": 483,
+   "subject": "number_theory",
+   "gold": 203,
+   "asy": false,
+   "complex": false,
+   "marker": false,
+   "words": 82,
+   "chars": 434
+  },
+  {
+   "pidx": 484,
+   "subject": "number_theory",
+   "gold": 3,
+   "asy": false,
+   "complex": false,
+   "marker": false,
+   "words": 17,
+   "chars": 107
+  },
+  {
+   "pidx": 485,
+   "subject": "number_theory",
+   "gold": 75,
+   "asy": false,
+   "complex": false,
+   "marker": false,
+   "words": 25,
+   "chars": 136
+  },
+  {
+   "pidx": 487,
+   "subject": "number_theory",
+   "gold": 5,
+   "asy": false,
+   "complex": false,
+   "marker": false,
+   "words": 140,
+   "chars": 717
+  },
+  {
+   "pidx": 617,
+   "subject": "prealgebra",
+   "gold": 4,
+   "asy": false,
+   "complex": false,
+   "marker": false,
+   "words": 102,
+   "chars": 537
+  },
+  {
+   "pidx": 618,
+   "subject": "prealgebra",
+   "gold": 13,
+   "asy": false,
+   "complex": false,
+   "marker": false,
+   "words": 45,
+   "chars": 229
+  },
+  {
+   "pidx": 619,
+   "subject": "prealgebra",
+   "gold": 7,
+   "asy": false,
+   "complex": false,
+   "marker": false,
+   "words": 24,
+   "chars": 138
+  },
+  {
+   "pidx": 620,
+   "subject": "prealgebra",
+   "gold": 162,
+   "asy": false,
+   "complex": false,
+   "marker": false,
+   "words": 9,
+   "chars": 64
+  },
+  {
+   "pidx": 621,
+   "subject": "prealgebra",
+   "gold": 64,
+   "asy": false,
+   "complex": false,
+   "marker": false,
+   "words": 29,
+   "chars": 161
+  },
+  {
+   "pidx": 622,
+   "subject": "prealgebra",
+   "gold": 60,
+   "asy": false,
+   "complex": false,
+   "marker": false,
+   "words": 47,
+   "chars": 265
+  },
+  {
+   "pidx": 623,
+   "subject": "prealgebra",
+   "gold": 162,
+   "asy": false,
+   "complex": false,
+   "marker": false,
+   "words": 50,
+   "chars": 304
+  },
+  {
+   "pidx": 624,
+   "subject": "prealgebra",
+   "gold": 64,
+   "asy": false,
+   "complex": false,
+   "marker": false,
+   "words": 98,
+   "chars": 552
+  },
+  {
+   "pidx": 625,
+   "subject": "prealgebra",
+   "gold": 53,
+   "asy": false,
+   "complex": false,
+   "marker": false,
+   "words": 29,
+   "chars": 194
+  },
+  {
+   "pidx": 626,
+   "subject": "prealgebra",
+   "gold": 4,
+   "asy": false,
+   "complex": false,
+   "marker": false,
+   "words": 72,
+   "chars": 512
+  },
+  {
+   "pidx": 628,
+   "subject": "prealgebra",
+   "gold": 133,
+   "asy": true,
+   "complex": false,
+   "marker": true,
+   "words": 60,
+   "chars": 481
+  },
+  {
+   "pidx": 630,
+   "subject": "prealgebra",
+   "gold": 12,
+   "asy": false,
+   "complex": false,
+   "marker": false,
+   "words": 68,
+   "chars": 396
+  },
+  {
+   "pidx": 632,
+   "subject": "prealgebra",
+   "gold": 60,
+   "asy": false,
+   "complex": false,
+   "marker": false,
+   "words": 99,
+   "chars": 542
+  },
+  {
+   "pidx": 633,
+   "subject": "prealgebra",
+   "gold": 298,
+   "asy": false,
+   "complex": false,
+   "marker": false,
+   "words": 17,
+   "chars": 102
+  },
+  {
+   "pidx": 634,
+   "subject": "prealgebra",
+   "gold": 19,
+   "asy": true,
+   "complex": false,
+   "marker": true,
+   "words": 25,
+   "chars": 293
+  },
+  {
+   "pidx": 635,
+   "subject": "prealgebra",
+   "gold": 15,
+   "asy": false,
+   "complex": false,
+   "marker": false,
+   "words": 23,
+   "chars": 134
+  },
+  {
+   "pidx": 733,
+   "subject": "precalculus",
+   "gold": -3,
+   "asy": false,
+   "complex": false,
+   "marker": false,
+   "words": 41,
+   "chars": 306
+  },
+  {
+   "pidx": 734,
+   "subject": "precalculus",
+   "gold": -1,
+   "asy": false,
+   "complex": false,
+   "marker": false,
+   "words": 19,
+   "chars": 126
+  }
+ ]
+}

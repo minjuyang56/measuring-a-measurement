@@ -1,0 +1,13 @@
+{
+ "org_n": 82,
+ "org_distinct": 35,
+ "ours_n": 93,
+ "ours_distinct": 8,
+ "org_midband": 11,
+ "ours_midband": 0,
+ "per_model": {
+  "Skywork-OR1-Math-7B": 30,
+  "Olmo-3-7B-Think": 31,
+  "DeepSeek-R1-0528-Qwen3-8B": 32
+ }
+}

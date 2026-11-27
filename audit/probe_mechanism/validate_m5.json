@@ -1,0 +1,22 @@
+{
+ "n": 45,
+ "robust": 38,
+ "spurious": 7,
+ "auc": 0.7142857142857143,
+ "ci": [
+  0.5170940170940171,
+  0.8886587301587294
+ ],
+ "p_one_sided": 0.03779,
+ "p_min": 0.0,
+ "null95": 0.6992481203007519,
+ "null_how": "몬테카를로 200000회",
+ "disc_auc": 0.9808,
+ "verdict": "(b) 신호 있음 · 크기 미재현",
+ "cond_a": false,
+ "cond_b": true,
+ "size_rejected": true,
+ "ci_upper_ge_disc": false,
+ "base_acc_auc": 0.7894736842105263,
+ "len_auc": 0.556390977443609
+}

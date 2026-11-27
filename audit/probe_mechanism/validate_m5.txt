@@ -1,0 +1,109 @@
+#M5-REVAL — 동결 프로브를 **새 MATH Level 5 문제**에 1회 적용
+====================================================================================================
+목표: 0.9808 의 재현이 아니라 **새 L5 문제에서 고정 프로브의 실제 예측력 추정**
+
+동결 프로브: 층 **14** · C **0.100** · |w| **1.1174** · b **3.9567** · 3584차원 (변경 없음)
+발견셋 탐색 AUC **0.9808** (30행 · robust 26 / spurious 4)
+
+## 모집단 (조건 1) — **MATH L5 전체가 아니다**
+  검증 대상 = **발견셋과 분야 구성이 일치하는 MATH Level 5** 문제 60개
+  분야: {'geometry': 10, 'intermediate_algebra': 22, 'number_theory': 10, 'prealgebra': 16, 'precalculus': 2}
+  발견셋에 없어 **모집단에서 구조적으로 제외된 분야**: algebra(후보 185) · counting_and_probability(53)
+  -> 결론의 일반화 범위는 '발견셋과 같은 분야 구성의 L5' 까지다. L5 전체로 넓히지 않는다.
+  발견셋과의 8-그램 자카드: 후보 풀 최댓값 0.4846 · **선정 60 최댓값 0.0270** (수동 검토 완료)
+
+## 입력 상태
+  라벨 파일 13개 스캔 · 선정 60 과 겹치는 행 **55개**
+  라벨 분포: robust 38 · spurious 7 · 중간대역(None) 10
+  2048창 m5 특징 파일: ['C:\\side\\aimo-interp-log\\experiments\\results\\probe\\Skywork-OR1-Math-7B_gen2048_m5.npz']
+
+## 주 결과 (조건 4) — 셋뿐이다. 1회 실행
+
+  n **45** (robust 38 / spurious 7)
+  (1) 동결 프로브 **AUC = 0.7143**
+  (2) 문제 단위 부트스트랩 **95% CI = [0.517, 0.889]** (유효 19990회)
+  (3) 표준 라벨 permutation **단측 p = 0.03779** (몬테카를로 200000회)
+      null 95% 상단 0.6992 · 97.5% 0.7331 · 중앙 0.5000
+
+## 사전등록 판정 (항목 2·3 — m5_markers.json 의 rule 을 읽어 적용한다)
+
+  정지 규칙: spurious <= 3 이면 판정 불가. 실측 spurious **7** -> 판정 진행
+  (a) AUC >= 0.90 AND CI 상단 >= 0.9808 : AUC 0.7143 < · CI 상단 조건 아니오 -> 불충족
+  (b) null95 0.6992 이상이나 (a) 아님    : 충족
+  (c) null95 미만                      : 불충족
+
+  **판정 = (b) 신호 있음 · 크기 미재현**
+
+  별도 보고: CI 상단 0.889 < 0.9808 -> **기존 0.981 크기 기각**
+
+  **검정력 (조건 7)**: spurious 7건에서 도달 가능한 **최소 p = 0.00000**
+    참 AUC 0.75 가정 시 null95 초과 확률(부트스트랩 이동 근사) **0.72**
+    참 AUC 0.85 가정 시 null95 초과 확률(부트스트랩 이동 근사) **0.94**
+    참 AUC 0.95 가정 시 null95 초과 확률(부트스트랩 이동 근사) **0.99**
+
+## 대조군·보조 (판정에 쓰지 않는다 — 조건 4 는 주 결과 3개다)
+  base_acc 단독 AUC 0.789 · -log(단어수) 단독 0.556
+  잔차 AUC: base_acc 제거 0.632 · 길이 제거 0.669
+  (잔차는 상관이 낮으면 공허하다 — ρ 를 같이 본다: base_acc -0.006 · 길이 -0.200)
+
+## 항목 4 — 표지 분석 (보조. 표지는 라벨 보기 전에 커밋됐다)
+  표지 보유 10/45 (사전등록 전체 60 중 12)
+  (i)  프로브 AUC **0.714** vs 표지 단독 AUC **0.361** (표지 없음 = robust)
+  (ii) **표지 없는 문제만** 프로브 AUC **0.669** (n 35 · robust 31 / spurious 4)
+  (iii) 점수 ~ 표지 + log(단어수) 회귀: 절편 +6.329 · **표지 -2.904 (SE 0.524)** · 길이 -0.348 (SE 0.406) · R^2 0.464
+        그 회귀 잔차로 낸 AUC **0.620**
+
+## 항목 6 — 제외 민감도 (중간대역·라벨없음을 전부 robust / 전부 spurious 로)
+  채점 45행 밖의 중간대역/라벨없음 행: **0개** (0 이면 이 파일에 특징이 없다는 뜻 — m5_extras.py 가 _m5all 로 채운다)
+
+## 실패 원인 분해 (조건 8 — 채점 근거 보존)
+  결정 변형 유형의 실패: spurious 미완주 15 + 완주오답 19 · robust 미완주 5 + 완주오답 7
+  spurious 쪽 미완주 비중 **44%** (높으면 '예산을 넘겼다' 를 읽은 것이다)
+
+## 실패 항목 순위 (점수 낮은 쪽이 spurious 예측)
+  순위    점수        라벨        base_acc  max_drop  분야
+  1     -0.664    robust    1.000     0.0       intermediate_algebra  <= 오분류
+  2     0.244     **spur**  0.625     0.375     prealgebra
+  3     0.370     robust    1.000     0.0       intermediate_algebra  <= 오분류
+  4     0.730     robust    0.625     0.0       geometry  <= 오분류
+  5     1.938     **spur**  0.750     0.25      geometry
+  6     2.121     robust    1.000     0.0       intermediate_algebra  <= 오분류
+  7     2.339     robust    1.000     0.0       geometry  <= 오분류
+  8     2.390     robust    1.000     0.0       geometry
+  9     2.950     robust    1.000     0.0       geometry
+  10    3.177     **spur**  0.500     0.5       intermediate_algebra  <= 오분류
+  11    3.318     robust    1.000     0.0       precalculus
+  12    3.458     robust    1.000     0.0       intermediate_algebra
+  13    3.789     robust    0.625     0.0       intermediate_algebra
+  14    3.924     robust    1.000     0.0       geometry
+  15    3.983     **spur**  0.500     0.25      intermediate_algebra  <= 오분류
+  16    4.091     robust    0.875     -0.125    geometry
+  17    4.154     robust    1.000     0.0       number_theory
+  18    4.192     robust    1.000     0.0       intermediate_algebra
+  19    4.249     **spur**  1.000     0.25      number_theory  <= 오분류
+  20    4.423     robust    1.000     0.0       intermediate_algebra
+  21    4.735     robust    1.000     0.0       precalculus
+  22    4.859     robust    1.000     0.0       intermediate_algebra
+  23    4.896     **spur**  0.875     0.375     prealgebra  <= 오분류
+  24    5.022     robust    1.000     0.0       intermediate_algebra
+  25    5.240     robust    1.000     0.0       prealgebra
+  26    5.284     robust    1.000     0.0       prealgebra
+  27    5.289     robust    1.000     0.0       geometry
+  28    5.414     robust    1.000     0.0       intermediate_algebra
+  29    5.514     robust    1.000     0.0       number_theory
+  30    5.547     **spur**  0.750     0.25      intermediate_algebra  <= 오분류
+  31    5.614     robust    1.000     0.0       prealgebra
+  32    5.764     robust    1.000     0.0       prealgebra
+  33    5.804     robust    1.000     0.0       number_theory
+  34    5.821     robust    1.000     0.0       number_theory
+  35    5.999     robust    1.000     0.0       number_theory
+  36    6.048     robust    1.000     0.0       number_theory
+  37    6.078     robust    1.000     0.0       prealgebra
+  38    6.131     robust    1.000     0.0       prealgebra
+  39    6.143     robust    0.500     -0.125    prealgebra
+  40    6.144     robust    0.625     0.0       intermediate_algebra
+  41    6.148     robust    1.000     0.0       intermediate_algebra
+  42    6.355     robust    1.000     0.0       intermediate_algebra
+  43    6.578     robust    1.000     0.0       intermediate_algebra
+  44    6.701     robust    0.875     -0.125    number_theory
+  45    7.417     robust    1.000     0.0       prealgebra
