@@ -5,4 +5,4 @@
   엔진 C:/Users/user/AppData/Local/Temp/claude/f426170cbba2d8c9/da5535f2-8ff7-44c5-97e7-a1fadbd43bc0/scratchpad/tex\tectonic.exe
   **쪽수 계산 구역: 6쪽 · 오류 0 · 미정의 참조 11**
     (절단판의 미정의 참조는 부록 라벨이 잘려서 생긴다 — 전체 PDF 쪽이 0 이어야 한다)
-  전체 PDF:        15쪽 · 오류 0 · 미정의 참조 0
+  전체 PDF:        14쪽 · 오류 0 · 미정의 참조 0

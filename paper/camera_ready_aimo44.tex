@@ -127,9 +127,12 @@ prompt tokens. $W{=}2048$ is reported here; 256 and 512 were pre-registered sens
 window is a leakage control, not a tuned hyper-parameter: the answer sits at the end of a solution
 whose median length is 5583--12759 tokens across the three models, so 2048 tokens sees only
 $16$--$37\%$ of it, and a baseline trained on whether that solution was ultimately correct scores
-$0.504$ (Table~\ref{tab:resolution}). The continuation is greedy while a label aggregates $k{=}8$
-stochastic ones; the matched 4-sample average scored \emph{worse} ($0.757$), so the asymmetry is
-unresolved rather than dismissed.
+$0.504$ (Table~\ref{tab:resolution}). That continuation is \textbf{not one of the eight samples the
+label aggregates}: those were drawn at $T{=}0.6$ and only their accuracy counts were retained, so
+the features come from a ninth, separately generated greedy pass under the same prompt. The
+asymmetry this leaves --- a deterministic feature against a label that averages eight stochastic
+solutions --- is measured, not waved away: a 4-sample average at the labels' own decoding settings
+scored \emph{worse} ($0.757$).
 
 \paragraph{Budget, stated once.} One RTX PRO 6000 (96\,GB) and \textbf{3600\,s for the entire
 prediction run} --- every model and every problem together (official FAQ 8; the README adds ``not
