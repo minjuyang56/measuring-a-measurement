@@ -30,6 +30,10 @@ KEEP_EXT = {".py", ".sh", ".md", ".txt", ".html", ".tex", ".bib", ".cfg", ".toml
             ".yaml", ".log", ".png", ".patch", ".pdf"}   # .log = 리포트 숫자의 출처라 반드시 포함
 SMALL_EXT = {".json", ".parquet", ".csv"}          # 1 MB 미만만
 MAXSZ = 1048576
+#  제출 zip 만 상한이 다르다. 리포트가 **지명 제출물로 이름 대는** `dist/sub2048.zip` 이
+#  2.9 MB 라 1 MB 상한에서 빠졌고, 그러면 '리포트만으로 재현 가능' 이 깨진다(감사 D7).
+#  8 MB 는 GitHub 의 50 MB 경고선에서 한참 아래다. zip 내부 신원 검사는 그대로 적용된다.
+MAXZIP = 8 * 1048576
 DROP_RX = re.compile(r"(?i)(^|/)(_patch_|_tmp_|scratch)")   # 임시 스크립트
 DROP_DIR = ("experiments/results/runpod/", "experiments/results/sae/",
             "experiments/results/fbank/", "experiments/results/h10b/")
@@ -167,7 +171,7 @@ def main():
     nz = 0
     skipped = []
     for z in sorted((ROOT / "dist").glob("*.zip")):
-        if z.stat().st_size > MAXSZ:
+        if z.stat().st_size > MAXZIP:
             continue
         #  zip 내부는 ANON 필터가 못 닿는다 → 신원 문자열이 있으면 공개 트리에서 뺀다.
         #  다시 압축하면 기록된 sha256 이 깨져 '제출된 그 파일' 이라는 주장이 무의미해진다.
@@ -191,7 +195,8 @@ def main():
             continue
         shutil.copy2(z, dz / z.name)
         nz += 1
-    out("  제출 zip %d개 복사 (1MB 미만만 — sub2048 은 가중치 6.8MB 라 제외)" % nz)
+    out("  제출 zip %d개 복사 (상한 %.0f MB — 리포트가 이름 대는 sub2048 포함)"
+        % (nz, MAXZIP / 1048576))
     for sk in skipped:
         out("    익명화 위해 제외: %s" % sk)
 

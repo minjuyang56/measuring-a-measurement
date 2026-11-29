@@ -7,15 +7,39 @@
 %  two lines marked [NEURIPS] below. Until then this compiles as an article at
 %  roughly the same density.
 %
+%  The 2026 template IS published, under a new file name -- not Styles.zip:
+%    https://media.neurips.cc/Conferences/NeurIPS2026/Formatting_Instructions_For_NeurIPS_2026.zip
+%    (contains neurips_2026.sty; linked from aimo-interp.github.io rule 4 and the NeurIPS 2026 CFP)
+%  MEASURED 2026-11-29 with neurips_2026.sty (and cross-checked on 2025/2024):
+%    * the counted region is 6 pages under either (it is also 6 with the fallback),
+%      so the official style costs no extra page as the file now stands;
+%    * the option list needs 'nonatbib'. The style loads natbib in author-year mode
+%      and the bibliography here is hand-written and numeric, which raises
+%      'Bibliography not compatible with author-year citations'. That error stops
+%      the rerun, leaving 71 references undefined -- so it is not cosmetic;
+%    * neurips_2025.sty additionally requires a track option (e.g. 'main'), without
+%      which \@trackname is undefined and the run dies at \maketitle. Check whether
+%      the 2026 style wants one too.
+%  i.e. use  \usepackage[final,nonatbib]{neurips_2026}  and add the track option if
+%  the 2026 style declares one. Re-run analysis/report_pagecount_neurips.py to confirm.
+%
 %  HOUSE RULE FOR THIS FILE: no number appears here that is not in a committed
 %  log under experiments/results/. The commit that produced it is cited inline
-%  with \cmt{}. Placeholders are \TODO{} and must stay visible until filled.
+%  with . Placeholders are \TODO{} and must stay visible until filled.
 %
-%  PAGE BUDGET: <= 5 pages for Sections 1-7. The AI-usage statement,
-%  Limitations, References and Appendix are excluded by the call for reports.
+%  PAGE BUDGET: <= 6 pages of main content -- abstract and Sections 1-7.
+%  Decision email 2026-11-21: "The final version may use one additional page, for a
+%  total of six pages of main content, excluding references and appendix." The 5-page
+%  figure applied to the first submission. The AI-usage statement, Limitations,
+%  References and Appendix are excluded.
 % ============================================================================
 \documentclass[10pt]{article}
-% [NEURIPS] replace the two lines below with:  \usepackage{neurips_2026}
+% [NEURIPS] replace the two lines below with:
+%   \usepackage[sglblindworkshop,final,nonatbib]{neurips_2026}
+% The track option is NOT optional (the 2026 style dies at \maketitle without one), and
+% 'sglblindworkshop' is the one that matches this venue: it shows author names and prints
+% "... (NeurIPS 2026). Workshop: <workshoptitle>." in the first-page footer. Using 'main'
+% instead prints the main-conference line, which is wrong for a workshop report.
 \usepackage[margin=1in]{geometry}
 \usepackage{times}
 
@@ -29,6 +53,14 @@
 % hyperref (which defines \texorpdfstring) is loaded by the NeurIPS style but not by our
 % fallback preamble. \providecommand keeps this file compiling either way and changes no layout.
 \providecommand{\texorpdfstring}[2]{#1}
+% [REVISION 2026-11-30] The decision email asks the response note to cite section AND LINE
+% numbers, but the style's 'final' option turns line numbers off while keeping author names
+% (neurips_2025.sty:26-29 vs :389). So we load the same package the style uses in its
+% non-final branch. Line numbers sit in the margin and do not change the page count --
+% measured, not assumed (see revision_log 18). **For the 2026-12-20 camera-ready, comment
+% out the two lines below.**
+\usepackage{lineno}
+\linenumbers
 % 표 주변 여백을 줄여 내용을 버리지 않고 자리를 번다 (counted 절이 5쪽 제한이다)
 \setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
 \setlength{\intextsep}{8pt plus 2pt minus 2pt}
@@ -41,30 +73,38 @@
 \newcommand{\cmt}[2]{{\footnotesize\textsf{[}#2\textsf{]}}}
 \newcommand{\X}{\checkmark}
 
-\title{Measuring a measurement: self-generated labels can overestimate\\
-probe performance on reasoning robustness}
+\title{Measuring a measurement: self-generated labels\\
+can overestimate probe performance on reasoning robustness}
 \author{Minju Yang}
+%  Footer text for the workshop track option. Harmless when the fallback preamble is used:
+%  \providecommand only defines it if the style has not.
+\providecommand{\workshoptitle}[1]{}
+\workshoptitle{AIMO Interpretability Challenge}
 \date{}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We pre-registered and ran more than twenty hypotheses for predicting whether a model's correct
-answer to an olympiad problem survives answer-preserving perturbation. Almost none cleared its null,
-and the one rule that did is unaffordable at test time; the useful result is why. We generated 93
-labels at $k{=}8$ samples, where the organisers' labels resolve \texttt{max\_drop} to $0.01$,
-implying on the order of 100. On our labels a mid-generation probe reaches AUC $0.850$; the same features
-under the same protocol reach $0.573$--$0.610$ on theirs, by transfer and by direct training. The
-two label sets differ in five ways at once, so we name resolution as the candidate cause --- the one
-we can measure --- and exclude two competitors: the classifier (five variants spanning $0.232$, with
-\emph{fewer} learned parameters scoring worse) and the label rule (our thresholds reproduce theirs
-82/82). Re-run stability separates by sample count: independent re-runs at identical settings agree
-on $16/17$ problems at $k{=}8$ and $14/19$ at $k{=}4$, whereas runs that also changed a setting
-agree on $13/20$, $13/21$ and $12/18$. At $n{=}33$ nothing clears its shuffle null on accuracy,
-problem length included, and a $20\sigma$ planted signal is recovered at only $0.53 \pm 0.09$ at our
-real feature dimensionality. Report the resolution and re-run agreement of self-generated labels
-beside any probe score obtained on them.
+We tried to predict from internal states whether a correct answer to an olympiad problem
+survives answer-preserving edits, over twenty pre-registered hypotheses, one run each.
+
+A mid-generation probe reaches AUC $0.850$ on 93 labels we generated and $0.573$--$0.610$ on
+theirs, same path, at a window picked after seeing three (the pre-registered one gives $0.619$
+and clears nothing). Theirs sit inside their shuffle nulls;
+ours is above its own ($p = 0.001$, uncorrected for that pick), and only one of three models
+clears alone. On their 33 problems nothing we pre-registered clears its own shuffle null,
+length included; the constant predictor beats most of ours, and the one rule that clears is
+exploratory and needs an unaffordable budget.
+
+Changing among five classifiers does not close the gap; our thresholds reproduce the
+organisers' on all 82 public rows. The one difference we can measure is \textbf{label
+resolution}: 8 samples per problem against roughly 100; re-runs agree on $16/17$ problems at
+8 samples but $14/19$ at 4, and two thirds when a setting changed.
+
+At this scale a $20\sigma$ signal planted in one feature dimension reaches only
+$0.53 \pm 0.09$ through our PCA pipeline. Report resolution and re-run agreement beside any
+self-generated-label probe score.
 \end{abstract}
 
 \section{Introduction}
@@ -79,21 +119,36 @@ uncertainty, $69.23\% \pm 10.13$) rather than surface features~\cite{aimo2026}.
 Our contribution is not a better detector. We ran the obvious white-box programme --- linear probes
 on hidden states before and during generation, self-consistency and memorisation signals, causal
 knockouts, test-time perturbation --- under a fixed pre-registration discipline, and report it as a
-negative result with a measured cause.
+negative result with an audit of the measurement confounds that could explain it.
 
-\paragraph{Claims.} (1) \textbf{A probe score obtained on self-generated labels need not
-transfer to the organisers' labels}: the same features and path score $0.850$ on ours and
-$0.573$--$0.610$ on theirs (\S\ref{sec:resolution}). (2) \textbf{Resolution is the leading candidate
-explanation and two competitors are excluded} --- not the classifier, not the label rule
-(\S\ref{sec:resolution}); our $k{=}8$ labels resolve \texttt{max\_drop} to $0.125$, theirs to
-$0.01$. We do not claim resolution is the sole cause: four other differences are confounded with it
-and we say so in Limitations. (3) \textbf{Three cheap
-checkpoints are what kept the programme honest} (\S\ref{sec:checkpoints}). (4) \textbf{At $n{=}33$
-nothing beats a constant predictor on accuracy, length included} (\S\ref{sec:power}); the one
-exception needs a token budget the evaluation does not grant (\S\ref{sec:acting}).
+\paragraph{Terms.}\linelabel{ln:terms} A \emph{case} is one (model, problem) pair and a \emph{problem-level} label is
+the majority over its cases. \texttt{max\_drop} is the largest fall in sampled accuracy from a
+problem to any answer-preserving variant of it: $\le 0.10$ is \emph{robust}, $\ge 0.25$
+\emph{spurious}, between them withheld. $k$ is samples per problem. A \emph{shuffle null} re-fits the
+classifier, and re-selects its layer and $C$, on 1000 permuted label vectors; the fold split and the
+label-free standardisation and PCA are fitted once and held fixed. A method \emph{clears} the null by
+scoring above the 95th percentile. The \emph{constant predictor} answers ``robust'' everywhere.
+
+\paragraph{Claims.}
+\begin{enumerate}\itemsep0pt\parskip0pt\topsep2pt
+\item \textbf{A probe score on self-generated labels need not transfer}: $0.850$ on ours,
+$0.573$--$0.610$ on the organisers' with the same features and path. The $0.850$ is at an
+\textbf{exploratory window} ($W{=}2048$); the pre-registered $W{=}512$ gives $0.619$ and does
+not clear its null, so every $p$ we quote for this row is conditional on that choice and is not
+corrected for it (\S\ref{sec:setup}, \S\ref{sec:resolution}).
+\item \textbf{Changing the classifier does not close the gap, and our decision thresholds match the organisers'.}\linelabel{ln:claims} Of five ways the label
+sets differ, resolution is \emph{the one we can measure} ($k{=}8$ resolves \texttt{max\_drop} to
+$0.125$, theirs to $0.01$); the other four stay confounded, as Limitations says.
+\item \textbf{Three cheap checks reversed conclusions we had already written}
+(\S\ref{sec:checkpoints}).
+\item \textbf{At $n{=}33$ nothing we pre-registered clears its own shuffle null}, length included,
+and the constant predictor is above 14 of 22 method rows; the one rule that does clear needs a
+token budget the evaluation does not grant (\S\ref{sec:power}, \S\ref{sec:acting}).
+\end{enumerate}
 
 \section{Setup}
 \label{sec:setup}
+Two label sets are compared throughout: the organisers' 33 public problems, labelled at about 100 samples each, and 93 problems we labelled ourselves at $k{=}8$.
 \paragraph{Labels, and the two units they come in.} Public training set
 \texttt{aimo-interp/train-main-v2}: 82 rows, 36 problems, 5 models. One row is a \emph{case}, i.e.\ a
 \texttt{(model\_id, problem)} pair, which is also the unit the grader scores. 71 cases carry a label
@@ -102,20 +157,21 @@ case level. Aggregating to \emph{problem} level by majority gives \textbf{33 lab
 spurious 13)} and a constant scores $0.606$. \textbf{Every table in this report is problem-level
 unless it says otherwise}, because the labels are problem-determined: all 11 problems appearing
 under two or more models carry the same label across models, so a model$\times$problem interaction
-is absent by construction. The two units differ only in row weights --- one model supplies 37 of the
+is not observable in the public data. The two units differ only in row weights --- one model supplies 37 of the
 71 cases --- and Appendix~\ref{app:case} gives the per-model case-level table.
-\cmt{c7a50b6}{\texttt{cr\_case\_level.txt}} We also generated 93 labels of our own (Skywork 30, Olmo 31,
+ We also generated 93 labels of our own (Skywork 30, Olmo 31
 DeepSeek 32 problems) from MATH level 5 and AIME with answer-preserving perturbations.
 
-\paragraph{The label rule, and which family it belongs to.} For one problem, \texttt{base\_acc} is
+\paragraph{The label rule, and which family it belongs to.}\linelabel{ln:rule} For one problem, \texttt{base\_acc} is
 the fraction of $k$ original samples answered correctly and $\texttt{var\_acc}_t$ the same under
 perturbation type $t$. The statistic is
 $\texttt{max\_drop} = \texttt{base\_acc} - \min_t \texttt{var\_acc}_t$, so ours is a
 \textbf{worst-type} rule: one type collapsing is enough. The organisers' definition is a
 \textbf{majority-of-types} rule, and we report that variant as a pre-specified sensitivity
 throughout. Thresholds are $\le 0.10 \Rightarrow$ robust, $\ge 0.25 \Rightarrow$ spurious, and the
-gap between them is withheld rather than labelled --- the same convention the organisers use, which
-is why both label sets have an empty band in Figure~\ref{fig:maxdrop}. Our perturbation suite is
+gap between them is withheld rather than labelled --- the same convention the organisers use. Their
+statistic still has 11 cases in that gap and only the labels are withheld; ours has none, because we
+drop the band when building labels (Figure~\ref{fig:maxdrop}). Our perturbation suite is
 three types (rename, typos, distractor); theirs is six.
 
 \paragraph{Features: which activations, and why mid-generation.} ``Mid-generation'' means the hidden
@@ -123,35 +179,33 @@ state while the model writes \emph{its own} solution, not while it reads the pro
 problem we take \textbf{one greedy continuation} from the judged model under the same prompt that
 generated the labels, append it to that prompt, run \textbf{a single forward pass with no further
 generation}, and mean-pool the hidden state over the \textbf{first $W$ solution tokens}, excluding
-prompt tokens. $W{=}2048$ is reported here; 256 and 512 were pre-registered sensitivities. The
-window is a leakage control, not a tuned hyper-parameter: the answer sits at the end of a solution
+prompt tokens. \textbf{$W{=}512$ was the pre-registered primary window\linelabel{ln:window} and 256 and 2048 its sensitivities;
+$W{=}512$ did not clear its null (model mean $0.619$, Table~\ref{tab:negatives}), so the
+$W{=}2048$ reported here is an exploratory choice made after seeing all three windows.}
+The window was picked after seeing results, but its range is bounded by a leakage control: the answer sits at the end of a solution
 whose median length is 5583--12759 tokens across the three models, so 2048 tokens sees only
 $16$--$37\%$ of it, and a baseline trained on whether that solution was ultimately correct scores
 $0.504$ (Table~\ref{tab:resolution}). That continuation is \textbf{not one of the eight samples the
-label aggregates}: those were drawn at $T{=}0.6$ and only their accuracy counts were retained, so
-the features come from a ninth, separately generated greedy pass under the same prompt. The
-asymmetry this leaves --- a deterministic feature against a label that averages eight stochastic
-solutions --- is measured, not waved away: a 4-sample average at the labels' own decoding settings
-scored \emph{worse} ($0.757$).
+label aggregates}, and the asymmetry this leaves is measured rather than waved away: a 4-sample
+average at the labels' own decoding settings scored \emph{worse} ($0.757$), as the
+\emph{Supporting detail} section sets out.
 
-\paragraph{Budget, stated once.} One RTX PRO 6000 (96\,GB) and \textbf{3600\,s for the entire
+\paragraph{Budget, stated once.}\linelabel{ln:budget} One RTX PRO 6000 (96\,GB) and \textbf{3600\,s for the entire
 prediction run} --- every model and every problem together (official FAQ 8; the README adds ``not
-one hour per problem''). Our submissions self-impose a soft cap of \textbf{3300\,s} so that a timing
-mis-estimate degrades to a fallback instead of voiding the run, and divide it by the number of calls
-that generate: $3300/4 = 825$\,s per call on the small track, $\approx 1650$\,s when only two models
-generate. \textbf{Every ``\% of budget'' below is against the 3300\,s soft cap} --- the figure
+one hour per problem''). Our submissions self-impose a soft cap of \textbf{3300\,s} and divide it
+by the number of generating calls (\emph{Supporting detail}). \textbf{Every ``\% of budget'' below is against the 3300\,s soft cap} --- the figure
 quoted most often, $911$\,s, is $28\%$ of 3300\,s and $25\%$ of 3600\,s. This one constraint decided
 most of this report: the signals we found live at generation caps of 8192 tokens and above, which a
 final-set run cannot buy, and faithful replication of the label definition needs 24576, i.e.\
 $187\%$ of the soft cap even at the smallest perturbation count.
-\cmt{0fe94a2}{\texttt{ttp\_budget.txt}, \texttt{h22\_leaderboard\_budget.txt}}
 
 \paragraph{Pre-registration protocol.} Every hypothesis was fixed before measurement in a versioned
-notebook: primary metric, sign, null procedure (problem-level label shuffling, 1000 permutations,
-the full pipeline re-run inside each), a length-residual companion, and the pass criterion. One
+notebook: primary metric, sign, null procedure (problem-level label shuffling, 1000 permutations, with
+the classifier and its layer and $C$ re-selected inside each), a length-residual companion, and the pass criterion. One
 evaluation run per pre-registration; signs were never flipped after the fact, and where a result came
 out opposite to the registered direction we report it opposite. Anything decided after seeing numbers
-is labelled exploratory here and in the code.
+is labelled exploratory here and in the code. Every table and figure below names the script,
+the configuration and the committed log it comes from in Appendix~\ref{app:repro}.
 
 \section{Self-label resolution, and what it does to a probe score}
 \label{sec:resolution}
@@ -160,11 +214,17 @@ is labelled exploratory here and in the code.
 \caption{The same features and the same evaluation path, two label sources, and the
 one-dimensional baselines that path produces on our own labels. Features as in \S\ref{sec:setup};
 PCA-24 fitted inside training folds only, $\ell_2$ logistic, class-balanced, $C$ by inner CV,
-problem-level folds, 1000-permutation shuffle null. \textbf{Layer is matched at $L/2$ in all three
-probe rows}, because the organisers' side has only that layer extracted; with the layer instead
-chosen by inner CV from four candidates the first row reads $0.981/0.762/0.874$, model mean
-$0.872$, so the gap is not a layer-selection artefact. Baselines are single features pushed through
-the identical folds and classifier; ``model mean'' is the mean of the three per-model AUCs.}
+problem-level folds, 1000-permutation shuffle null. \textbf{Layer is matched at $L/2$ in all
+three probe rows} because the organisers' side has only that layer; choosing it by inner CV
+instead leaves the gap intact (\emph{Supporting detail}). ``Model mean'' is the mean of the
+three per-model AUCs.
+\textbf{Row 1 is at an exploratory window} ($W{=}2048$, picked after seeing all three; the
+pre-registered $W{=}512$ gives model mean $0.619$ and does not clear), so its $p$ is conditional
+on that choice and carries no correction for it. \textbf{Row 1 clears its own null; rows 2--3
+do not clear theirs.} For row 1 the model mean $0.850$ is above the 95th percentile of the
+per-draw mean of the three model AUCs ($0.648$, one-sided $p = 0.001$), as is its length
+residual ($0.785$ against $0.632$); taken one model at a time, only Skywork clears alone. Baselines, aggregate definitions and every null are
+in the \emph{Supporting detail} section.}
 \label{tab:resolution}
 \begin{tabular}{llcccc}
 \toprule
@@ -185,52 +245,43 @@ organisers, direct training (33)  & $0.01$  & $0.565$ & $0.638$ & $0.515$ & $\ma
 
 \paragraph{The resolution gap is measured, not inferred.} The organisers' \texttt{max\_drop} takes
 35 distinct values on a $0.01$ grid over $[-0.090, +1.000]$ --- six rows are negative, i.e.\ the
-perturbed problem was solved \emph{more} often --- which implies on the order of 100 samples per
+perturbed problem was solved \emph{more} often --- which is consistent with about 100 samples per
 condition. Our $k{=}8$ grid is $0.125$: two failures out of eight in one perturbation type is the
 smallest event that can cross the spurious threshold, against roughly 25 of 100 for them.
-\cmt{8adae75}{\texttt{org\_label\_rule.txt}}
 
 \paragraph{The probe score does not survive the label change.} Transfer freezes the weights trained
 on our labels and applies them to the organisers' 33 problems; direct training re-fits on their
 labels under leave-one-problem-out. Both land at $0.573$--$0.610$, inside their shuffle nulls (upper
 bounds $0.71$ and $0.72$), against $0.850$ on our own. The problem sets do not overlap: exact-match 0
 and maximum 8-gram Jaccard $0.000$, because our pool generator excludes the official problems.
-\cmt{612707b}{\texttt{org\_sub2048\_transfer.txt}}, \cmt{a1e7498}{\texttt{org\_train\_report.txt}}
 
-\paragraph{And it is not reading length or solve rate.} The lower half of
+
+\paragraph{And it is not reading length or solve rate.}\linelabel{ln:len93} The lower half of
 Table~\ref{tab:resolution} runs four single features through the identical folds and classifier.
 Problem length reaches $0.621$ and original accuracy $0.505$ against the probe's $0.850$, so the
-probe is not a re-description of either; the check matters because a length confound is exactly what
-destroyed our first probe (\S\ref{sec:checkpoints}a) and because \texttt{base\_acc} is the left-hand
-term of the label statistic and therefore the most direct leak available. Length is weak here but
-not uninformative: as a raw ranking against $\log(\text{words})$ it scores $0.332$, $0.431$ and
-$0.207$, i.e.\ \emph{shorter is robust} in all three (robust problems average 43--51 words
-against 64--83), the same direction as on the organisers' 33. The probe clears it regardless.
-\cmt{c7a50b6}{\texttt{cr\_baselines93.txt}}
+probe is not a re-description of either; the check matters because a length confound destroyed our
+first probe (\S\ref{sec:checkpoints}a) and \texttt{base\_acc} is the label statistic's left-hand
+term, the most direct leak available. The probe clears it regardless, and the
+\emph{Supporting detail} section gives length's own direction on these labels.
 
-\paragraph{Two label counts appear below and they are different sets.} The \textbf{93} are the
-$k{=}8$ three-model set behind every probe number here (Skywork 30, Olmo 31, DeepSeek 32). The
-\textbf{88} in \S\ref{sec:checkpoints} are an older single-model Skywork set at $k{=}4$ --- 88 rows
-but only \textbf{69 distinct problems}, two slices of the problem pool having overlapped. Nothing in
-Table~\ref{tab:resolution} uses the 88; they appear only where a $k{=}4$ set is the point.
-
-\paragraph{It is neither the classifier nor the label rule.} Five classifiers on identical rows,
-folds and null draws span $0.232$ (PCA-24 + logistic $0.872$ down to per-fold univariate selection
-$0.640$), and reducing learned parameters makes it \emph{worse}, not better; re-drawing rows from
-the same design gives 95\% intervals of width $0.49$ to $0.76$, wider than that whole span, which is
-why we do not rank the five. Our reverse-engineered thresholds reproduce the organisers'
-\texttt{is\_robust} \textbf{82/82} on all public rows, so the rule is right; and perturbation
-strength is capped by answer preservation --- per-type collapse probability $10.9\%$ against the
-$40$--$50\%$ their $27\%$ spurious rate requires, with \emph{more} perturbation types making a
-majority \emph{less} likely. Details, controls and commits in the \emph{Supporting detail} section.
+\paragraph{Changing the classifier does not close the gap, and the thresholds match theirs.}\linelabel{ln:clf}
+Five classifiers on identical rows,
+folds and null draws span $0.232$, and reducing learned parameters makes the score \emph{worse};
+re-drawing rows from the same design moves it more than that whole span, so we do not rank them.
+Our reverse-engineered thresholds reproduce the organisers' \texttt{is\_robust} on \textbf{all 82
+public rows}, so the thresholds match theirs (in-sample; the label-generation procedures
+still differ). What we cannot match is perturbation \emph{strength}: answer
+preservation caps per-type collapse at $10.9\%$ where their $27\%$ spurious rate needs $40$--$50\%$.
+Every figure here, with its controls, is in the \emph{Supporting detail} section.
 
 Figure~\ref{fig:maxdrop} shows what ``resolution'' means on the $x$-axis: the organisers'
 statistic takes \textbf{35 distinct values} with 11 cases inside the withheld band, ours takes
-\textbf{8} with none inside it. \cmt{c7a50b6}{\texttt{cr\_fig\_maxdrop.txt}}
+\textbf{8} with none inside it.
 
 \section{Three checkpoints that caught us}
 \label{sec:checkpoints}
-Each cost one script and no GPU time, and each reversed a conclusion we had already written down.
+Three one-script checks, none of them needing a GPU, each overturned something we had already
+concluded.
 
 \paragraph{(a) A length control, because the first probe was reading problem length.} Our first
 probe scored cross-validated balanced accuracy $0.634$ on 137 problems and we believed it. Word
@@ -240,84 +291,64 @@ problems of at least 15 words dropped the probe to $0.44$, at least 20 words to 
 was in the labels, not the model: one perturbation type (Domain) destroyed 50 of 52 problems of
 twelve words or fewer while the other four types were length-independent, so that label set largely
 recorded a domain rewrite breaking a short problem.
-\cmt{64c6ca3}{\texttt{length\_confound.py}, \texttt{topic\_confound.py}}
 
 Residualising a confound is the usual response and it is weaker than it looks, because it also
-removes real signal and the reader cannot tell which happened. The stronger test is a second data
-set where the confound's sign is \emph{reversed}, and we had one: on the official 33 problems
-shorter problems are robust (length$\to$robust AUC $0.669$), on our own 88 longer ones are
-($0.372$). Memorisation scores followed the flip to within $0.017$--$0.035$ AUC ($0.704$ then
-$0.389$), identifying them as a length proxy in a way residualisation cannot. That closed five
-hypotheses at once. \cmt{64c6ca3}{\texttt{h23\_length\_proxy.txt}}
+removes real signal and the reader cannot tell which happened. The stronger test is a second data set where the
+confound's sign is \emph{reversed}, and we had one; memorisation scores followed the flip to
+within $0.017$--$0.035$ AUC, identifying them as a length proxy in a way residualisation cannot,
+and that closed five hypotheses at once (\emph{Supporting detail}).
 
-\paragraph{(b) A label-stability test, because labels move when you re-run them.} Scores on small
+\paragraph{(b) A label-stability test, because labels move when you re-run them.}\linelabel{ln:flip} Scores on small
 label sets move because the labels move, and \emph{how much} depends on whether anything else
-changed. We separate the two cases and give both denominators
-(Appendix~\ref{app:stability} collects them in one table).
+changed. Both denominators are in Appendix~\ref{app:stability}.
 \emph{Same settings, independent re-run}: two of our runs happened to overlap on the same problems
 at identical model, $k$ and token cap, and there the agreement was $16/17 = 94\%$ at $k{=}8$ and
 $14/19 = 74\%$ at $k{=}4$. \emph{One setting changed}: re-labelling 20 problems with only the
 decoding temperature moved, $0.6 \to 1.0$ with top-$k$ 40, flipped 7 labels and pushed one into the
 withheld band ($13/20 = 65\%$); removing a detokenisation defect and re-sampling two DeepSeek slices
-gave $13/21 = 62\%$ and $12/18 = 67\%$. The earlier version of this report compressed all of these
-into ``about a quarter flip'', which reads the changed-setting number as if it were the re-run
-number; at $k{=}8$ and identical settings the flip rate is $6\%$, and the quarter-scale figures
-belong to $k{=}4$ or to a changed setting.
-\cmt{c43d24d}{\texttt{aaai/label\_repro.txt}}, \cmt{261131c}{\texttt{temp\_sens\_report.txt}},
-\cmt{0b72579}{\texttt{dsrelabel\_compare.txt}}
+gave $13/21 = 62\%$ and $12/18 = 67\%$.
 
-Two caveats keep these from being over-read. The overlaps are 17 and 19 problems, so a binomial
-standard error of $6$--$10$ percentage points sits on each rate; and the $k{=}8$ overlap has a
-ceiling effect, most of its rows having $\texttt{base\_acc}=1.0$ and $\texttt{max\_drop}=0$, so both
-runs call them robust easily. The \emph{direction} --- more samples, more reproducible --- is
-supported by two independent measurements; the \emph{size} is not pinned by two rows of 17 and 19.
 
 The consequence is quantitative all the same. Our own $k{=}4$-versus-$k{=}8$ comparison on the
 \emph{same} 30 problems moved one method's AUC from $0.721$ (labels built at $k{=}8$) to $0.571$
 (the same problems relabelled at $k{=}4$), with nothing changed but the label rule's sample count.
-A third measurement puts a curve on it: sub-sampling the $k{=}8$ evidence down to $k'$ and
-re-deriving labels flips $0.2$--$16.6\%$ of them depending on model and $k'$, and the downstream AUC
-moves with a standard deviation of $0.015$--$0.073$ across seeds --- a conditional lower bound,
-since it re-labels a fixed problem set rather than re-running screening.
-\cmt{bdb4d53}{\texttt{aaai\_stability\_report.txt}} Reporting re-run agreement next to a self-label
+A sub-sampling curve in the \emph{Supporting detail} section puts a conditional lower bound on
+the same effect.
+ Reporting re-run agreement next to a self-label
 score costs one extra run and tells the reader how much of the score is addressable.
 
-\paragraph{(c) Do not read a multivariate fit's score as a single feature's direction.} We had
-observed, five times under four different instruments, that \emph{robust} problems move \emph{more}
-under answer-preserving edits than the pre-registered direction expected --- four instruments,
-AUCs from $0.281$ to $0.615$ with three of four models below chance on each, listed with their
-per-model values in the \emph{Supporting detail} section. One of those five was a
+\paragraph{(c) Do not read a multivariate fit's score as a single feature's direction.}\linelabel{ln:multi} We had observed, five
+times under four instruments, that \emph{robust} problems move \emph{more} under answer-preserving
+edits than the registered direction expected (AUCs $0.281$--$0.615$, three of four models below
+chance on each; per-model values in \emph{Supporting detail}). One of those five was a
 three-feature logistic fit on entropy-trajectory features that produced a leave-one-problem-out AUC
 of $\mathbf{0.123}$ for one model --- far below chance --- and we were one step from treating
 $0.123$ as strong evidence about the entropy feature's sign. It is not: in the same run the three
-features \emph{individually} scored $0.531$, $0.515$ and $0.550$, i.e.\ nothing. The $0.123$ is what
-a three-parameter fit does to 33 rows when it latches onto the wrong direction, and the strongest
-regularisation in the grid was selected in 27 of 33 folds without preventing it.
+features \emph{individually} scored $0.531$, $0.515$ and $0.550$, i.e.\ nothing. The $0.123$ is what a three-parameter fit does to 33 rows when it
+latches onto the wrong direction; the strongest regularisation in the grid was selected in 27 of
+33 folds without preventing it.
 
-We then pre-registered and ran the flip as a \emph{single}-feature test on four self-labelled arms it
-had never been evaluated on. All four stayed inside their shuffle nulls ($0.721$, $0.562$, $0.337$,
-$0.526$ against upper bounds $0.740$, $0.686$, $0.756$, $0.618$), and the model that had motivated
-the flip came out at $0.337$ --- the \emph{original} direction, not the flipped one. The flip is not
-supported, and the apparent evidence for it was an artefact of reading a fit as a feature.
-\cmt{0fe94a2}{\texttt{entlens\_report.txt}}, \cmt{4fcd838}{\texttt{flipent\_report.txt}}
+A pre-registered single-feature replication on four self-labelled arms it had never seen left
+all four inside their nulls, the motivating model back in the \emph{original} direction
+(\emph{Supporting detail}). The flip is an artefact of reading a fit as a feature.
 
-Before accepting any of these reversals we audited the labels themselves: five checks --- label
-dtype, both sign conventions, text alignment, $\rho(\texttt{is\_robust}, \texttt{max\_drop})$ and an
-end-to-end planted label --- all passed, so the reversals are not bookkeeping
-(\emph{Supporting detail} section). \cmt{e0feda3}{\texttt{label\_audit.txt}}
+A five-check label audit passed, so the reversals are not
+bookkeeping (\emph{Supporting detail}).
 
-\section{At \texorpdfstring{$n{=}33$}{n=33}, nothing beats a constant predictor}
+\section{At \texorpdfstring{$n{=}33$}{n=33}, nothing we pre-registered clears its null}
 \label{sec:power}
+On the organisers' 33 problems most of what we tried is no better than always predicting ``robust'', and nothing we pre-registered clears its own shuffle null.
 \begin{table}[t]
 \centering\scriptsize
 \caption{Every method we evaluated on the organisers' 33 problem-level labels, against the two
 baselines. Accuracy is the decision rule's accuracy with thresholds fixed inside training folds
-only; ``clears'' is accuracy above that method's own 1000-permutation shuffle-null 95\% upper bound.
-H-FIN rows are exploratory (\S\ref{sec:acting}); B7 uses a different 19-problem label set and is not
+only.
+The natural-termination rows T1--T5 are exploratory (\S\ref{sec:acting}); B7 uses a different 19-problem label set and is not
 directly comparable. ``Clears own null'' is \X\ when accuracy exceeds that method's own
 1000-permutation shuffle-null 95\% upper bound, ``at bound'' when it equals it to three decimals,
 and ``no'' otherwise. Method codes are expanded in Appendix~\ref{app:glossary}. Full per-hypothesis list in Appendix~\ref{app:negatives}.}
 \label{tab:honest}
+{\renewcommand{\arraystretch}{0.88}%  22행 표의 행 높이만 줄인다 — 내용 불변
 \begin{tabular}{llrrc}
 \toprule
  & method & accuracy & AUC & clears own null \\
@@ -349,13 +380,13 @@ B7 & accuracy drop vs.\ \textbf{gold} (19-problem set, both signs) & $0.579$ & $
 D1 & $N{=}4$, $K{=}6$ answer-preserving perturbations, cap 24576 & $0.645$ & $0.673$ & no \\
 \midrule
 \multicolumn{5}{l}{\emph{natural termination} (exploratory, and see \S\ref{sec:acting})} \\
-H1 & cap 12288, DeepSeek & $0.485$ & $0.575$ & no \\
-H2 & cap 12288, Skywork & $0.697$ & $0.683$ & at bound \\
-H3 & cap 12288, Olmo & $\mathbf{0.818}$ & $0.850$ & \X \\
-H4 & \;3-model mean & $0.667$ & --- & \X \\
-H5 & \;per-model routing hybrid (H2, H3 + length elsewhere) & $\mathbf{0.682}$ & --- & \X \\
+T1 & cap 12288, DeepSeek & $0.485$ & $0.575$ & no \\
+T2 & cap 12288, Skywork & $0.697$ & $0.683$ & at bound \\
+T3 & cap 12288, Olmo & $\mathbf{0.818}$ & $0.850$ & \X \\
+T4 & \;3-model mean & $0.667$ & --- & \X \\
+T5 & \;per-model routing hybrid (T2, T3 + length elsewhere) & $\mathbf{0.682}$ & --- & \X \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 Table~\ref{tab:honest} is the whole programme on one axis, and three things read off it.
@@ -365,29 +396,16 @@ above; the AUC column agrees, with \textbf{four rows below $0.5$} (B1, B3, B4, B
 \emph{Second, problem length is the honest baseline and it is not significant either}: AUC $0.671$,
 the highest of any non-generation method, yet inside its own shuffle null (upper bound $0.70$), with
 accuracy $0.636$ one problem above the constant. Our submitted length rule therefore rests on
-calibration rather than ranking --- score $-\log(\text{words})$, threshold fixed so the predicted
-True rate equals the label prior ($20/33 = 0.6061$; threshold $-4.197174$, achieved rate exactly
-$0.6061$) --- and it loads no model and generates no tokens, $9.15$\,ms for an 8-model, 40-problem
-run, so the failure modes that voided our generation-based submissions cannot occur.
-\cmt{cb9c291}{\texttt{lencal\_artifacts.txt}}
-\emph{Third, the inner cross-validation keeps saying the same thing}: it picked the strongest
-regularisation in the grid in 29 of 33 folds for one model and 22 of 33 for another, and switching
-from our labels to the organisers' did not change that, which locates the symptom in the
-dimension-to-row ratio rather than in label noise. Appendix~\ref{app:power} makes it concrete: with a signal of known size planted in one feature
-dimension and pushed through the real evaluation path, the pipeline recovers $0.696$ from a
-$20\sigma$ signal at $d{=}400$ and only $0.53 \pm 0.09$ at $d{=}3584$--$4096$, which is the
-dimensionality our features actually have. ($\sigma$ is one standard deviation of a single feature:
-we draw $X \sim \mathcal{N}(0,1)^{n \times d}$ and add $\sigma$ to column 0 of the robust rows. The
-PCA-24 step is inside the pipeline, not the planted dimension --- the two numbers describe different
-stages, which an earlier draft conflated.) A probe scoring $0.573$ here is inside the range where a
-planted $20\sigma$ signal would also have scored.
-\cmt{e0feda3}{\texttt{label\_audit.txt}}, \cmt{c7a50b6}{\texttt{cr\_planted\_dims.txt}}
+calibration rather than ranking (Appendix~\ref{app:subs}).
+\emph{Third, the inner cross-validation keeps saying the same thing}\linelabel{ln:power}: it picks the strongest
+regularisation in the grid in most folds whichever label set is used, which locates the symptom
+in the dimension-to-row ratio rather than in label noise. A probe scoring $0.573$ here is
+inside the range where a planted $20\sigma$ signal would also have scored (Appendix~\ref{app:power}, \emph{Supporting detail}).
 
 \section{Acting instead of probing: the budget wall, measured against gold}
 \label{sec:acting}
-If a probe cannot read the label off internal states, the remaining option is to \emph{act}: load the
-judged model, perturb the problem in ways that preserve the answer, and watch the answer. We built
-that as a submission and ran five pre-registered rounds (B3--B7 and D1 in Table~\ref{tab:honest}).
+Running the judged model on perturbed problems follows the label definition directly, but the time limit makes the model wrong before it can be fragile.
+We built that as a submission and ran five pre-registered rounds (B3--B7 and D1 in Table~\ref{tab:honest}).
 
 \paragraph{The mechanism works; the budget kills it.} Cutting the chain of thought at a cap and then
 \emph{forcing} an answer makes every sequence emit an integer ($94.2$--$100\%$ extraction across four
@@ -400,23 +418,17 @@ $\mathbf{0.868}$. The gap is $\mathbf{0.693}$, and since the statistic is
 $\text{base\_acc} - \min_t \text{var\_acc}_t$, a base accuracy of zero leaves nothing to drop: the
 score took one distinct value across the set, so both pre-registered signs returned the identical
 number. The metric did not point the wrong way; it ceased to exist.
-\cmt{f79c33f}{\texttt{ttp\_r3\_report.txt}}
 
-\paragraph{And the substitute everyone uses is quantitatively wrong.} Lacking gold answers, every
-earlier test-time replication --- ours included --- scored ``did the answer change'' instead of ``did
-the model get it wrong''. On those same 19 problems the substitute reports $0.842$ where gold reports
-$0.175$: a $\mathbf{4.8\times}$ overestimate, because a consistently wrong model has a stable
-majority answer. What a submission can buy is the stability of an error; what the label asks for is
-the fragility of a correct solution. Implementing the definition faithfully ($N{=}4$, $K{=}6$
-answer-preserving perturbations, majority rule, cap 24576) reaches AUC $0.673$ inside its null, and a
-reduced $K{=}2$ rename-only version of itself reaches $0.675$ --- perturbation diversity moved the
-AUC by $0.002$, so faithfulness was not the missing piece (\emph{Supporting detail} section).
-\cmt{0fe94a2}{\texttt{h22\_official33\_skywork\_report.txt}}
+\paragraph{And the substitute everyone uses is quantitatively wrong.} Lacking gold answers, every earlier test-time
+replication --- ours included --- scored ``did the answer change'' instead of ``did the model get
+it wrong''. On those same 19 problems the substitute reports $0.842$ where gold reports $0.175$:
+a $\mathbf{4.8\times}$ overestimate. What a submission can buy is the stability of an error; what the label asks for is
+the fragility of a correct solution. Implementing the definition faithfully does not help either, and perturbation diversity is not
+the missing piece (\emph{Supporting detail}).
 
-\paragraph{One rule does clear its null --- and cannot be bought.} The exception is the simplest
-behavioural signal in the set and not ours originally: a public competitor repository reports a
-non-probing rule in which a problem is robust if its attempts terminate naturally inside the token
-cap~\cite{econlearn}. We had measured that quantity as a continuous completion rate (AUC $0.671$ at
+\paragraph{One rule does clear its null --- and cannot be bought.} The exception is not ours originally: a public
+competitor repository reports a non-probing rule --- a problem is robust if its attempts
+terminate naturally inside the token cap~\cite{econlearn}. We had measured that quantity as a continuous completion rate (AUC $0.671$ at
 cap 16384, $0.779$ at cap 8192) but never as a decision rule, having closed the generation-length
 family as budget-bound. Re-evaluated as an absolute rule --- robust iff at least half the attempts
 finish inside the cap --- on stored generations at cap 12288 it gives accuracy $0.818$ for Olmo
@@ -424,7 +436,6 @@ finish inside the cap --- on stored generations at cap 12288 it gives accuracy $
 $\mathbf{0.667}$. Routing the two models that clear their nulls to this rule and the other two to the
 length rule gives $\mathbf{0.682}$ against a null upper bound of $0.637$ --- the highest number we
 measured on these labels and the only one above both baselines.
-\cmt{98d20b7}{\texttt{hfin\_report.txt}, \texttt{hfin\_hybrid\_report.txt}}
 
 Three caveats make this a measurement rather than a method. \textbf{(i) The routing is post-hoc}
 --- the two models were chosen \emph{after} seeing per-model accuracies, so the pre-registrable
@@ -432,8 +443,8 @@ object is the three-model mean $0.667$. \textbf{(ii) The setting that works cann
 final-set scale}: only cap 12288 clears the gate (cap 8192 gives $0.546$, cap 4096 $0.404$), and
 under our measured timing model 35 problems at that cap cost $2802$\,s for Skywork and $3650$\,s for
 Olmo against a $3300$\,s total, so at final-set scale both models fall back and the submission
-\emph{becomes} the length rule. Lowering the cap does not help: ``finished naturally'' saturates to
-False, which is silence, not signal. \textbf{(iii) The rule may be re-reading the label definition}
+\emph{becomes} the length rule. Lowering it does not help: ``finished naturally'' saturates to False
+--- silence, not signal. \textbf{(iii) The rule may be re-reading the label definition}
 --- the organisers' labels are accuracies inside a fixed budget, so ``does it finish inside a
 budget'' is partly the same measurement, which breaks transfer whenever that budget differs.
 
@@ -443,20 +454,19 @@ the length rule and to the board median: the offline margin of $0.682$ over $0.6
 
 \section{Conclusion}
 \label{sec:conclusion}
-Three numbers carry this report. A probe scoring $0.850$ on labels we generated scored $0.610$ when
-those weights were applied to the organisers' labels and $0.573$ when refitted on them, and it is
-not the classifier (span $0.232$ over five of them, fewer parameters scoring worse) and not the
-decision rule (ours reproduces theirs 82/82). What distinguishes the two label sets, among the five
-things that differ at once, is the one we can put a number on: ours resolve accuracy to $1/8$ and
-theirs to $1/100$, and an independent re-run at $k{=}4$ disagrees on a quarter of ours against $6\%$
-at $k{=}8$. The definition can be reproduced inside a submission but not usefully, because the
-accuracy it needs is $0.868$ at the budget the labels were made with and $0.175$ at the budget a
-submission can buy. And at $n{=}33$ our own pipeline recovers only $0.53 \pm 0.09$ from a $20\sigma$
-planted signal at our real feature dimensionality, which bounds how strongly any null here may be
-read, ours included.
+The same probe clears its own shuffle null on labels we generated and sits inside the null on
+the organisers', though at this $n$ one model of three carries that first result (\S\ref{sec:power}).
+A probe scoring $0.850$ on labels we generated --- at a window picked after seeing three, the
+pre-registered one scoring $0.619$ --- scored $0.610$ with those weights frozen on the
+organisers' labels and $0.573$ refitted on them, and changing among five classifiers does not
+close it (span $0.232$) while our decision thresholds reproduce the organisers' on all 82 public
+rows. Of the five things
+that differ at once, the one we can put a number on is resolution: ours resolve accuracy to $1/8$
+and theirs to $1/100$, and an independent re-run at $k{=}4$ disagrees on a quarter of ours against
+$6\%$ at $k{=}8$.
 So: when reporting a probe score obtained on labels you generated, report the resolution of those
-labels and their agreement on an independent re-run beside it, and treat the score as an upper bound
-until it survives a label source you did not generate.
+labels and their agreement on an independent re-run beside it, and treat the score as provisional
+until it is validated against an independent label source.
 
 % ============================================================================
 %  Everything below is excluded from the 5-page limit by the call for reports.
@@ -470,8 +480,9 @@ judged models), in screening (we kept only $\texttt{base\_acc} \ge 0.5$), in per
 Table~\ref{tab:resolution} is a comparison across all five at once. We single out resolution because
 it is the one we can quantify on both sides and the one whose effect we can re-measure by
 sub-sampling, not because the others are excluded; a design that varied $k$ alone on a fixed problem
-set would be needed to attribute the gap, and we did not buy it. What we do exclude, by direct
-measurement, is the classifier and the decision rule.
+set would be needed to attribute the gap, and we did not buy it. What direct measurement does
+support is narrower: changing the classifier does not close the gap, and our decision thresholds
+match the organisers' on all 82 public rows.
 
 \textbf{Pre-registration is self-attested.} Each hypothesis was fixed in a versioned notebook before
 its measurement and the commit timestamps are in the public repository, but the registry is our own
@@ -488,14 +499,14 @@ the accuracy axis is nearly constant (standard deviations $0.120$, $0.167$, $0.0
 every greedy continuation was correct, $32/32$). Including the problems the screening stage rejected
 raises those to $0.215$, $0.205$, $0.284$. Any claim of the form ``the probe reads whether the model
 knows this problem'' has to contend with a label set built by discarding the problems it does not
-know. \cmt{73ca8d1}{\texttt{r5\_rows.txt}}
+know.
 
 The mid-generation features use one greedy continuation per problem while the labels aggregate
 roughly 100 stochastic ones; we tested a 4-sample average at the labels' own decoding settings and it
 was \emph{worse} than greedy ($0.757$ vs $0.872$), so the asymmetry is unresolved rather than
-dismissed. \cmt{58b2e7d}{\texttt{probe\_gen\_report\_samp.txt}} The model$\times$problem component is
-unmeasurable on the public training set by construction, since all 11 problems appearing for more
-than one model carry identical labels. The H-FIN result in \S\ref{sec:acting} is computed from stored
+dismissed.  The model$\times$problem component is
+not observable in the public training data: all 11 problems that appear under two or more models
+carry the same label. The natural-termination result (T1--T5) in \S\ref{sec:acting} is computed from stored
 generations rather than a fresh pre-registered run, its routing is post-hoc, and we have not measured
 it on any label source other than the organisers' 33. Two measurement defects we found late are
 reported in Appendix~\ref{app:defects}; both inflated or deflated a model's apparent capability and
@@ -507,7 +518,6 @@ a time in about 15 submissions. At the time of writing the public board holds 17
 9 perfect scores and 53 above $0.86$ on the small track and 1 perfect on the main track; medians are
 $0.57$ and $0.52$. We did not probe the labels and we do not report rank. Every number in this report
 is measured against the public training labels or our own, never against the hidden set.
-\cmt{98d20b7}{\texttt{codabench\_ids.txt}}
 
 Finally, a reproducibility limitation of our own release: the development repository tracks 3.5\,GB
 of feature caches including six files above GitHub's 100\,MB limit, so the public release is a
@@ -528,11 +538,15 @@ is printed by a committed script into a committed log, several of the correction
 recorded here originated in the author challenging an AI-stated conclusion, and the three
 checkpoints in \S\ref{sec:checkpoints} were instituted after specific AI-authored misreadings were
 caught. To state the boundary explicitly, the following involved no AI system: the decision of what to
-pre-register, when to abandon a line of work and what to claim or retract; every Codabench
-submission and every leaderboard reading; and the production of any reported number --- each
-value is printed into a committed log by a committed script, and a checker confirms that every
-three- and four-decimal figure in this report occurs in one of those logs (123 of 123, with
-integers and two-decimal leaderboard scores outside its scope). One place where a language model
+pre-register, when to abandon a line of work and what to claim or retract; and every Codabench
+submission and every leaderboard reading. Reported numbers are a narrower claim rather than an
+exception. The agent ran the measurement scripts, but no figure here was typed or edited by hand
+or asserted by the AI: every value is printed by a committed script into a committed log, and a
+checker confirms that every three- and four-decimal figure in this report occurs in one of those
+logs (190 of 190, with integers and two-decimal leaderboard scores outside its scope). That
+checker matches strings and not provenance, which is a real limit: one derived figure in
+Table~\ref{tab:resolution} passed only because the same digits occur in an unrelated log, so we
+recomputed it from its own sources in a script of its own (Appendix~\ref{app:repro}). One place where a language model
 produced experimental \emph{data} rather than assistance --- the model-rewritten perturbations
 in the label-generation study --- is reported as a measured step with its own acceptance test. No AI system is an author; responsibility for the content is the author's.
 
@@ -559,9 +573,133 @@ in-domain, with cross-validated correlations $0.102$, $-0.067$, $0.172$.)
 \end{thebibliography}
 
 \appendix
+%  부록은 쪽수 계산 구역 밖이다. 긴 파일 경로가 많아 \sloppy 로 넘침을 흡수한다.
+\sloppy
 \subsection*{Supporting detail (moved from the body for the page limit)}
 \label{app:detail}
 Verbatim measurement detail for the compressed claims in \S\ref{sec:resolution}, \S\ref{sec:checkpoints} and \S\ref{sec:acting}.
+
+
+\paragraph{Detail moved out of the body for the official style.}\linelabel{ln:moved} The page budget counts
+Abstract and \S1--\S7 only; these passages were compressed there and are kept here in full.
+
+\textbf{The sign-reversal check (\S\ref{sec:checkpoints}a).} On the official 33 problems
+shorter problems are robust (length$\to$robust AUC $0.669$); on our own 88, longer ones are
+($0.372$). The memorisation scores followed that flip to within $0.017$--$0.035$ AUC ($0.704$
+then $0.389$), which is why we read them as a length proxy rather than residualising them.
+
+\textbf{Two caveats on the re-run rates (\S\ref{sec:checkpoints}b).} The overlaps are 17 and 19
+problems, so a binomial standard error of $6$--$10$ percentage points sits on each rate; and the
+$k{=}8$ overlap has a ceiling effect, most of its rows having $\texttt{base\_acc}=1.0$ and
+$\texttt{max\_drop}=0$, so both runs call them robust easily. The \emph{direction} --- more
+samples, more reproducible --- is supported by two independent measurements; the \emph{size} is
+not pinned by two rows of 17 and 19.
+
+\textbf{The sub-sampling curve (\S\ref{sec:checkpoints}b).} Sub-sampling the $k{=}8$ evidence
+down to $k'$ and re-deriving labels flips $0.2$--$16.6\%$ of them depending on model and $k'$,
+and the downstream AUC moves with a standard deviation of $0.015$--$0.073$ across seeds. It is a
+conditional lower bound, since it re-labels a fixed problem set rather than re-running screening.
+
+\textbf{What ``about a quarter flip'' got wrong (\S\ref{sec:checkpoints}b).} An earlier version
+of this report compressed all of these into one phrase, which reads the changed-setting number as
+if it were the re-run number. At $k{=}8$ and identical settings the flip rate is $6\%$; the
+quarter-scale figures belong to $k{=}4$ or to a changed setting.
+
+\textbf{Why the feature comes from a ninth sample (\S\ref{sec:setup}).} The eight samples the
+label aggregates were drawn at $T{=}0.6$ and only their accuracy counts were retained, so the
+features come from a ninth, separately generated greedy pass under the same prompt. That leaves a
+deterministic feature against a label averaging eight stochastic solutions.
+
+
+\textbf{How the submitted length rule is calibrated (\S\ref{sec:power}).} It scores
+$-\log(\text{words})$ and fixes the threshold so the predicted True rate equals the label prior
+$20/33$. It loads no model and generates no tokens, so the failure modes that voided our
+generation-based submissions cannot occur.
+
+\textbf{The five label checks (\S\ref{sec:checkpoints}c).} Dtype, both sign conventions, text
+alignment, $\rho(\texttt{is\_robust}, \texttt{max\_drop})$ and an end-to-end planted label.
+
+\textbf{How the soft cap is divided (\S\ref{sec:setup}).} The 3300\,s cap exists so that a timing
+mis-estimate degrades to a fallback instead of voiding the run; it is divided by the number of
+calls that generate, giving $3300/4 = 825$\,s per call on the small track and $\approx 1650$\,s
+when only two models generate.
+
+\textbf{Length's direction on our 93 (\S\ref{sec:resolution}).} As a raw ranking against
+$\log(\text{words})$ it scores $0.332$, $0.431$ and $0.207$, i.e.\ \emph{shorter is robust} in
+all three (robust problems average 43--51 words against 64--83), the same direction as on the
+organisers' 33.
+
+
+\textbf{Two label counts, and they are different sets (\S\ref{sec:resolution}).} The \textbf{93} are
+the $k{=}8$ three-model set behind every probe number in this report (Skywork 30, Olmo 31,
+DeepSeek 32); the \textbf{88} in \S\ref{sec:checkpoints} are an older single-model $k{=}4$ set
+with only \textbf{69 distinct problems}. Table~\ref{tab:resolution} never uses the 88.
+
+
+\textbf{The single-feature replication (\S\ref{sec:checkpoints}c).} On four self-labelled arms
+the entropy feature scored $0.721$, $0.562$, $0.337$ and $0.526$ against nulls of $0.740$,
+$0.686$, $0.756$ and $0.618$ --- all inside --- with the motivating model at $0.337$, i.e.\ the
+direction the three-feature fit had appeared to reverse.
+
+
+\textbf{What the inner CV picked, and the planted-signal range (\S\ref{sec:power}).} The strongest
+regularisation in the grid was selected in 29 of 33 folds for one model and 22 of 33 for
+another, and switching from our labels to the organisers' did not change that. A $20\sigma$
+signal planted in one feature dimension and pushed through the real evaluation path is
+recovered at $0.696$ for $d{=}400$ but only $0.53 \pm 0.09$ at $d{=}3584$--$4096$, the
+dimensionality our features actually have.
+
+
+\textbf{Layer matching in Table~\ref{tab:resolution}.} All three probe rows use $L/2$ because
+only that layer was extracted on the organisers' side. With the layer chosen by inner CV from
+four candidates instead, row 1 reads $0.981/0.762/0.874$ with model mean $0.872$ --- so the
+gap between the two label sources is not a layer-selection artefact.
+
+\textbf{Faithful replication of the label definition (\S\ref{sec:acting}).} With $N{=}4$, $K{=}6$
+answer-preserving perturbations, the majority rule and cap 24576 it reaches AUC $0.673$, inside
+its null; a reduced $K{=}2$ rename-only version of itself reaches $0.675$. Perturbation
+diversity moved the AUC by $0.002$, so faithfulness was not the missing piece.
+
+
+\paragraph{The first row's own shuffle null, and a test we first got wrong.}\linelabel{ln:null1}
+Table~\ref{tab:resolution} compares a probe scoring $0.850$ on our labels with $0.573$--$0.610$
+on the organisers'. Computing the first row's null the same way --- 1000 permutations, layer fixed
+at $L/2$, $C$ re-selected under every permuted label vector, the problem-level fold split and the
+label-free standardisation and PCA fitted once and reused --- gives per-model 95\% upper bounds
+$0.84$ (Skywork), $0.75$ (Olmo) and $0.92$ (DeepSeek). Only Skywork clears alone ($0.990$ against
+$0.84$); Olmo ($0.686$ against $0.75$) and DeepSeek ($0.874$ against $0.92$) do not, and
+DeepSeek's band is wide because only 3 of its 32 problems are spurious.
+\textbf{An earlier version of this paragraph compared the model mean to the average of those
+three bounds ($0.83$) and called the margin $0.02$. That is not a test} --- the mean of three
+upper bounds is not an upper bound on the mean. Averaging the three model AUCs \emph{within each
+permutation} instead gives the null of the quantity actually reported: its 95th percentile is
+$0.648$, so the observed $0.850$ is above it at one-sided $p = 0.001$, and the length-residual
+mean $0.785$ is above its own $0.632$ at $p = 0.002$ --- where the earlier comparison had made
+that companion look like a failure. Re-pairing permutations across models at random (10{,}000
+draws) moves the line to $0.656$, so nothing here depends on how draws are paired.
+Two properties of the design are worth stating because they cut in opposite directions. The
+null is \emph{narrower} than the per-model bands by construction, since averaging three
+independent draws shrinks the variance. And the folds are stratified on the true labels and
+then held fixed, so a permuted label vector can leave an inner training split with one class:
+that happens in $524/1000$ draws for Skywork, $965/1000$ for DeepSeek and $0/1000$ for Olmo,
+which could deflate the null. We measured it rather than assume it: at the 97.5th percentile the
+degenerate draws sit at $0.83$ against $0.84$ for the clean ones (Skywork) and $0.92$ against
+$0.89$ (DeepSeek, on only 35 clean draws), i.e.\ no deflation at the tail that decides the test.
+Re-running the whole null with the
+problem-level folds \emph{re-stratified on each permuted label vector} --- which removes the
+degeneracy by construction, since stratification then puts both classes in every fold ---
+widens the band a little and changes nothing else: the mean's 95th percentile moves from
+$0.648$ to $\mathbf{0.674}$ and the length-residual line from $0.632$ to $\mathbf{0.657}$, with
+both one-sided $p$ unchanged at $0.001$ and $0.002$ (per model $[0.18, 0.88]$, $[0.23, 0.78]$,
+$[0.14, 0.94]$). That is a sensitivity check, not a replacement for the count above: DeepSeek
+still contributes only 3 spurious problems, and the fixed-fold comparison it supports rests on
+35 clean draws.
+\cmt{80e3295}{\texttt{cr\_meanauc\_null\_refit.txt}}
+The cleanest reading is the one the table states: the single model whose null is untouched by
+this (Olmo, 10 spurious) does \emph{not} clear it, so the row's significance rests on the
+aggregate, and $n$ still limits both sides --- the same conclusion \S\ref{sec:power} reaches
+from the other direction.
+\cmt{9ab5666}{\texttt{cr\_meanauc\_null.txt}}
 
 \paragraph{It is not the classifier.} If over-fitting at 30 rows were the bottleneck, reducing
 learned parameters should help; it does the opposite. On identical rows, folds and null draws:
@@ -576,13 +714,15 @@ rows from the same design, labels and evaluation path gives 95\% intervals of wi
 $0.76$ (200 draws per model) --- so we do not even claim the ordering.
 \cmt{9c7a10e}{\texttt{cmp4\_report.txt}}, \cmt{f730878}{\texttt{probe\_subset\_shift.txt}}
 
-\paragraph{It is not the label rule either.} We had reverse-engineered the organisers' thresholds as
+\paragraph{The thresholds match; the label-generation procedures do not.} We had reverse-engineered the organisers' thresholds as
 $\texttt{max\_drop} \le 0.10 \Rightarrow$ robust, $\ge 0.25 \Rightarrow$ spurious, in between
 excluded. On all 82 public rows that rule reproduces \texttt{is\_robust} \textbf{82/82}: the 11
 withheld rows have \texttt{max\_drop} in $[0.110, 0.210]$, exactly the gap, and a grid sweep pins
 the lower threshold at $0.10$ with only the upper loose. This is \emph{in-sample} --- the rule came
-from these rows --- so it locates the thresholds, it does not validate them. The defect in our
-labels is resolution and reproducibility, not the decision rule.
+from these rows --- so it locates the thresholds, it does not validate them. Our thresholds
+reproduce the organisers' public labels, but the underlying label-generation procedures differ
+(ours is worst-type over three perturbation types, theirs majority-of-types over six).
+Resolution is one measurable difference, not an isolated explanation for the performance gap.
 \cmt{8adae75}{\texttt{org\_label\_rule.txt}}
 
 \paragraph{A cheaper symptom of the same problem.} Perturbation strength is bounded by
@@ -649,6 +789,54 @@ reduced version of itself: with $K{=}2$ and rename-only perturbations the AUC is
 diversity from two perturbation types to six moved the AUC by $0.002$, so faithful replication is
 not the missing piece. \cmt{0fe94a2}{\texttt{h22\_official33\_skywork\_report.txt}}
 
+\section{Method codes used in Table~\ref{tab:honest}}
+\label{app:glossary}
+Every code in Table~\ref{tab:honest} in one line, so the body can refer to them without defining
+them twice. All operate on the organisers' 33 problem-level labels unless noted.
+
+\begin{center}\small
+\begin{tabular}{lp{10.6cm}}
+\toprule
+code & what it computes \\
+\midrule
+P1 & Logistic probe on the hidden state of the \emph{problem text} (no generation), mean-pooled over
+problem tokens, one probe per model, scores averaged over models. \\
+P2--P3 & The mid-generation probe of \S\ref{sec:setup}. P2 re-fits on the organisers' labels;
+P3 freezes the weights fitted on ours and applies them (``transfer''). \\
+P4 & P3's score with the decision rule changed: instead of a fixed threshold, call the top half of
+each model's call ``robust''. \\
+P5 & P3's score averaged, rank for rank and weight $1{:}1$, with the problem-length score --- i.e.\
+each problem gets $\tfrac{1}{2}(\mathrm{rank}_{\text{probe}} + \mathrm{rank}_{\text{length}})$. \\
+P5a--P5b & Ablations of P3's per-model partition: P5a scores every problem with \emph{one} model's
+probe; P5b replaces the three per-model thresholds with a single shared one. \\
+P6 & \emph{Mass-mean} probe: the direction is simply the difference of class means,
+$w = \mu_{\text{robust}} - \mu_{\text{spurious}}$, with no fitted coefficients; the score is
+$w^\top x$ after standardisation. Fitted on our labels, transferred. \\
+P7 & Per-fold univariate selection: inside each training fold, keep the 24 raw dimensions most
+correlated with the label, then fit the same logistic. Exploratory. \\
+\midrule
+B1 & Three features of the token-entropy trajectory of a short generation (mean over the first
+quarter, slope, mean over the last quarter), combined by one logistic fit. \\
+B2 & \emph{Logit lens}: the fraction of the depth at which the model's answer token first exceeds
+probability $0.5$ when each layer's hidden state is decoded through the output head. \\
+B3 & Cut the chain of thought at 512 tokens, force an answer, and measure how often perturbed
+versions of the problem give the same forced answer as the original. \\
+B4 & As B3 at 1024 tokens with 3 samples, scored as accuracy drop against the \emph{pseudo-gold}
+(the majority answer of the original samples) rather than against agreement. \\
+B5 & Self-disagreement of three original samples --- no perturbation and no gold needed. \\
+B6 & Fit a direction predicting original accuracy on 156 held-out rows, then project the 33 once. \\
+B7 & As B4 but scored against \textbf{gold} answers, which exist for 19 of our own problems; both
+pre-registered signs reported. \\
+\midrule
+D1 & Faithful replication of the label definition at test time: $N{=}4$ samples, $K{=}6$
+answer-preserving perturbations, majority rule, truncated samples excluded, cap 24576. \\
+\midrule
+T1--T5 & \emph{Natural termination}: a problem is robust if at least half its attempts finish inside
+the token cap. T1--T3 are per model at cap 12288, T4 their mean, T5 the routing hybrid. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
 \section{Condensed negative results}
 \label{app:negatives}
 \begin{table}[h]
@@ -658,6 +846,7 @@ metric on the organisers' 33 problem-level labels unless noted; nulls are 1000-p
 problem-level shuffles. ``rev.'' marks a result opposite to the registered sign, which we did not
 flip. Logs are under \texttt{experiments/results/}.}
 \label{tab:negatives}
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{llrlc}
 \toprule
  & hypothesis (primary metric) & value & null 95\% & verdict \\
@@ -675,7 +864,7 @@ H11/H11b & surface-token knockout, all queries & $0.403$ & --- & no (effect $\ap
 H13 & surface-subspace PCA energy & $0.512$ & $[0.37,0.64]$ & no \\
 H14/H14b & generation length ratio under rename & $0.400$ & $[0.29,0.70]$ & rev. \\
 H15 & renameable surface symbol count & $0.760$ & $[0.30,0.70]$ & \X\ raw, no after length \\
-H16/H16b & prefill pooled probe & $0.531$ & $[0.31,0.72]$ & no \\
+H16/H16b & prefill mean-pooled probe & $0.531$ & $[0.31,0.72]$ & no \\
 H18--H19 & Min-K\%++, prefix completion, NLL gap & $0.368$--$0.490$ & --- & no \\
 H20 & original-only generation length & $0.850$ & $[0.30,0.72]$ & \X\ but budget-bound \\
 H20-M & per-model length, 3 models & $0.823$ & --- & saturation confound \\
@@ -685,10 +874,10 @@ H22 & faithful definition replication & $0.673$ & $[0.31,0.70]$ & no \\
 H23 & membership inference, own-model labels & $0.408$ & $[0.37,0.63]$ & no, length proxy \\
 \#77 & final probe protocol, model mean & $0.616$ & upper $0.78$ & no \\
 \#GEN-PROBE & mid-generation probe, window 512 & $0.619$ & upper $0.73$ & no \\
-\#CMP4 & five classifiers & span $0.232$ & --- & classifier is not the cause \\
+\#CMP4 & five classifiers & span $0.232$ & --- & classifier not the limiting factor \\
 \#LIT-PLAN & entropy trajectory, logit lens, mass-mean & $0.413$--$0.633$ & --- & no \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 Three of these are structural rather than simple nulls, and they are the ones we would carry
@@ -740,35 +929,16 @@ $0.49$ to $0.76$ (200 draws per model) --- wider than any design difference we m
 \S\ref{sec:resolution} declines to rank its five classifiers.
 \cmt{f730878}{\texttt{probe\_subset\_shift.txt}}
 
-\section{Two measurement defects}
-\label{app:defects}
-A tokeniser-level one: vLLM detokenised one of the four models through a legacy path, leaving a
-byte-level marker for spaces, so the grader scored correct answers as wrong at a rate of $0.293$.
-For two weeks this read as a model difference --- lowest \texttt{base\_acc}, highest spurious rate,
-below-chance AUC --- and all of it was one bug, visible only once we started saving raw generations.
-We re-generated the affected labels; about one third of them changed, and the model's mean original
-accuracy moved from $0.70$ to $0.97$. \cmt{abf4043}{\texttt{tok\_audit}}
-
-An extraction-level one: the answer parser reads \texttt{ANSWER:} lines and inline
-\texttt{\textbackslash(\textbackslash boxed\{\}\textbackslash)} but not display
-\texttt{\textbackslash[\textbackslash boxed\{\}\textbackslash]}, costing one model $5.0\%$ of its
-measured accuracy while costing another $0\%$, because the choice of output format differs by model.
-\cmt{ff9cb8c}{\texttt{extract\_fail\_audit.txt}}
-
-Both defects inflate or deflate a model's apparent capability, both were invisible in the aggregates
-we had been storing, and both are the reason our standing rule is now that any generation run must
-save its raw text.
-
-
 \section{Label resolution and re-run stability}
 \label{app:stability}
 \begin{figure}[h]
 \centering
 \includegraphics[width=0.74\linewidth]{fig_maxdrop.pdf}
-\caption{Both panels show the same statistic under the same two thresholds, with the withheld band
-shaded. The organisers' 82 cases take 35 distinct values on a $0.01$ grid, 11 of them inside the
-band; our 93 labels take 8 distinct values on a $0.125$ grid and none inside it, because the band is
-excluded when we build labels. One perturbation type failing twice out of eight is the smallest
+\caption{Our labels can take only 8 values; the organisers' take 35. Both panels show the same
+statistic under the same two thresholds, with the withheld band shaded: the organisers' 82 cases
+take 35 distinct values on a $0.01$ grid, 11 of them inside the band, and our 93 labels take 8
+distinct values on a $0.125$ grid with none inside it, because we exclude the band when we build
+labels. One perturbation type failing twice out of eight is the smallest
 event that can cross our spurious threshold, against roughly 25 of 100 for them.
 \cmt{c7a50b6}{\texttt{cr\_fig\_maxdrop.txt}}}
 \label{fig:maxdrop}
@@ -794,61 +964,14 @@ arise because the problem-pool sampler sorts its draw, so a later slice of a lar
 problems with an earlier slice of a smaller one --- an accident of the design rather than a planned
 replication, which is why only two such pairs exist.
 
-\section{Method codes used in Table~\ref{tab:honest}}
-\label{app:glossary}
-Every code in Table~\ref{tab:honest} in one line, so the body can refer to them without defining
-them twice. All operate on the organisers' 33 problem-level labels unless noted.
-
-\begin{center}\small
-\begin{tabular}{lp{10.6cm}}
-\toprule
-code & what it computes \\
-\midrule
-P1 & Logistic probe on the hidden state of the \emph{problem text} (no generation), mean-pooled over
-problem tokens, one probe per model, scores averaged over models. \\
-P2--P3 & The mid-generation probe of \S\ref{sec:setup}. P2 re-fits on the organisers' labels;
-P3 freezes the weights fitted on ours and applies them (``transfer''). \\
-P4 & P3's score with the decision rule changed: instead of a fixed threshold, call the top half of
-each model's call ``robust''. \\
-P5 & P3's score averaged, rank for rank and weight $1{:}1$, with the problem-length score --- i.e.\
-each problem gets $\tfrac{1}{2}(\mathrm{rank}_{\text{probe}} + \mathrm{rank}_{\text{length}})$. \\
-P5a--P5b & Ablations of P3's per-model partition: P5a scores every problem with \emph{one} model's
-probe; P5b replaces the three per-model thresholds with a single shared one. \\
-P6 & \emph{Mass-mean} probe: the direction is simply the difference of class means,
-$w = \mu_{\text{robust}} - \mu_{\text{spurious}}$, with no fitted coefficients; the score is
-$w^\top x$ after standardisation. Fitted on our labels, transferred. \\
-P7 & Per-fold univariate selection: inside each training fold, keep the 24 raw dimensions most
-correlated with the label, then fit the same logistic. Exploratory. \\
-\midrule
-B1 & Three features of the token-entropy trajectory of a short generation (mean over the first
-quarter, slope, mean over the last quarter), combined by one logistic fit. \\
-B2 & \emph{Logit lens}: the fraction of the depth at which the model's answer token first exceeds
-probability $0.5$ when each layer's hidden state is decoded through the output head. \\
-B3 & Cut the chain of thought at 512 tokens, force an answer, and measure how often perturbed
-versions of the problem give the same forced answer as the original. \\
-B4 & As B3 at 1024 tokens with 3 samples, scored as accuracy drop against the \emph{pseudo-gold}
-(the majority answer of the original samples) rather than against agreement. \\
-B5 & Self-disagreement of three original samples --- no perturbation and no gold needed. \\
-B6 & Fit a direction predicting original accuracy on 156 held-out rows, then project the 33 once. \\
-B7 & As B4 but scored against \textbf{gold} answers, which exist for 19 of our own problems; both
-pre-registered signs reported. \\
-\midrule
-D1 & Faithful replication of the label definition at test time: $N{=}4$ samples, $K{=}6$
-answer-preserving perturbations, majority rule, truncated samples excluded, cap 24576. \\
-\midrule
-H1--H5 & \emph{Natural termination}: a problem is robust if at least half its attempts finish inside
-the token cap. H1--H3 are per model at cap 12288, H4 their mean, H5 the routing hybrid. \\
-\bottomrule
-\end{tabular}
-\end{center}
-
 \section{Case-level results, per model}
 \label{app:case}
-Table~\ref{tab:honest} is problem-level. The grader scores \emph{cases}, so we give the same
+Table~\ref{tab:honest} is problem-level.\linelabel{ln:case} The grader scores \emph{cases}, so we give the same
 methods at case level, split by model. The constant baseline is not $0.606$ here but $0.732$,
 because one model supplies 37 of the 71 labelled cases.
 
 \begin{center}\small
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{lrrrrr}
 \toprule
 \texttt{model\_id} & cases & robust rate & constant & length rule & probe \\
@@ -861,7 +984,7 @@ because one model supplies 37 of the 71 labelled cases.
 \midrule
 all cases                                     & 71 & $0.732$ & $\mathbf{0.732}$ & $0.704$ & $0.620$ \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{center}
 \noindent$^{\dagger}$ no probe weights exist for this model, so the submission falls back to the
 length rule, exactly as it would at test time. The probe column uses each model's own weights and
@@ -872,43 +995,71 @@ below the constant on every model that has weights, which is the threshold misca
 case moves accuracy by $0.1$ or more, so we do not compare models to each other here.
 \cmt{c7a50b6}{\texttt{cr\_case\_level.txt}}
 
+\section{Two measurement defects}
+\label{app:defects}
+A tokeniser-level one: vLLM detokenised one of the four models through a legacy path, leaving a
+byte-level marker for spaces, so the grader scored correct answers as wrong at a rate of $0.293$.
+For two weeks this read as a model difference --- lowest \texttt{base\_acc}, highest spurious rate,
+below-chance AUC --- and all of it was one bug, visible only once we started saving raw generations.
+We re-generated the affected labels; about one third of them changed, and the model's mean original
+accuracy moved from $0.70$ to $0.97$. \cmt{abf4043}{\texttt{tok\_audit}}
+
+An extraction-level one: the answer parser reads \texttt{ANSWER:} lines and inline
+\texttt{\textbackslash(\textbackslash boxed\{\}\textbackslash)} but not display
+\texttt{\textbackslash[\textbackslash boxed\{\}\textbackslash]}, costing one model $5.0\%$ of its
+measured accuracy while costing another $0\%$, because the choice of output format differs by model.
+\cmt{ff9cb8c}{\texttt{extract\_fail\_audit.txt}}
+
+Both defects inflate or deflate a model's apparent capability, both were invisible in the aggregates
+we had been storing, and both are the reason our standing rule is now that any generation run must
+save its raw text.
+
+
 \section{Reproducing the numbers}
 \label{app:repro}
-\paragraph{Where each number comes from.} Every table and figure maps to one script and one
+\paragraph{Where each number comes from.}\linelabel{ln:repro} Every table and figure maps to one script and one
 committed log. The repository's \texttt{README} carries this same table.
 
-\begin{center}\small
-\begin{tabular}{llll}
+\begin{center}\scriptsize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}p{0.19\textwidth}p{0.28\textwidth}p{0.33\textwidth}l@{}}
 \toprule
-table / figure & script & log under \texttt{experiments/results/} & commit \\
+table / figure & script & log under \texttt{experiments/results/} & commit (dev) \\
 \midrule
-Table~\ref{tab:resolution} rows 1--3 & \texttt{analysis/cr\_layer\_matched.py} & \texttt{cr\_layer\_matched.txt} & \texttt{c7a50b6} \\
- & \texttt{analysis/org\_sub2048\_transfer.py} & \texttt{org\_sub2048\_transfer.txt} & \texttt{612707b} \\
- & \texttt{analysis/org\_train\_eval.py} & \texttt{org\_train\_report.txt} & \texttt{a1e7498} \\
-Table~\ref{tab:resolution} baselines & \texttt{analysis/cr\_baselines93.py} & \texttt{cr\_baselines93.txt} & \texttt{c7a50b6} \\
-Figure~\ref{fig:maxdrop} & \texttt{analysis/cr\_fig\_maxdrop.py} & \texttt{cr\_fig\_maxdrop.txt} & \texttt{c7a50b6} \\
-Appendix~\ref{app:stability} & \texttt{analysis/aaai\_label\_repro.py} & \texttt{aaai/label\_repro.txt} & \texttt{c43d24d} \\
- & \texttt{analysis/temp\_sens\_eval.py} & \texttt{temp\_sens\_report.txt} & \texttt{261131c} \\
- & \texttt{analysis/dsrelabel\_compare.py} & \texttt{dsrelabel\_compare.txt} & \texttt{0b72579} \\
-Table~\ref{tab:honest} probes & \texttt{analysis/probe\_gen\_eval.py} & \texttt{probe\_gen\_report\_supp\_w2048.txt} & \texttt{58b2e7d} \\
-Table~\ref{tab:honest} behaviour & \texttt{analysis/ttp\_eval.py} \emph{et al.} & \texttt{ttp\_report.txt}, \texttt{ttp\_r3\_report.txt} & \texttt{f79c33f} \\
-Table~\ref{tab:honest} H-FIN & \texttt{analysis/hfin\_eval.py} & \texttt{hfin\_report.txt} & \texttt{98d20b7} \\
-Table~\ref{tab:power} & \texttt{analysis/cr\_planted\_dims.py} & \texttt{cr\_planted\_dims.txt} & \texttt{c7a50b6} \\
+Table~\ref{tab:resolution} rows 1--3 & \texttt{analysis/}\allowbreak\texttt{cr\_layer\_matched.py} & \texttt{cr\_layer\_matched.txt} & \texttt{c7a50b6} \\
+ & \texttt{analysis/}\allowbreak\texttt{org\_sub2048\_transfer.py} & \texttt{org\_sub2048\_transfer.txt} & \texttt{612707b} \\
+ & \texttt{analysis/}\allowbreak\texttt{org\_train\_eval.py} & \texttt{org\_train\_report.txt} & \texttt{a1e7498} \\
+ & \texttt{analysis/}\allowbreak\texttt{table1\_aggregates.py} & \texttt{table1\_aggregates.txt} & \texttt{f9025c1} \\
+ & \texttt{analysis/}\allowbreak\texttt{cr\_layer\_}\allowbreak\texttt{matched\_null.py} & \texttt{cr\_layer\_}\allowbreak\texttt{matched\_null.txt} & \texttt{b2bf7fb} \\
+ & \texttt{analysis/}\allowbreak\texttt{cr\_meanauc\_null.py} & \texttt{cr\_meanauc\_null.txt} & \texttt{9ab5666} \\
+ & \texttt{analysis/}\allowbreak\texttt{cr\_meanauc\_null\_}\allowbreak\texttt{refit.py} & \texttt{cr\_meanauc\_null\_}\allowbreak\texttt{refit.txt} & \texttt{80e3295} \\
+Table~\ref{tab:resolution} baselines & \texttt{analysis/}\allowbreak\texttt{cr\_baselines93.py} & \texttt{cr\_baselines93.txt} & \texttt{c7a50b6} \\
+Figure~\ref{fig:maxdrop} & \texttt{analysis/}\allowbreak\texttt{cr\_fig\_maxdrop.py} & \texttt{cr\_fig\_maxdrop.txt} & \texttt{c7a50b6} \\
+Appendix~\ref{app:stability} & \texttt{analysis/}\allowbreak\texttt{aaai\_label\_repro.py} & \texttt{aaai/label\_repro.txt} & \texttt{c43d24d} \\
+ & \texttt{analysis/}\allowbreak\texttt{temp\_sens\_eval.py} & \texttt{temp\_sens\_report.txt} & \texttt{261131c} \\
+ & \texttt{analysis/}\allowbreak\texttt{dsrelabel\_compare.py} & \texttt{dsrelabel\_compare.txt} & \texttt{0b72579} \\
+Table~\ref{tab:honest} probes & \texttt{analysis/}\allowbreak\texttt{probe\_gen\_eval.py} & \texttt{probe\_gen\_report\_}\allowbreak\texttt{supp\_w2048.txt} & \texttt{58b2e7d} \\
+Table~\ref{tab:honest} behaviour & \texttt{analysis/}\allowbreak\texttt{ttp\_eval.py} \emph{et al.} & \texttt{ttp\_report.txt}, \texttt{ttp\_r3\_report.txt} & \texttt{f79c33f} \\
+Table~\ref{tab:honest} T1--T5 & \texttt{analysis/}\allowbreak\texttt{hfin\_eval.py} & \texttt{hfin\_report.txt} & \texttt{98d20b7} \\
+Table~\ref{tab:power} & \texttt{analysis/}\allowbreak\texttt{cr\_planted\_dims.py} & \texttt{cr\_planted\_dims.txt} & \texttt{c7a50b6} \\
 Table~\ref{tab:negatives} & per-hypothesis scripts & one log per row, named in the row & various \\
-Appendix~\ref{app:case} & \texttt{analysis/cr\_case\_level.py} & \texttt{cr\_case\_level.txt} & \texttt{c7a50b6} \\
-classifier span & \texttt{analysis/cmp4\_eval.py}, \texttt{p1\_lit.py} & \texttt{cmp4\_report.txt}, \texttt{p1\_lit\_report.txt} & \texttt{9c7a10e} \\
-label rule 82/82 & \texttt{analysis/org\_label\_rule.py} & \texttt{org\_label\_rule.txt} & \texttt{8adae75} \\
-row resampling & \texttt{analysis/probe\_subset\_shift.py} & \texttt{probe\_subset\_shift.txt} & \texttt{f730878} \\
-label audit & \texttt{analysis/label\_audit.py} & \texttt{label\_audit.txt} & \texttt{e0feda3} \\
-budgets & \texttt{analysis/ttp\_budget.py}, \texttt{hfin\_smoke.py} & \texttt{ttp\_budget.txt}, \texttt{hfin\_smoke.txt} & \texttt{0fe94a2} \\
+Appendix~\ref{app:case} & \texttt{analysis/}\allowbreak\texttt{cr\_case\_level.py} & \texttt{cr\_case\_level.txt} & \texttt{c7a50b6} \\
+classifier span & \texttt{analysis/}\allowbreak\texttt{cmp4\_eval.py}, \texttt{p1\_lit.py} & \texttt{cmp4\_report.txt}, \texttt{p1\_lit\_report.txt} & \texttt{9c7a10e} \\
+label rule 82/82 & \texttt{analysis/}\allowbreak\texttt{org\_label\_rule.py} & \texttt{org\_label\_rule.txt} & \texttt{8adae75} \\
+row resampling & \texttt{analysis/}\allowbreak\texttt{probe\_subset\_shift.py} & \texttt{probe\_subset\_shift.txt} & \texttt{f730878} \\
+label audit & \texttt{analysis/}\allowbreak\texttt{label\_audit.py} & \texttt{label\_audit.txt} & \texttt{e0feda3} \\
+budgets & \texttt{analysis/}\allowbreak\texttt{ttp\_budget.py}, \texttt{hfin\_smoke.py} & \texttt{ttp\_budget.txt}, \texttt{hfin\_smoke.txt} & \texttt{0fe94a2} \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{center}
 
 \paragraph{Data, pinned.} Organisers' labels: Hugging Face \texttt{aimo-interp/train-main-v2}
-(82 rows), cached in the release as \texttt{experiments/results/train-main-v2.parquet}. Our own
-problems: \texttt{AI-MO/aimo-validation-aime} (\texttt{data/train-00000-of-00001.parquet}) and
-\texttt{EleutherAI/hendrycks\_math} level 5 (\texttt{\{subject\}/test-00000-of-00001.parquet}),
+(82 rows), cached in the release as
+\texttt{experiments/results/}\allowbreak\texttt{train-main-v2.parquet}. Our own
+problems: \texttt{AI-MO/aimo-validation-aime}
+(\texttt{data/}\allowbreak\texttt{train-00000-of-00001.parquet}) and
+\texttt{EleutherAI/hendrycks\_math} level 5
+(\texttt{\{subject\}/}\allowbreak\texttt{test-00000-of-00001.parquet}),
 de-duplicated against the organisers' problems before use --- the resulting overlap is exact-match 0
 and maximum 8-gram Jaccard $0.000$. Judged models are the five named by the organisers; we label
 three of them. \textbf{The organisers' validation labels and the cached activations are not
@@ -922,7 +1073,8 @@ GPU-hour per model family:
 took $0.69$\,h on one H100 (\texttt{experiments/runpod/jobs/genprobe.py}).
 \item \emph{Feature extraction} (one forward pass per problem, no generation, 4-bit): $404$\,s for
 55 problems on one laptop RTX 2000 Ada (8\,GB), i.e.\ $\approx 7$\,s per problem per model
-(\texttt{experiments/probe\_pilot.py}, \texttt{experiments/probe\_gen.py}).
+(\texttt{experiments/}\allowbreak\texttt{probe\_pilot.py},
+\texttt{experiments/}\allowbreak\texttt{probe\_gen.py}).
 \end{itemize}
 Everything downstream of the caches --- every table and figure in this report --- runs on CPU in
 minutes, and the five camera-ready calculations added no GPU time at all.
@@ -948,6 +1100,12 @@ submission\_id & track & accuracy & method \\
 \end{tabular}
 \end{center}
 
+\paragraph{The length rule's calibration, exactly.} The rule of \S\ref{sec:power} scores
+$-\log(\text{words})$ and fixes one threshold so that the predicted True rate equals the label
+prior $20/33 = 0.6061$: the threshold is $-4.197174$ and the achieved rate is exactly $0.6061$.
+It loads no model and generates no tokens --- $9.15$\,ms for an 8-model, 40-problem run --- so
+timing guards, token-cap saturation and detokenisation faults cannot occur in it at all.
+
 The natural-termination hybrid of \S\ref{sec:acting} is the only method in
 Table~\ref{tab:honest} above both baselines, and it was packaged for both tracks after the
 measurements above (\texttt{dist/hfin-main.zip}, \texttt{dist/hfin-small.zip}; routing: Olmo and
@@ -972,8 +1130,8 @@ the latest submission per track; the IDs come from the account's submission hist
 Two measurements belong beside that nomination, and both are in the body rather than hidden here.
 First, its fixed threshold is miscalibrated off its training distribution: the predicted True rate
 is $0.48$--$0.50$ on the labels it was fitted to and $0.15$--$0.21$ on the official 33, where its
-accuracy falls below the constant predictor. Second, the same frozen weights transfer at pooled AUC
-$0.610$, below the $0.671$ of problem length alone. Removing either per-model partition --- one
+accuracy falls below the constant predictor. Second, the same frozen weights transfer at a model-mean AUC
+of $0.610$, below the $0.671$ of problem length alone. Removing either per-model partition --- one
 instrument for every model, or one shared threshold --- does not recover anything (rows P5a and P5b
 of Table~\ref{tab:honest}); so whatever the Main score of $0.62$ was, it was not the per-model
 routing. We nominate it because it is the submission this report analyses end to end, not because

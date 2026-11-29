@@ -105,6 +105,10 @@ artefacts and need **no GPU**; the only GPU cost is regenerating the feature cac
 | Table 1, row 2 (transfer) | `analysis/org_sub2048_transfer.py` | frozen `solutions/sub2048/artifacts/sub2048.json` | `org_sub2048_transfer.txt` |
 | Table 1, row 3 (direct training) | `analysis/org_train_eval.py` | LOPO, 33 problems | `org_train_report.txt` |
 | Table 1, baselines (length, `base_acc`, …) | `analysis/cr_baselines93.py` | same folds, 1-D features | `cr_baselines93.txt` |
+| Table 1, row 1 shuffle null (reviewer Q2) | `analysis/cr_layer_matched_null.py` | same design as row 1, `--perms 1000`; reads the `.npz` caches | `cr_layer_matched_null.txt` |
+| Table 1, row 1 null of the **mean** (audit A1) | `analysis/cr_meanauc_null.py` | model mean taken per permutation, `--perms 1000 [--jobs N]`; reads the `.npz` caches | `cr_meanauc_null.txt` |
+| ↳ sensitivity: folds rebuilt per permutation | `analysis/cr_meanauc_null_refit.py` | identical permutation sequence, folds re-stratified on the shuffled labels | `cr_meanauc_null_refit.txt` |
+| Table 1 “model mean” column, recomputed | `analysis/table1_aggregates.py` | committed logs only — **no caches, no GPU** | `table1_aggregates.txt` |
 | Figure 1 (`max_drop` histogram) | `analysis/cr_fig_maxdrop.py` | 93 own labels vs 82 organiser rows | `cr_fig_maxdrop.txt`, `reports/fig_maxdrop.pdf` |
 | Appendix: re-run stability table | `analysis/aaai_label_repro.py` | overlapping problems, same `(model, k, cap)` | `aaai/label_repro.txt` |
 | | `analysis/temp_sens_eval.py` | `T 0.6→1.0`, top-k 40 | `temp_sens_report.txt` |
@@ -131,6 +135,15 @@ artefacts and need **no GPU**; the only GPU cost is regenerating the feature cac
 The release ships no `.npz`: the development tree carries 3.5 GB of them, six files above GitHub's
 100 MB limit. Two steps rebuild everything the evaluation scripts read.
 
+**Which scripts need them.** Everything that recomputes permutation scores does:
+`cr_layer_matched.py`, `cr_layer_matched_null.py`, `cr_meanauc_null.py`,
+`cr_meanauc_null_refit.py`, `cr_baselines93.py`, `cr_planted_dims.py`, `probe_final_eval.py`,
+`probe_gen_eval.py`, `org_train_eval.py`, `org_sub2048_transfer.py`, `cmp4_eval.py`.
+Everything else in the table above reads committed `.txt` logs and runs with no caches at all,
+`table1_aggregates.py` and `report_numbers_check.py` among them. The scripts that need caches
+state their reproduction gate in the docstring and **stop rather than guess** when a cache is
+missing or when the recomputed score disagrees with the committed log.
+
 ```bash
 # 1. one greedy continuation per problem (needs a rented GPU; cap 32768)
 #    experiments/runpod/jobs/genprobe.py is the entry point used for the committed caches
@@ -146,7 +159,8 @@ The release ships no `.npz`: the development tree carries 3.5 GB of them, six fi
 | everything downstream (all tables and figures) | CPU | minutes, **$0** |
 
 So a full rebuild for three models is roughly **1 GPU-hour of generation plus ~20 GPU-minutes of
-forward passes**; the five camera-ready calculations added no GPU time at all.
+forward passes**; the nine camera-ready calculations (`analysis/cr_*.py` and
+`analysis/table1_aggregates.py`) added no GPU time at all.
 
 Shuffle nulls are 1000 permutations with `numpy.random.default_rng(0)`; evaluators that parallelise
 them pre-generate the identical permutation sequence and ship a `--verify-parallel` check that the
