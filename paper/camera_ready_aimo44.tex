@@ -485,10 +485,11 @@ support is narrower: changing the classifier does not close the gap, and our dec
 match the organisers' on all 82 public rows.
 
 \textbf{Pre-registration is self-attested.} Each hypothesis was fixed in a versioned notebook before
-its measurement and the commit timestamps are in the public repository, but the registry is our own
-repository rather than a third-party registry, and the repository was private while the work ran.
-A reader can verify that a pre-registration commit precedes the result commit it governs; a reader
-cannot verify that no unrecorded look happened in between. Where we knew we had seen a number first,
+its measurement, but the registry is our own repository rather than a third-party registry, and that
+repository was private while the work ran. The public release is a single commit, so it carries every
+pre-registration as \emph{content} and carries no ordering at all: a reader can read what we fixed in
+advance, cannot check from the release that we fixed it in advance, and the commit times that would
+show it stay in the private history. Where we knew we had seen a number first,
 we say so in the text and label the analysis exploratory.
 
 We cannot separate ``the feature does not carry this label'' from ``$n{=}33$ cannot detect it'';

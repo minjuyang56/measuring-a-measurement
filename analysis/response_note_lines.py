@@ -48,10 +48,14 @@ def read_lines(aux: Path) -> dict[str, int]:
     txt = aux.read_text(encoding="utf-8", errors="replace")
     out = {}
     for m in re.finditer(r"newlabel\{ln:([a-z0-9]+)\}\{\{(\d+)\}", txt):
-        #  **측정된 오프셋 −1**: 라벨을 문단 머리(제목 직후)에 붙였기 때문에 lineno 가
-        #  '다음 줄' 번호를 기록한다. PDF 여백에 찍힌 번호와 대조해 세 곳에서 확인했다
-        #  (aux 142/373/534 vs 여백 141/372/533). 심사자는 여백 번호를 보므로 그쪽에 맞춘다.
-        out[m.group(1)] = int(m.group(2)) - 1
+        #  **오프셋 0** (2026-11-29 재측정). 전에는 −1 을 뺐는데, 그건 구절을 눈으로 찾아
+        #  고른 세 곳에서 나온 값이었고 **틀렸다**. 이번에는 PDF 여백 번호 → 그 줄 본문
+        #  지도를 만들어(`report_pdf_lines.py`) 라벨 **12개 전수**를 닻으로 대조했다
+        #  (`note_lines_verify.py`): aux 값이 그 문단 첫 줄이고, −1 은 **앞 문단의 마지막
+        #  줄**을 가리켰다 (예: aux 29 = "Terms. A case is …", 28 = "…ative result with an
+        #  audit …" / aux 380 = "The first row's own shuffle null …", 379 = "was not the
+        #  missing piece."). 심사자가 보는 것은 여백 번호이므로 aux 값을 그대로 쓴다.
+        out[m.group(1)] = int(m.group(2))
     return out
 
 
