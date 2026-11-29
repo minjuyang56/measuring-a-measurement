@@ -521,8 +521,13 @@ is measured against the public training labels or our own, never against the hid
 
 Finally, a reproducibility limitation of our own release: the development repository tracks 3.5\,GB
 of feature caches including six files above GitHub's 100\,MB limit, so the public release is a
-snapshot containing all code and all measurement logs (664 files, 13\,MB) but not the \texttt{.npz}
-caches. Commit hashes cited above refer to the private development history.
+snapshot containing all code and all measurement logs (1019 files, 22\,MB) but not the \texttt{.npz}
+caches. The two histories are therefore distinct and we keep them labelled as such: every commit
+hash cited in this report identifies the \emph{private development} commit that produced that number,
+while the public snapshot is a single release commit (\texttt{5873da9}). We rely on the private
+history for one thing the snapshot cannot show: that each pre-registration was committed \emph{before}
+its measurement. A release commit carries no such ordering, so we do not offer it as evidence of
+pre-registration --- it only shows what the code and logs contain.
 
 \section*{AI-usage statement}
 This work was carried out by the author in a continuous collaboration with Claude (Anthropic),
@@ -1053,6 +1058,12 @@ budgets & \texttt{analysis/}\allowbreak\texttt{ttp\_budget.py}, \texttt{hfin\_sm
 \end{tabular}}
 \end{center}
 
+\paragraph{Two histories.} The \texttt{commit (dev)} column above names the \emph{private}
+development commit that produced each log; those hashes are not reachable in the public snapshot,
+which is one release commit (\texttt{5873da9}) holding every script and log this table names.
+The snapshot is what makes the numbers checkable; it is \emph{not} evidence that any pre-registration
+preceded its measurement, since a single commit has no internal ordering.
+
 \paragraph{Data, pinned.} Organisers' labels: Hugging Face \texttt{aimo-interp/train-main-v2}
 (82 rows), cached in the release as
 \texttt{experiments/results/}\allowbreak\texttt{train-main-v2.parquet}. Our own
@@ -1140,7 +1151,8 @@ the number is defensible.
 \subsubsection*{Reproducibility}
 Every number cites the commit that produced it; logs live in \texttt{experiments/results/} and the
 pre-registration for each hypothesis, including the ones that failed, is in the versioned notebook
-file in the repository. Code, all measurement logs, every pre-registration and a table mapping each
+file in the repository --- present there as \emph{content}, while the ordering that makes it a
+pre-registration lives in the private commit times, not in the public snapshot. Code, all measurement logs, every pre-registration and a table mapping each
 table and figure of this report to the script and log that produced it are public at
 \begin{center}
 \texttt{https://\allowbreak github.com/\allowbreak minjuyang56/\allowbreak measuring-a-measurement}
